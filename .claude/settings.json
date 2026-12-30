@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0 ; git pull --ff-only 2>&1 || echo \"LET OP: automatisch ophalen is mislukt. Los dit op voordat je iets wijzigt en vertel het de gebruiker.\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
