@@ -42,6 +42,14 @@ const found = Object.assign({}, ...await Promise.all([
   attempt('holders', async () => ({
     holders: count((await (await load('https://robinhoodchain.blockscout.com/api/v2/tokens/' + TOKEN)).json()).holders_count)
   })),
+  // Share of supply held by the 10 largest holders, without the pool, lock and burn addresses.
+  attempt('top10', async () => {
+    const { items } = await (await load('https://robinhoodchain.blockscout.com/api/v2/tokens/' + TOKEN + '/holders')).json();
+    const top = items.filter(x => !x.is_burn_address && !/PoolManager|Lock/i.test(x.address.name || '')).slice(0, 10);
+    const share = top.reduce((sum, x) => sum + x.value / 1e25, 0);
+    if (top.length < 10 || !(share > 0 && share <= 100)) throw Error('unexpected value');
+    return { top10: Number(share.toFixed(2)) };
+  }),
   attempt('x', async () => ({
     x: count((await (await load('https://api.fxtwitter.com/NoWolfAlone')).json()).user.followers)
   })),

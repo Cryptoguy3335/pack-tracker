@@ -57,6 +57,7 @@ tbody tr:nth-child(odd){background:var(--row)}
 .watch{color:var(--amber);margin:14px 0 0;font-size:15px}
 .alert{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .alert label{color:var(--mute);font-size:14px}.alert input{width:150px;margin-left:6px}.alert #pct{width:80px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0}.row label{color:var(--mute);font-size:14px}.row label{display:flex;align-items:center;max-width:100%}.row input{margin-left:6px;flex:0 1 auto}.nm{display:block;color:var(--amber);font-size:13px}@media(max-width:560px){.row label:has(#wAddr),.row label:has(#wName){width:100%}#wAddr,#wName{flex:1!important;width:auto!important}#t10B{text-align:left!important}}
 .minis{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .hit{border-color:var(--amber);background:#2b2412}
 .post{font-size:19px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 16px;max-width:70ch}
@@ -93,6 +94,9 @@ details{margin-top:14px;color:var(--mute);font-size:14px}summary{cursor:pointer;
   <div class="card c12" style="padding-block:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="sub" style="margin:0">Chart range</span><div class="seg" id="range"></div></div>
   <div class="card c6"><div class="top"><div><h3>Daily volume (USD)</h3><p class="sub">Per UTC day · muted bar is today, still in progress</p></div></div><div class="plot" id="volP"></div><div class="foot" id="volF"></div></div>
   <div class="card c6"><div class="top"><div><h3 id="lineT">Price (USD)</h3><p class="sub">Daily close, UTC</p></div><div class="seg" id="metric"></div></div><div class="plot" id="lineP"></div><div class="foot" id="lineF"></div></div>
+  <div class="card c12"><h3>Price impact</h3><p class="sub">What a trade of this size would do to the PACK price right now</p>
+    <div class="row"><div class="seg" id="side"></div><label>Amount $<input id="amt" inputmode="decimal" style="width:130px"></label><div class="seg" id="amts"></div></div>
+    <div class="foot" id="impB">Loading</div><p class="sub" id="impS" style="margin-top:12px"></p></div>
 </div>
 <details><summary>Show daily figures as a table</summary><div class="scroll"><table><thead><tr><th>Day (UTC)<th class="n">Close<th class="n">Market cap<th class="n">Volume</tr></thead><tbody id="days"></tbody></table></div></details>
 
@@ -106,6 +110,17 @@ details{margin-top:14px;color:var(--mute);font-size:14px}summary{cursor:pointer;
     <div class="scroll"><table><thead><tr><th>#<th>Holder<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>PACK moved in window</tr></thead><tbody id="top"></tbody></table></div><div id="watch"></div>
     <p class="sub" style="margin-top:12px">A trade is PACK that came from or went to the Uniswap pool in the same transaction, including through a router. Wallet-to-wallet transfers are listed but not counted as buys or sells.</p></div>
   <div class="card c12"><h3>Large wallet-to-wallet transfers, last 24h</h3><p class="sub">500,000 PACK or more, not through the pool</p><div class="scroll"><table><thead><tr><th>Time<th>From<th>To<th class="n">PACK<th class="n">≈ USD now<th>Tx</tr></thead><tbody id="moves"></tbody></table></div></div>
+</div>
+
+<h2>Wallets</h2>
+<div class="grid">
+  <div class="card c12"><h3>Watchlist</h3><p class="sub">Saved on this device only. Names also appear in the other tables.</p>
+    <form class="row" id="wForm"><label>Address<input id="wAddr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" style="width:340px"></label><label>Name<input id="wName" maxlength="30" autocomplete="off" style="width:170px"></label><button>Add wallet</button></form>
+    <p class="sub bad" id="wErr" role="alert"></p>
+    <div class="scroll"><table><thead><tr><th>Wallet<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>Last 7 days<th></tr></thead><tbody id="wT"><tr><td colspan="6">Loading</tr></tbody></table></div></div>
+  <div class="card c12"><div class="top"><div><h3>Who is accumulating, last 7 days</h3><p class="sub" id="accS">Loading</p></div><div id="t10B" style="text-align:right"><span class="sub">Top 10 holders own</span><div class="big" id="t10" style="margin:2px 0 6px">–</div><span class="pill" id="t10D">Loading</span></div></div>
+    <div class="minis"><div><b style="color:var(--lime)">Biggest net buyers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD now</tr></thead><tbody id="accB"></tbody></table></div></div><div><b style="color:var(--down)">Biggest net sellers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD now</tr></thead><tbody id="accZ"></tbody></table></div></div></div>
+    <p class="sub" style="margin-top:12px">Net is bought minus sold through the pool. Transfers between wallets are not counted, and one person can use several wallets.</p></div>
 </div>
 
 <h2>X activity</h2>
@@ -133,6 +148,7 @@ const T='0x27495511b8A2e163efC75d788706a40Dd100Bc27', POOL='0x1318b3ffba2a8f04a9
 const PM='0x8366a39cc670b4001a1121b8f6a443a643e40951', XU='NoWolfAlone', H=36e5, DAY=864e5;
 const BS='https://robinhoodchain.blockscout.com', API=BS+'/api/v2/tokens/'+T, GT='https://api.geckoterminal.com/api/v2/networks/robinhood/pools/'+POOL, FX='https://api.fxtwitter.com/';
 const RPC='https://rpc.mainnet.chain.robinhood.com', LOCK='0xBE0b139ABc90723Af76a89D3051f60Ba1B64c8d9', REPO='Cryptoguy3335/pack-tracker';
+const SWAP='0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f', XFER='0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
 const $=id=>document.getElementById(id), S={}, err={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const TZ={timeZone:'Europe/Amsterdam'};
@@ -144,7 +160,8 @@ const when=t=>new Date(t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'sho
 const dU=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'});
 const today=()=>new Date().toLocaleDateString('sv-SE',TZ);
 const sh=a=>a.slice(0,6)+'…'+a.slice(-4), key=a=>sh(a).toLowerCase();
-const wal=a=>`<a href="${BS}/address/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(sh(a))}</a>`;
+const wal=a=>`<a href="${BS}/address/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(sh(a))}</a>${named(a)}`;
+const named=a=>{const w=watchl.find(w=>w.a===a.toLowerCase());return w?`<span class="nm">${esc(w.n)}</span>`:''};
 const txl=h=>`<a href="${BS}/tx/${encodeURIComponent(h)}" target="_blank" rel="noopener">${esc(sh(h))}</a>`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('pack.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pack.'+k,JSON.stringify(v))}catch{}}};
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
@@ -160,9 +177,12 @@ function pill(id,diff,pct,fmt,tail=''){
   const e=$(id),z=!diff;e.className='pill '+(z?'':diff>0?'up':'down');
   e.textContent=(z?'No change':(diff>0?'▲ +':'▼ −')+fmt(Math.abs(diff))+(isFinite(pct)?` (${diff>0?'+':'−'}${nf(Math.abs(pct),2)}%)`:''))+tail;
 }
+const watchl=store.get('watch',[{a:'0x6103286b1de7fe2cc03d17fc31c72a6ee324cad5',n:'Big buyer 28 Dec'},{a:'0x526daaa05a975f52fd550a51da8d332e6804ecbd',n:'Moved 29M'},{a:'0xf8df127b13a8f45a070cc24eee0ce73b5c25e168',n:'Lock owner'}]);
 // Daily readings. The first one comes from the 29 Dec 2026 PDF.
 const hist=store.get('hist',{});
 hist['2026-12-29']??={holders:685,x:2937,tg:628,top:['0xf926…add3','0xf8df…e168','0x706e…1ca5','0xf86e…ea10','0x0180…3296','0x526d…ecbd','0xe2a9…07e2','0x1ded…adcf','0xbf8d…2426','0x5bb4…7427']};
+// Top 10 share on 29 Dec, summed from the balances in the PDF.
+hist['2026-12-29'].top10??=26.6;
 const prior=(k,day=today())=>{const d=Object.keys(hist).filter(d=>d<day&&hist[d][k]!=null).sort().pop();return d&&{d,v:hist[d][k]}};
 const save=(k,v,day=today())=>{(hist[day]??={})[k]=v;store.set('hist',hist)};
 function count(id,k,v,day){
@@ -178,7 +198,7 @@ async function market(){
   $('price').textContent=px(v);$('mc').textContent=usd(p.marketCap);$('fdv').textContent=usd(p.fdv);
   for(const [id,n,f] of [['priceD',v,px],['mcD',p.marketCap,usd],['fdvD',p.fdv,usd]])
     c==null?$(id).textContent='No 24h change reported':pill(id,n-n/(1+c/100),c,f);
-  document.title=px(v)+' PACK tracker';alertBox();lockBox();volume();supply();draw();trades();
+  document.title=px(v)+' PACK tracker';alertBox();lockBox();impact();accum();volume();supply();draw();trades();
 }
 async function chart(){
   const l=(await get(GT+'/ohlcv/day?limit=200&currency=usd&token=base')).data.attributes.ohlcv_list.slice().reverse();
@@ -270,6 +290,8 @@ function holders(){
     const tag=x.address.is_contract?(x.address.proxy_type?'smart wallet':x.address.name||'contract'):'';
     return `<tr><td>${i+1}<td>${wal(a)}<span class="tag">${esc(tag)}</span><td class="n">${nf(b)}<td class="n">${nf(b/1e7,2)}%<td>${bu?'<span class="pill up">Bought</span> ':''}${se?'<span class="pill down">Sold</span>':''}${!bu&&!se?'<span class="pill">No trade</span>':''}<td class="w">${mv||'<span class="tag" style="margin:0">No PACK movement</span>'}</tr>`}).join('');
   $('topP').innerHTML=`<span class="pill up">${tally.buy} bought</span><span class="pill down">${tally.sell} sold</span><span class="pill">${tally.none} no trade</span>`;
+  const own=S.top.reduce((s,x)=>s+x.value/1e25,0),was=prior('top10');save('top10',+own.toFixed(2));$('t10').textContent=nf(own,1)+'%';
+  if(was){const c=own-was.v,z=Math.abs(c)<.05,e=$('t10D');e.className='pill';e.textContent=(z?'No change':(c>0?'▲ +':'▼ −')+nf(Math.abs(c),1)+' points')+' since '+dU(was.d)}else $('t10D').textContent='First reading';
   // Notes: ranking changes, and top holders whose transfer recipient then sold.
   const note=[],keys=S.top.map(x=>key(x.address.hash)),p=prior('top');save('top',keys);
   if(p){const gone=p.v.filter(k=>!keys.includes(k)),nw=keys.filter(k=>!p.v.includes(k));if(gone.length||nw.length)note.push(`Since ${dU(p.d)}: ${gone.length?gone.join(', ')+' left the top 10':''}${gone.length&&nw.length?'; ':''}${nw.length?nw.join(', ')+' entered':''}.`)}
@@ -333,7 +355,7 @@ async function readings(){
   const t=today();
   for(const [d,v] of Object.entries(c.days||{})){
     if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>t)continue;const h=hist[d]??={};
-    for(const k of ['holders','x','tg','tgOnline'])if(Number.isFinite(v[k])&&(d<t||h[k]==null||k[0]==='t'))h[k]=v[k];
+    for(const k of ['holders','x','tg','tgOnline','top10'])if(Number.isFinite(v[k])&&(d<t||h[k]==null||k[0]==='t'))h[k]=v[k];
     if(Number.isFinite(Date.parse(v.tgAt)))h.tgAt=v.tgAt;
   }
   store.set('hist',hist);S.histAt=c.updated;telegram();histDraw();
@@ -349,17 +371,66 @@ function histDraw(){
     plot($(p+'P'),s,r=>r.v,v=>nf(v),'count');
   }
 }
+async function rpc(method,params){
+  const r=await get(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+  if(r.error||r.result==null)throw Error('chain data not readable');return r.result;
+}
+// Swaps and transfers of about the last 9 days, straight from the chain.
+async function pool(){
+  const n=Number(await rpc('eth_blockNumber',[])),from='0x'+(n-65e5).toString(16),q=(address,topics)=>rpc('eth_getLogs',[{address,topics,fromBlock:from,toBlock:'latest'}]);
+  const [b,sw,tr]=await Promise.all([rpc('eth_getBlockByNumber',[from,false]),q(PM,[SWAP,POOL]),q(T,[XFER])]);
+  const l=sw.at(-1);if(l){const w=i=>BigInt('0x'+l.data.slice(2+i*64,66+i*64)),pr=sw.map(x=>2**192/Number(BigInt('0x'+x.data.slice(130,194)))**2);
+    S.pool={s:Number(w(2))/2**96,L:Number(w(3))/1e18,f:Number(w(5))/1e6,lo:Math.min(...pr),hi:Math.max(...pr)}}
+  const real=new Set(sw.map(x=>x.transactionHash)),m=new Map;
+  for(const x of tr){const h=x.transactionHash,v=Number(BigInt(x.data))/1e18;let g=m.get(h);if(!g){g={t:Number(x.blockTimestamp)*1000,net:{},trade:real.has(h)};if(!g.t)throw Error('no block times');m.set(h,g)}
+    for(const [i,s] of [[1,-1],[2,1]]){const a='0x'+x.topics[i].slice(26);g.net[a]=(g.net[a]||0)+s*v}}
+  S.flow={from:Number(b.timestamp)*1000,tx:[...m.values()]};impact();accum();await balances();
+}
+async function balances(){
+  const v=await Promise.all(watchl.map(w=>rpc('eth_call',[{to:T,data:'0x70a08231'+w.a.slice(2).padStart(64,'0')},'latest'])));
+  S.bal=S.bal||{};watchl.forEach((w,i)=>{if(v[i])S.bal[w.a]=Number(BigInt(v[i]))/1e18});watchDraw();
+}
+function watchDraw(){
+  const n=Date.now(),act=(a,d)=>{if(!S.flow)return'–';const r={b:0,s:0,i:0,o:0};
+    for(const g of S.flow.tx){const v=g.net[a];if(!v||g.t<n-d*DAY)continue;r[g.trade?(v>0?'b':'s'):(v>0?'i':'o')]+=Math.abs(v)}
+    return [r.b&&`<span class="pill up">Bought ${nf(r.b)}</span>`,r.s&&`<span class="pill down">Sold ${nf(r.s)}</span>`,r.i&&`Received ${nf(r.i)}`,r.o&&`Sent ${nf(r.o)}`].filter(Boolean).join(' · ')||'<span class="tag" style="margin:0">Nothing</span>'};
+  $('wT').innerHTML=watchl.map((w,i)=>{const b=S.bal?.[w.a];return `<tr><td>${wal(w.a)}<td class="n">${b==null?'–':nf(b)}<td class="n">${b==null?'–':nf(b/1e7,2)+'%'}<td class="w">${act(w.a,1)}<td class="w">${act(w.a,7)}<td><button type="button" data-i="${i}" aria-label="Remove ${esc(w.n)}">Remove</button></tr>`}).join('')||'<tr><td colspan="6">No wallets yet. Add one above.</tr>';
+}
+function watchSave(){store.set('watch',watchl);watchDraw();accum();trades();if(S.tx&&S.top)holders()}
+function accum(){
+  if(!S.flow)return;const cut=Math.max(Date.now()-7*DAY,S.flow.from),m={};
+  for(const g of S.flow.tx){const p=g.net[PM];if(!g.trade||g.t<cut||!p)continue;const s=p<0?1:-1;
+    const w=Object.keys(g.net).filter(k=>k!==PM).sort((a,b)=>s*(g.net[b]-g.net[a]))[0];if(w)m[w]=(m[w]||0)+g.net[w]}
+  const r=Object.entries(m),top=(S.top||[]).map(x=>x.address.hash.toLowerCase()),up=r.filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]),dn=r.filter(x=>x[1]<=-1).sort((a,b)=>a[1]-b[1]);
+  $('accS').textContent=`${up.length} wallets bought more than they sold, ${dn.length} sold more than they bought · since ${when(cut)}`;
+  for(const [id,a] of [['accB',up],['accZ',dn]])$(id).innerHTML=a.slice(0,7).map(([w,v])=>`<tr><td>${wal(w)}${top.includes(w)?`<span class="tag">holder #${top.indexOf(w)+1}</span>`:''}<td class="n">${v>0?'+':'−'}${nf(Math.abs(v))}<td class="n">${S.price?usd(Math.abs(v)*S.price):'–'}</tr>`).join('')||'<tr><td colspan="3">None</tr>';
+}
+// Same maths as the Uniswap pool: s is the square root of PACK per ETH, L the liquidity, f the fee.
+function quote(buy,x){
+  const {s,L,f}=S.pool,z=buy?1/(1/s+x*(1-f)/L):s+x*(1-f)/L;
+  return{out:buy?L*(s-z):L*(1/s-1/z),move:(s/z)**2-1,end:1/z**2};
+}
+let side='buy',unlock=false;
+function impact(){
+  const d=S.dex,p=S.pool;if(!d||!p)return;
+  const eth=d.priceUsd/d.priceNative,spot=eth/p.s**2,l=S.locks?.[0],raw=+$('amt').value.replace(/,/g,'');
+  if(!(raw>0)&&!unlock){$('impB').textContent='Enter an amount above zero.';$('impS').textContent='';return}
+  const buy=side==='buy',pack=unlock&&l?l.v:raw/spot,q=quote(buy,buy?raw/eth:pack),paid=buy?raw:pack*spot,avg=buy?raw/q.out:q.out*eth/pack,cell=(t,v)=>`<div>${t}<b>${v}</b></div>`;
+  $('impB').innerHTML=(buy?cell('You pay',usd(raw,2))+cell('You get about',nf(q.out)+' PACK'):cell('PACK sold',nf(pack))+cell('You get about',usd(q.out*eth,2)))+cell('PACK price moves',(q.move>=0?'+':'−')+nf(Math.abs(q.move)*100,1)+'%')+cell('Price after',px(q.end*eth))+cell('Average price',px(avg))+cell('Lost to fee and price move',nf(Math.max(0,buy?1-q.out*spot/raw:1-q.out*eth/paid)*100,1)+'%');
+  const out=q.end<p.lo*.98||q.end>p.hi*1.02;
+  $('impS').textContent=`Calculated from the pool after its last trade, including its ${nf(p.f*100,2)}% fee. App and network fees come on top.${out?' This goes beyond the prices seen in the last 9 days, so treat it as a rough estimate.':''}`;
+}
 async function lock(){
   const pad=v=>v.toString(16).padStart(64,'0'),data='0x332f26d7'+T.slice(2).toLowerCase().padStart(64,'0')+pad(0)+pad(50);
-  const r=await get(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:LOCK,data},'latest']})});
-  if(!r.result||r.result.length<130)throw Error('lock not readable');
-  const d=r.result.slice(2),w=i=>d.slice(i*64,i*64+64),n=i=>Number(BigInt('0x'+w(i))),A=n(0)/32,out=[];
+  const r=await rpc('eth_call',[{to:LOCK,data},'latest']);
+  if(r.length<130)throw Error('lock not readable');
+  const d=r.slice(2),w=i=>d.slice(i*64,i*64+64),n=i=>Number(BigInt('0x'+w(i))),A=n(0)/32,out=[];
   for(let i=0;i<n(A);i++){
     const s=A+1+n(A+1+i)/32,q=s+n(s+10)/32,hex=d.slice((q+1)*64,(q+1)*64+n(q)*2);
     let name=new TextDecoder().decode(Uint8Array.from(hex.match(/../g)||[],h=>parseInt(h,16)));try{name=JSON.parse(name).l||name}catch{}
     out.push({owner:'0x'+w(s+2).slice(24),v:(n(s+3)-n(s+9))/1e18,t:n(s+5)*1000,steps:n(s+7)>0,name});
   }
-  S.locks=out.filter(l=>l.v>0).sort((a,b)=>a.t-b.t);lockBox();
+  S.locks=out.filter(l=>l.v>0).sort((a,b)=>a.t-b.t);lockBox();amtButtons();impact();
   const h=await get(`${BS}/api/v2/addresses/${LOCK}/token-transfers?token=${T}`),L=LOCK.toLowerCase();
   $('lockH').innerHTML=h.items.map(x=>{const o=x.from.hash.toLowerCase()===L;return `<tr><td>${when(x.timestamp)}<td>${o?'Unlocked':'Locked'}<td class="n">${nf(x.total.value/1e18)}<td>${wal(o?x.to.hash:x.from.hash)}<td>${txl(x.transaction_hash)}</tr>`}).join('')||'<tr><td colspan="5">None</tr>';
 }
@@ -373,7 +444,7 @@ function lockBox(){
   $('lockB').innerHTML=a.map(l=>{const r=(S.top||[]).findIndex(x=>x.address.hash.toLowerCase()===l.owner);
     return `<div class="foot"><div>Unlock date<b>${esc(new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b></div><div>Share of supply<b>${nf(l.v/1e7,1)}%</b></div><div>Value now<b>${S.price?'≈ '+usd(l.v*S.price):'–'}</b></div><div>Pool liquidity<b>${S.dex?usd(S.dex.liquidity?.usd||0):'–'}</b></div><div>Label<b>${esc(l.name||'none')}</b></div><div>Owner${r>=0?', holder #'+(r+1):''}<b>${wal(l.owner)}</b></div></div>${l.steps?'<p class="sub">Released in steps, starting on this date.</p>':''}`}).join('');
 }
-const jobs={DexScreener:market,History:readings,'Token lock':lock,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
+const jobs={DexScreener:market,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
 async function run(names){
   await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0}));
   const bad=Object.entries(err),wait=Object.keys(busy).filter(k=>busy[k]);
@@ -390,6 +461,20 @@ $('base').oninput=$('pct').oninput=alertBox;$('rebase').onclick=()=>{if(S.price)
 
 $('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Refreshing…';await run(Object.keys(jobs));b.disabled=false;b.textContent='Refresh now'};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});addEventListener('beforeprint',draw);
+function amtButtons(){
+  const a=[100,500,1000,2500],l=S.locks?.[0],v=+$('amt').value;
+  $('amts').innerHTML=a.map(x=>`<button type="button" data-v="${x}" aria-pressed="${!unlock&&v===x}">$${nf(x)}</button>`).join('')+(l?`<button type="button" data-v="lock" aria-pressed="${unlock}">Sell the ${nf(l.v/1e6)}M unlock</button>`:'');
+  $('side').innerHTML=[['buy','Buy'],['sell','Sell']].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${side===k}">${t}</button>`).join('');
+}
+$('amt').value=store.get('amt',500);amtButtons();
+$('amt').oninput=()=>{unlock=false;if(+$('amt').value>0)store.set('amt',+$('amt').value);amtButtons();impact()};
+$('side').onclick=e=>{const b=e.target.closest('button');if(!b)return;side=b.dataset.v;unlock=false;amtButtons();impact()};
+$('amts').onclick=e=>{const b=e.target.closest('button');if(!b)return;unlock=b.dataset.v==='lock';if(unlock)side='sell';else{$('amt').value=b.dataset.v;store.set('amt',+b.dataset.v)}amtButtons();impact()};
+$('wForm').onsubmit=e=>{e.preventDefault();const a=$('wAddr').value.trim().toLowerCase(),n=$('wName').value.trim();
+  if(!/^0x[0-9a-f]{40}$/.test(a)){$('wErr').textContent='That is not a full wallet address. It starts with 0x and has 42 characters.';return}
+  const old=watchl.find(w=>w.a===a);if(!old&&watchl.length>=20){$('wErr').textContent='The watchlist holds up to 20 wallets. Remove one first.';return}
+  $('wErr').textContent='';if(old)old.n=n||old.n;else watchl.push({a,n:n||'Watched'});$('wAddr').value=$('wName').value='';watchSave();balances().catch(()=>{$('wErr').textContent='Balance not loaded yet. It will be tried again at the next refresh.'})};
+$('wT').onclick=e=>{const b=e.target.closest('button');if(b){watchl.splice(+b.dataset.i,1);watchSave()}};
 telegram();histDraw();run(Object.keys(jobs));
 let full=Date.now();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const all=Date.now()-full>300000;if(all)full=Date.now();run(all?Object.keys(jobs):['DexScreener'])});
