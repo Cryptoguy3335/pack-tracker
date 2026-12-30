@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PACK tracker</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0d0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PACK">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d0c;--card:#151817;--row:#1b201c;--line:#2b302d;--ink:#f3f5f2;--mute:#a3aaa5;--lime:#b8f22e;--limedim:#5f7d22;--blue:#6fb1ff;--amber:#ffc04d;--up:#86e05c;--upbg:#1a331c;--down:#ff7b70;--downbg:#3b1a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",sans-serif;border-top:5px solid var(--lime);overflow-x:clip}
+main,header{max-width:1320px;margin:auto;padding:0 max(16px,3vw)}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:18px;border-bottom:1px solid var(--line)}
+header img{width:60px;height:60px;border-radius:50%}
+h1,h2,h3,.big{font-family:"Space Grotesk","Segoe UI",sans-serif;font-weight:500;margin:0;line-height:1.15}
+h1{font-size:28px}h1 small{font-size:15px;color:var(--lime);margin-left:8px}
+h2{font-size:28px;margin:36px 0 16px}h3{font-size:20px}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+button{cursor:pointer;font-size:14px}button:hover{border-color:var(--lime)}
+button[aria-pressed=true]{background:var(--lime);color:#10140a;border-color:var(--lime)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.lab{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px}
+.big{font-size:34px;margin:8px 0 10px;overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:99px;padding:3px 13px;font-size:14px;background:#232826;color:var(--mute);white-space:nowrap}
+.up{background:var(--upbg);color:var(--up)}.down{background:var(--downbg);color:var(--down)}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:start;margin-bottom:12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.plot{position:relative}.plot svg{display:block;width:100%;height:270px}
+.tip{position:absolute;pointer-events:none;background:#262c28;border:1px solid #49514b;border-radius:8px;padding:7px 10px;font-size:13px;white-space:nowrap;display:none;top:0}
+.foot{display:flex;flex-wrap:wrap;gap:8px 36px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mute)}
+.foot b{display:block;color:var(--ink);font:500 20px "Space Grotesk","Segoe UI",sans-serif}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{color:var(--mute);font-weight:400;font-size:13px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.w{white-space:normal;min-width:210px}
+tbody tr:nth-child(odd){background:var(--row)}
+.n{text-align:right}
+.tag{color:var(--mute);font-size:13px;margin-left:6px}
+.watch{color:var(--amber);margin:14px 0 0;font-size:15px}
+.alert{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.alert label{color:var(--mute);font-size:14px}.alert input{width:150px;margin-left:6px}.alert #pct{width:80px}
+.hit{border-color:var(--amber);background:#2b2412}
+.post{font-size:19px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 16px;max-width:70ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-bottom:12px;color:var(--mute);font-size:14px}
+.stats b{display:block;color:var(--ink);font:500 22px "Space Grotesk","Segoe UI",sans-serif}
+details{margin-top:14px;color:var(--mute);font-size:14px}summary{cursor:pointer;padding:8px 0}
+#src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin:36px 0 40px;padding-top:14px}
+#src p{margin:0 0 8px}.bad{color:var(--down)}
+@media(max-width:1000px){.c3,.c4{grid-column:span 6}.c6,.c8{grid-column:span 12}}
+@media(max-width:560px){.c3,.c4{grid-column:span 12}.card{padding:16px}.tools{margin-left:0}}
+@media print{@page{size:A3 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tools,.seg,.alert button,details{display:none}.card{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <img src="https://assets.coingecko.com/coins/images/102176686/small/PACK_CoinGecko_Logo_200x200.png" alt="" onerror="this.remove()">
+  <div><h1>PACK <small>The Brotherhood</small></h1><p class="sub">Robinhood Chain · live tracker</p></div>
+  <div class="tools"><span class="sub" id="stamp" role="status">Loading…</span><button id="refresh">Refresh now</button></div>
+</header>
+<main>
+<h2>Market overview</h2>
+<div class="grid">
+  <div class="card c3"><div class="lab"><span>Price</span><span>24h</span></div><div class="big" id="price">–</div><span class="pill" id="priceD">Loading</span></div>
+  <div class="card c3"><div class="lab"><span>Market cap</span><span>24h, derived</span></div><div class="big" id="mc">–</div><span class="pill" id="mcD">Loading</span></div>
+  <div class="card c3"><div class="lab"><span>FDV</span><span>24h, derived</span></div><div class="big" id="fdv">–</div><span class="pill" id="fdvD">Loading</span></div>
+  <div class="card c3"><div class="lab"><span>24h volume</span><span>vs previous 24h</span></div><div class="big" id="vol">–</div><span class="pill" id="volD">Loading</span></div>
+  <div class="card c12 alert" id="alert">
+    <div style="flex:1 1 300px"><h3 id="alertT">Price alert</h3><p class="sub" id="alertS">Waiting for a price</p></div>
+    <label>Baseline $<input id="base" inputmode="decimal"></label><label>Alert at ±%<input id="pct" inputmode="decimal"></label>
+    <button id="rebase">Use current price</button>
+  </div>
+  <div class="card c12" style="padding-block:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="sub" style="margin:0">Chart range</span><div class="seg" id="range"></div></div>
+  <div class="card c6"><div class="top"><div><h3>Daily volume (USD)</h3><p class="sub">Per UTC day · muted bar is today, still in progress</p></div></div><div class="plot" id="volP"></div><div class="foot" id="volF"></div></div>
+  <div class="card c6"><div class="top"><div><h3 id="lineT">Price (USD)</h3><p class="sub">Daily close, UTC</p></div><div class="seg" id="metric"></div></div><div class="plot" id="lineP"></div><div class="foot" id="lineF"></div></div>
+</div>
+<details><summary>Show daily figures as a table</summary><div class="scroll"><table><thead><tr><th>Day (UTC)<th class="n">Close<th class="n">Market cap<th class="n">Volume</tr></thead><tbody id="days"></tbody></table></div></details>
+
+<h2>Community and top holders</h2>
+<div class="grid">
+  <div class="card c4"><div class="lab"><span>Holders</span><span>Blockscout</span></div><div class="big" id="holders">–</div><span class="pill" id="holdersD">Loading</span></div>
+  <div class="card c4"><div class="lab"><span>X followers</span><a href="https://x.com/NoWolfAlone" target="_blank" rel="noopener">@NoWolfAlone</a></div><div class="big" id="x">–</div><span class="pill" id="xD">Loading</span></div>
+  <div class="card c4"><div class="lab"><span>Telegram members</span><a href="https://t.me/thebrotherhoodrobin" target="_blank" rel="noopener">@thebrotherhoodrobin</a></div><div class="big" id="tg">–</div><span class="pill" id="tgD">Loading</span><p class="sub" id="tgS"></p></div>
+  <div class="card c12"><div class="top"><div><h3>Top 10 holders: bought or sold in the last 24h?</h3><p class="sub" id="topS"></p></div><div class="seg" id="topP"></div></div>
+    <div class="scroll"><table><thead><tr><th>#<th>Holder<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>PACK moved in window</tr></thead><tbody id="top"></tbody></table></div><div id="watch"></div>
+    <p class="sub" style="margin-top:12px">A trade is PACK that came from or went to the Uniswap pool in the same transaction, including through a router. Wallet-to-wallet transfers are listed but not counted as buys or sells.</p></div>
+  <div class="card c12"><h3>Large wallet-to-wallet transfers, last 24h</h3><p class="sub">500,000 PACK or more, not through the pool</p><div class="scroll"><table><thead><tr><th>Time<th>From<th>To<th class="n">PACK<th class="n">≈ USD now<th>Tx</tr></thead><tbody id="moves"></tbody></table></div></div>
+</div>
+
+<h2>X activity</h2>
+<div class="grid">
+  <div class="card c4"><div class="lab"><span>Posts in the last 24h</span></div><div class="big" id="posts" style="font-size:64px">–</div><span class="pill" id="postsD">Loading</span><p class="sub" id="postsS" style="font-size:16px;margin-top:14px;white-space:pre-line"></p></div>
+  <div class="card c8" id="best"><h3>Top post</h3><p class="sub">Loading</p></div>
+</div>
+
+<h2>Biggest buys and sells, last 24 hours</h2>
+<div class="grid">
+  <div class="card c6"><div class="top"><div><h3 style="color:var(--lime)">Buys</h3><div class="big" id="buyN">–</div></div><span class="pill" id="buyD">Loading</span></div><div class="scroll"><table><thead><tr><th>Time<th class="n">USD<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="buys"></tbody></table></div><p class="sub" id="buyS"></p></div>
+  <div class="card c6"><div class="top"><div><h3 style="color:var(--down)">Sells</h3><div class="big" id="sellN">–</div></div><span class="pill" id="sellD">Loading</span></div><div class="scroll"><table><thead><tr><th>Time<th class="n">USD<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="sells"></tbody></table></div><p class="sub" id="sellS"></p></div>
+</div>
+<div id="src">
+  <p id="status"></p>
+  <p>Price, market cap, FDV, liquidity and 24h volume: DexScreener. Charts and earlier volume: GeckoTerminal, whose price can differ slightly. Holders and transfers: Blockscout. X: FxTwitter, a third-party reader of public X data. Reposts are dated by the original post. Times are Amsterdam time.</p>
+  <p id="supply"></p>
+  <p>Contract <a href="https://robinhoodchain.blockscout.com/token/0x27495511b8A2e163efC75d788706a40Dd100Bc27" target="_blank" rel="noopener" style="overflow-wrap:anywhere">0x27495511b8A2e163efC75d788706a40Dd100Bc27</a>. Information only, not investment advice.</p>
+</div>
+</main>
+<script src="telegram.js" onerror="window.TG=null"></script>
+<script>
+{
+const T='0x27495511b8A2e163efC75d788706a40Dd100Bc27', POOL='0x1318b3ffba2a8f04a9ce03b2370705c4e17040c5303436ab84e7831912c6c1c3';
+const PM='0x8366a39cc670b4001a1121b8f6a443a643e40951', XU='NoWolfAlone', H=36e5, DAY=864e5;
+const BS='https://robinhoodchain.blockscout.com', API=BS+'/api/v2/tokens/'+T, GT='https://api.geckoterminal.com/api/v2/networks/robinhood/pools/'+POOL, FX='https://api.fxtwitter.com/';
+const $=id=>document.getElementById(id), S={}, err={};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TZ={timeZone:'Europe/Amsterdam'};
+const nf=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const px=n=>'$'+(n?Number(n).toLocaleString('en-US',{maximumSignificantDigits:4,maximumFractionDigits:12}):'0');
+const usd=(n,d=0)=>'$'+nf(n,d);
+const comp=n=>'$'+(n>=1e6?nf(n/1e6,2)+'M':n>=1e4?nf(n/1e3)+'k':n>=1e3?nf(n/1e3,1)+'k':nf(n));
+const when=t=>new Date(t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const dU=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'});
+const today=()=>new Date().toLocaleDateString('sv-SE',TZ);
+const sh=a=>a.slice(0,6)+'…'+a.slice(-4), key=a=>sh(a).toLowerCase();
+const wal=a=>`<a href="${BS}/address/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(sh(a))}</a>`;
+const txl=h=>`<a href="${BS}/tx/${encodeURIComponent(h)}" target="_blank" rel="noopener">${esc(sh(h))}</a>`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('pack.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pack.'+k,JSON.stringify(v))}catch{}}};
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function get(u){
+  for(let i=0;;i++)try{return await once(u)}catch(e){if(i>=3||/rate/.test(e.message))throw e;await pause(1500*(i+1))}
+}
+async function once(u){
+  const r=await fetch(u,{signal:AbortSignal.timeout(25000)});
+  if(!r.ok)throw Error(r.status===429?'rate limited, will retry':'HTTP '+r.status);
+  return r.json();
+}
+function pill(id,diff,pct,fmt,tail=''){
+  const e=$(id),z=!diff;e.className='pill '+(z?'':diff>0?'up':'down');
+  e.textContent=(z?'No change':(diff>0?'▲ +':'▼ −')+fmt(Math.abs(diff))+(isFinite(pct)?` (${diff>0?'+':'−'}${nf(Math.abs(pct),2)}%)`:''))+tail;
+}
+// Daily readings. The first one comes from the 29 Dec 2026 PDF.
+const hist=store.get('hist',{});
+hist['2026-12-29']??={holders:685,x:2937,tg:628,top:['0xf926…add3','0xf8df…e168','0x706e…1ca5','0xf86e…ea10','0x0180…3296','0x526d…ecbd','0xe2a9…07e2','0x1ded…adcf','0xbf8d…2426','0x5bb4…7427']};
+const prior=(k,day=today())=>{const d=Object.keys(hist).filter(d=>d<day&&hist[d][k]!=null).sort().pop();return d&&{d,v:hist[d][k]}};
+const save=(k,v,day=today())=>{(hist[day]??={})[k]=v;store.set('hist',hist)};
+function count(id,k,v,day){
+  $(id).textContent=nf(v);save(k,v,day);const p=prior(k,day);
+  if(p)pill(id+'D',v-p.v,(v/p.v-1)*100,n=>nf(n),' since '+dU(p.d));else $(id+'D').textContent='First reading';
+}
+let range=store.get('range',14),metric='price';
+
+async function market(){
+  const j=await get('https://api.dexscreener.com/latest/dex/tokens/'+T);
+  const p=(j.pairs||[]).find(p=>p.pairAddress.toLowerCase()===POOL);if(!p)throw Error('pair not found');
+  S.dex=p;const v=+p.priceUsd,c=p.priceChange?.h24;S.price=v;
+  $('price').textContent=px(v);$('mc').textContent=usd(p.marketCap);$('fdv').textContent=usd(p.fdv);
+  for(const [id,n,f] of [['priceD',v,px],['mcD',p.marketCap,usd],['fdvD',p.fdv,usd]])
+    c==null?$(id).textContent='No 24h change reported':pill(id,n-n/(1+c/100),c,f);
+  document.title=px(v)+' PACK tracker';alertBox();volume();supply();draw();trades();
+}
+async function chart(){
+  const l=(await get(GT+'/ohlcv/day?limit=200&currency=usd&token=base')).data.attributes.ohlcv_list.slice().reverse();
+  const m=new Map(l.map(r=>[r[0]*1000,r])),out=[],t0=Math.floor(Date.now()/DAY)*DAY;let c=0;
+  for(let t=l[0][0]*1000;t<=t0;t+=DAY){const r=m.get(t);if(r)c=r[4];out.push({t,c,v:r?r[5]:0,live:t===t0})}
+  S.days=out;draw();
+  S.hours=(await get(GT+'/ohlcv/hour?limit=100&currency=usd&token=base')).data.attributes.ohlcv_list;volume();
+}
+function volume(){
+  if(!S.dex)return;const v=S.dex.volume?.h24||0;$('vol').textContent=usd(v,2);
+  if(!S.hours)return;const n=Date.now();
+  const p=S.hours.reduce((a,r)=>{const t=r[0]*1000;return t>=n-2*DAY&&t<n-DAY?a+r[5]:a},0);
+  pill('volD',v-p,p?(v/p-1)*100:NaN,x=>usd(x));
+}
+function supply(){
+  const d=S.dex,t=S.tok;if(!d||!t?.circulating_supply)return;const s=d.marketCap/d.priceUsd,c=+t.circulating_supply;
+  $('supply').textContent=`Market cap depends on circulating supply: DexScreener implies ${nf(s/1e6,1)}M PACK, Blockscout reports ${nf(c/1e6,1)}M (which would give ${usd(c*d.priceUsd)}).`;
+}
+function alertBox(){
+  const b=+$('base').value,p=+$('pct').value,c=S.price;if(!c)return;
+  const ok=b>0&&p>0,d=ok?(c/b-1)*100:0,hit=ok&&Math.abs(d)>=p;
+  $('alert').classList.toggle('hit',hit);
+  $('alertT').textContent=hit?`Price alert: ${d>0?'up':'down'} ${nf(Math.abs(d),2)}%`:'Price alert: not triggered';
+  $('alertS').textContent=ok?`Now ${px(c)}, ${d>=0?'+':'−'}${nf(Math.abs(d),2)}% from the ${px(b)} baseline. Triggers at ±${p}%.`:'Enter a baseline and a percentage above zero.';
+  if(ok)store.set('alert',{b,p});
+}
+function plot(el,data,val,fmt,type){
+  const W=Math.max(280,el.clientWidth),Ht=270,L=type==='bar'?56:88,R=12,Tp=24,B=28,h=Ht-Tp-B,n=data.length,bw=(W-L-R)/n;
+  const vs=data.map(val),mx=Math.max(...vs),mn=Math.min(...vs),lo=type==='bar'?0:Math.max(0,mn-(mx-mn||mx)*.12),hi=(type==='bar'?mx*1.08:mx+(mx-mn||mx)*.1)||1;
+  const X=i=>L+bw*(i+.5),Y=v=>Tp+h*(1-(v-lo)/(hi-lo));let s='';
+  for(const f of [0,.5,1]){const v=lo+(hi-lo)*f,y=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,1)}</text>`}
+  const step=Math.ceil(n/Math.max(2,Math.floor((W-L-R)/80)));
+  for(let i=n-1;i>=0;i-=step)s+=`<text x="${Math.min(X(i),W-24)}" y="${Ht-6}" text-anchor="middle">${dU(data[i].t)}</text>`;
+  if(type==='bar'){const w=Math.max(1,Math.min(26,bw-2));
+    data.forEach((d,i)=>{const y=Y(vs[i]),k=Math.max(vs[i]?1.5:0,Tp+h-y),r=Math.min(4,w/2,k);
+      s+=`<path d="M${X(i)-w/2} ${Tp+h}v${-(k-r)}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}v${k-r}z" fill="var(${d.live?'--limedim':'--lime'})"/>`;
+      if(n<=14&&bw>=36)s+=`<text x="${X(i)}" y="${Tp+h-k-6}" text-anchor="middle" style="fill:var(--ink)">${nf(vs[i])}</text>`});
+  }else{const pts=vs.map((v,i)=>X(i)+' '+Y(v)).join('L');
+    s+=`<path d="M${X(0)} ${Tp+h}L${pts}L${X(n-1)} ${Tp+h}z" fill="var(--blue)" opacity=".1"/><path d="M${pts}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(n-1)}" cy="${Y(vs[n-1])}" r="4.5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/>`}
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Daily ${type==='bar'?'volume':metric} chart, figures in the table below"><style>text{fill:var(--mute);font:13px Inter,"Segoe UI",sans-serif}</style>${s}<line class="x" y1="${Tp}" y2="${Tp+h}" stroke="#8a938c" visibility="hidden"/></svg><div class="tip"></div>`;
+  const tip=el.querySelector('.tip'),x=el.querySelector('.x');
+  el.onpointermove=e=>{const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-el.getBoundingClientRect().left-L)/bw)));
+    x.setAttribute('x1',X(i));x.setAttribute('x2',X(i));x.setAttribute('visibility','visible');
+    tip.textContent=dU(data[i].t)+(data[i].live?' (so far)':'')+': '+fmt(vs[i]);tip.style.display='block';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,X(i)-tip.offsetWidth/2))+'px'};
+  el.onpointerleave=()=>{tip.style.display='none';x.setAttribute('visibility','hidden')};
+}
+function draw(){
+  if(!S.days)return;const d=S.days.slice(-range),sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0,cap=metric==='cap'&&sup;
+  plot($('volP'),d,r=>r.v,(v,a)=>a?comp(v):usd(v,2),'bar');
+  $('lineT').textContent=cap?'Derived market cap (USD)':'Price (USD)';
+  plot($('lineP'),d,r=>cap?r.c*sup:r.c,(v,a)=>cap?(a?comp(v):usd(v)):px(a?+v.toPrecision(3):v),'line');
+  const full=S.days.filter(r=>!r.live),avg=a=>a.reduce((s,r)=>s+r.v,0)/(a.length||1),a=full.slice(-7),b=full.slice(-14,-7);
+  const cell=(t,v)=>`<div>${t}<b>${v}</b></div>`,rg=r=>dU(r[0].t)+' to '+dU(r.at(-1).t);
+  if(b.length)$('volF').innerHTML=cell('Daily average, '+rg(a),usd(avg(a),2))+cell('Prior 7 days, '+rg(b),usd(avg(b),2));
+  const h6=S.dex?.priceChange?.h6;
+  if(S.dex)$('lineF').innerHTML=cell('Price change, 6h',h6==null?'–':(h6>=0?'+':'−')+nf(Math.abs(h6),2)+'%')+cell('Liquidity',usd(S.dex.liquidity?.usd||0,2));
+  $('days').innerHTML=d.slice().reverse().map(r=>`<tr><td>${dU(r.t)}${r.live?' (so far)':''}<td class="n">${px(r.c)}<td class="n">${sup?usd(r.c*sup):'–'}<td class="n">${usd(r.v,2)}</tr>`).join('');
+}
+async function chain(){
+  const [tok,h]=await Promise.all([get(API),get(API+'/holders')]);S.tok=tok;count('holders','holders',+tok.holders_count);supply();
+  const cut=Date.now()-2*DAY;let q='',all=[],done=false;
+  for(let i=0;i<20&&!done;i++){
+    const r=await get(API+'/transfers'+q);
+    all.push(...r.items.map(x=>({t:Date.parse(x.timestamp),h:x.transaction_hash,i:x.log_index,f:x.from.hash,to:x.to.hash,v:Number(x.total.value)/1e18,m:x.method||''})));
+    done=!r.next_page_params||all.at(-1).t<cut;if(!done){q='?'+new URLSearchParams(r.next_page_params);await pause(250)}
+  }
+  S.partial=!done;const seen=new Set;all=all.filter(x=>{const k=x.h+x.i;return x.t>=cut&&!seen.has(k)&&seen.add(k)});
+  const tx=new Map;
+  for(const x of all){let g=tx.get(x.h);if(!g)tx.set(x.h,g={h:x.h,t:x.t,m:x.m,net:{},name:{},legs:[]});g.legs.push(x);
+    for(const [a,s] of [[x.f,-1],[x.to,1]]){const k=a.toLowerCase();g.net[k]=(g.net[k]||0)+s*x.v;g.name[k]=a}}
+  // Pool-side sign decides buy or sell; fee collection and liquidity changes are not trades.
+  for(const g of tx.values()){
+    const p=g.net[PM]||0;g.pool=PM in g.net;g.lp=/collectfee|liquidit/i.test(g.m);
+    g.kind=g.pool&&!g.lp&&Math.abs(p)>1e-6?(p<0?'buy':'sell'):null;g.amt=Math.abs(p);
+    if(g.kind){const s=p<0?1:-1;g.who=g.name[Object.keys(g.net).filter(k=>k!==PM).sort((a,b)=>s*(g.net[b]-g.net[a]))[0]]}
+  }
+  S.tx=[...tx.values()];
+  const out=[];S.top=h.items.filter(x=>{const n=x.address.name||'',z=x.is_burn_address||/PoolManager|Lock/i.test(n);if(z)out.push(`${n||'burn address'} (${nf(x.value/1e25,1)}%)`);return !z}).slice(0,10);S.out=out;
+  holders();trades();
+}
+function holders(){
+  const n=Date.now(),win=S.tx.filter(g=>g.t>=n-DAY),tally={buy:0,sell:0,none:0};
+  $('topS').textContent=`${when(n-DAY)} to ${when(n)} · Excluded: ${S.out.join(', ')||'none'}`;
+  $('top').innerHTML=S.top.map((x,i)=>{
+    const a=x.address.hash,k=a.toLowerCase(),b=+x.value/1e18;let bu=0,se=0,inn=0,ou=0;
+    for(const g of win){const v=g.net[k];if(!v)continue;g.kind?(v>0?bu+=v:se-=v):(v>0?inn+=v:ou-=v)}
+    if(bu)tally.buy++;if(se)tally.sell++;if(!bu&&!se)tally.none++;
+    const mv=[bu&&'Bought '+nf(bu),se&&'Sold '+nf(se),inn&&`Received ${nf(inn)} by transfer`,ou&&`Sent ${nf(ou)} by transfer`].filter(Boolean).join(' · ');
+    const tag=x.address.is_contract?(x.address.proxy_type?'smart wallet':x.address.name||'contract'):'';
+    return `<tr><td>${i+1}<td>${wal(a)}<span class="tag">${esc(tag)}</span><td class="n">${nf(b)}<td class="n">${nf(b/1e7,2)}%<td>${bu?'<span class="pill up">Bought</span> ':''}${se?'<span class="pill down">Sold</span>':''}${!bu&&!se?'<span class="pill">No trade</span>':''}<td class="w">${mv||'<span class="tag" style="margin:0">No PACK movement</span>'}</tr>`}).join('');
+  $('topP').innerHTML=`<span class="pill up">${tally.buy} bought</span><span class="pill down">${tally.sell} sold</span><span class="pill">${tally.none} no trade</span>`;
+  // Notes: ranking changes, and top holders whose transfer recipient then sold.
+  const note=[],keys=S.top.map(x=>key(x.address.hash)),p=prior('top');save('top',keys);
+  if(p){const gone=p.v.filter(k=>!keys.includes(k)),nw=keys.filter(k=>!p.v.includes(k));if(gone.length||nw.length)note.push(`Since ${dU(p.d)}: ${gone.length?gone.join(', ')+' left the top 10':''}${gone.length&&nw.length?'; ':''}${nw.length?nw.join(', ')+' entered':''}.`)}
+  const watch=new Set([...keys,...(p?.v||[])]),pair={};
+  for(const g of win)if(!g.pool)for(const l of g.legs)if(watch.has(key(l.f))&&!watch.has(key(l.to))){const q=pair[l.f+l.to]??={f:l.f,to:l.to,v:0,t:g.t};q.v+=l.v;q.t=Math.min(q.t,g.t)}
+  for(const q of Object.values(pair)){const sold=win.filter(g=>g.kind==='sell'&&g.t>=q.t).reduce((s,g)=>s+Math.max(0,-(g.net[q.to.toLowerCase()]||0)),0);
+    if(sold)note.push(`${sh(q.f)} sent ${nf(q.v)} PACK to ${sh(q.to)}, which then sold ${nf(sold)} to the pool. Shared ownership is not proven, so this is not counted as a sale by the holder.`)}
+  $('watch').innerHTML=note.map(t=>`<p class="watch">Watch: ${esc(t)}</p>`).join('');
+}
+async function gecko(){S.usd=new Map((await get(GT+'/trades')).data.map(d=>[d.attributes.tx_hash,+d.attributes.volume_in_usd]));trades()}
+function trades(){
+  if(!S.tx)return;const n=Date.now();
+  const mv=S.tx.filter(g=>!g.pool&&g.t>=n-DAY).flatMap(g=>g.legs).filter(l=>l.v>=5e5).sort((a,b)=>b.v-a.v).slice(0,12);
+  $('moves').innerHTML=mv.map(l=>`<tr><td>${when(l.t)}<td>${wal(l.f)}<td>${wal(l.to)}<td class="n">${nf(l.v)}<td class="n">${S.price?usd(l.v*S.price):'–'}<td>${txl(l.h)}</tr>`).join('')||'<tr><td colspan="6">None in the last 24 hours</tr>';
+  for(const k of ['buy','sell']){
+    const all=S.tx.filter(g=>g.kind===k),a=all.filter(g=>g.t>=n-DAY),b=all.length-a.length;
+    $(k+'N').textContent=a.length;pill(k+'D',a.length-b,b?(a.length/b-1)*100:NaN,x=>nf(x),` vs ${b} the day before`);
+    let est=false;const val=g=>S.usd?.get(g.h)??(est=true,g.amt*(S.price||0));
+    $(k+'s').innerHTML=a.map(g=>({g,u:val(g),e:!S.usd?.has(g.h)})).sort((x,y)=>y.u-x.u).slice(0,5).map(({g,u,e})=>`<tr><td>${when(g.t)}<td class="n">${e?'≈ ':''}${usd(u,2)}<td class="n">${nf(g.amt)}<td>${wal(g.who)}<td>${txl(g.h)}</tr>`).join('')||`<tr><td colspan="5">No ${k}s in the last 24 hours</tr>`;
+    $(k+'S').textContent=`Largest ${Math.min(5,a.length)} of ${a.length}. Wallet is where the PACK ${k==='buy'?'ended up':'came from'}, not the relayer that sent the transaction.${est&&a.length?' ≈ uses the current price.':''}${S.partial?' Very busy period: counts may be incomplete.':''}`;
+  }
+}
+async function xdata(){
+  const u=(await get(FX+XU)).user;count('x','x',u.followers);
+  const cut=Date.now()-7*DAY,m=new Map;let cur='',old=false;
+  for(let i=0;i<8&&!old;i++){
+    const r=await get(`${FX}2/profile/${XU}/statuses?with_replies=true${cur?'&cursor='+encodeURIComponent(cur):''}`);
+    if(!r.results?.length)break;
+    for(const s of r.results){const own=s.author?.screen_name===XU,rp=s.reposted_by?.screen_name===XU;if(!own&&!rp)continue;
+      m.set(s.id+(rp?'r':''),{s,t:s.created_timestamp*1000,k:rp?'repost':s.replying_to?'reply':s.quote?'quote':'original'})}
+    const o=[...m.values()].filter(p=>p.k==='original').map(p=>p.t);old=o.length&&Math.min(...o)<cut;
+    if(!r.cursor?.bottom||r.cursor.bottom===cur)break;cur=r.cursor.bottom;if(!old)await pause(300);
+  }
+  const n=Date.now(),P=[...m.values()],a=P.filter(p=>p.t>=n-DAY),b=P.filter(p=>p.t<n-DAY&&p.t>=n-2*DAY),w=P.filter(p=>p.t>=cut),c=k=>a.filter(p=>p.k===k).length;
+  $('posts').textContent=a.length;pill('postsD',a.length-b.length,b.length?(a.length/b.length-1)*100:NaN,x=>nf(x));
+  $('postsS').textContent=`Previous 24h: ${b.length} posts\n${c('original')} original · ${c('quote')} quotes\n${c('reply')} replies · ${c('repost')} reposts\nLast 7 days: ${w.length}${old?'':' or more'} posts`;
+  const sc=p=>p.s.likes+2*p.s.reposts+p.s.replies,own=p=>p.k==='original'||p.k==='quote';
+  const best=(a.some(own)?a:w).filter(own).sort((x,y)=>sc(y)-sc(x))[0];if(!best){$('best').innerHTML='<h3>Top post</h3><p class="sub">No original posts this week</p>';return}
+  const s=best.s;
+  $('best').innerHTML=`<h3>Top post by engagement, ${best.t>=n-DAY?'last 24h':'last 7 days'}</h3><p class="sub">@${XU} · ${when(best.t)} · ${best.k==='quote'?'quote post':'original post'}</p><p class="post">${esc(s.text)}</p><div class="stats">${[['Likes',s.likes],['Reposts',s.reposts],['Replies',s.replies],['Views',s.views]].map(([l,v])=>`<div><b>${v==null?'–':nf(v)}</b>${l}</div>`).join('')}</div><a href="https://x.com/${XU}/status/${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Open on X</a>`;
+}
+function telegram(){
+  const g=window.TG;
+  if(g?.members){const t=Date.parse(g.at),day=new Date(t).toLocaleDateString('sv-SE',TZ);count('tg','tg',g.members,day);$('tgS').textContent=`${nf(g.online||0)} online · read ${when(t)}`}
+  else{$('tg').textContent='628';$('tgD').textContent='29 Dec, from the PDF';$('tgS').textContent='Tap the Telegram link for the current count'}
+}
+const jobs={DexScreener:market,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};
+async function run(names){
+  await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0}));
+  const bad=Object.entries(err);$('status').className=bad.length?'bad':'';
+  $('status').textContent=bad.length?'Not updated: '+bad.map(([k,m])=>`${k} (${m})`).join(', ')+'. Any figures shown from there are the last ones loaded.':'All live sources loaded.';
+  $('stamp').textContent=(bad.length?`${bad.length} source${bad.length>1?'s':''} failed · `:'')+'Checked '+when(Date.now());
+}
+const seg=(id,opts,cur,fn)=>{const e=$(id);e.innerHTML=opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
+  e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;for(const o of e.children)o.setAttribute('aria-pressed',o===b);fn(b.dataset.v);draw()}};
+seg('range',[[14,'14 days'],[30,'30 days'],[90,'90 days'],[200,'All']],range,v=>{range=+v;store.set('range',range)});
+seg('metric',[['price','Price'],['cap','Market cap']],metric,v=>metric=v);
+const al=store.get('alert',{b:.0001687,p:10});$('base').value=al.b;$('pct').value=al.p;
+$('base').oninput=$('pct').oninput=alertBox;$('rebase').onclick=()=>{if(S.price){$('base').value=S.price;alertBox()}};
+
+$('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Refreshing…';await run(Object.keys(jobs));b.disabled=false;b.textContent='Refresh now'};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});addEventListener('beforeprint',draw);
+telegram();run(Object.keys(jobs));
+let full=Date.now();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const all=Date.now()-full>300000;if(all)full=Date.now();run(all?Object.keys(jobs):['DexScreener'])});
+setInterval(()=>document.hidden||run(['DexScreener']),60000);
+setInterval(()=>document.hidden||run(Object.keys(jobs).slice(1)),300000);
+}
+</script>
+</body>
+</html>
