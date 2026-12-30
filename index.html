@@ -88,6 +88,19 @@ details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;
 #src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}#src p{margin:0 0 8px}.bad{color:var(--down)}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
 dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--mute);font-size:15px}dialog input{width:150px}
+/* wallet trace */
+.tr{min-height:0;width:26px;height:26px;padding:4px;margin-left:4px;border:0;background:none;color:var(--mute);vertical-align:middle}.tr:hover{color:var(--lime)}.tr svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#trForm input{flex:1 1 240px;min-width:0;margin-left:0}#trForm{margin-bottom:0}
+.bdg{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2a302d;color:var(--ink);font:600 13px var(--num)}.bdg.me{background:var(--lime);color:#10140a}
+.grp{display:grid;margin-top:8px}.grp>div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.grp>div:first-child{border-top:0}
+.grp .sub{margin:2px 0 0;overflow-wrap:anywhere}.grp .hide{min-height:36px;padding:0 10px;font-size:13px}.grp .off{opacity:.45}
+.tape{margin-top:10px}.tape>*{display:grid;grid-template-columns:44px 28px minmax(0,1fr) minmax(86px,auto);gap:10px;align-items:center;min-height:50px;padding:5px 0;border-top:1px solid var(--line);color:var(--ink)}
+.tape a:hover{background:var(--row);text-decoration:none}.tape .hd{min-height:32px;border:0;color:var(--mute);font-size:13px}.tape .hd :last-child{text-align:right}
+.tape .age{color:var(--mute);font-size:14px}.tape .bar2{height:24px;border-radius:5px;min-width:3px}
+.tape .buy{background:linear-gradient(90deg,#1a331c,#4f9a3a)}.tape .sell{background:linear-gradient(90deg,#3b1a1a,#c94f46)}.tape .move{background:linear-gradient(90deg,#1c2733,#46749c)}
+.tape .val{text-align:right;font:500 15px var(--num);white-space:nowrap}.tape .val small{display:block;font:12px Inter,"Segoe UI",sans-serif;color:var(--mute)}
+.tape .val.buy,.tape .val.sell,.tape .val.move{background:none}.tape .val.buy{color:var(--up)}.tape .val.sell{color:var(--down)}
+.first{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 0}.first b{font:500 17px var(--num)}
 #lock table{font-size:13px}#lock td,#lock th{padding-inline:4px}#p-trades .c6 td,#p-trades .c6 th{padding-inline:6px}@media(max-width:1200px){#p-trades .c6{grid-column:span 12}} until the first figures arrive */
 .big:empty::before,.pill:empty::before,#dig:empty::before,#best:empty::before,#impB:empty::before,.plot:empty::before,tbody:empty::before,#lockT:empty::before{content:"";display:block;height:1em;width:6em;max-width:100%;border-radius:8px;background:#262c28;animation:pulse 1.3s ease-in-out infinite alternate}
 .pill:empty{background:none;padding:0}.pill:empty::before{height:20px;width:8em}#dig:empty::before,#best:empty::before,.plot:empty::before{height:170px;width:100%}#impB:empty::before{height:48px;width:100%}#dig:empty{margin-inline:0}tbody:empty::before{height:120px;width:min(560px,75vw);margin-top:12px}
@@ -176,6 +189,9 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 <section class="panel" id="p-wallets" role="tabpanel" aria-labelledby="t-wallets" hidden>
   <h2>Wallets</h2>
   <div class="grid">
+    <div class="card c12"><h3>Trace a wallet</h3><p class="sub">See every buy and sell of a wallet, and of the wallets it exchanged PACK with. So also when someone buys with one wallet and sells with another.</p>
+      <form class="row" id="trForm"><input id="trIn" aria-label="Wallet address to trace" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wallet address, 0x…"><button class="go">Trace wallet</button></form>
+      <p class="sub" id="trMsg" role="status" style="margin-top:10px"></p><div id="trOut"></div></div>
     <div class="card c12"><h3>Watchlist</h3><p class="sub">Saved on this device only. Names also appear on the other tabs.</p>
       <table class="cards" style="margin-top:8px"><thead><tr><th>Wallet<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>Last 7 days<th></tr></thead><tbody id="wT"></tbody></table>
       <form class="row" id="wForm"><label>Address<input id="wAddr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" style="width:340px"></label><label>Name<input id="wName" maxlength="30" autocomplete="off" style="width:170px"></label><button>Add wallet</button></form>
@@ -239,7 +255,7 @@ const when=t=>new Date(t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'sho
 const dU=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'});
 const today=()=>new Date().toLocaleDateString('sv-SE',TZ);
 const sh=a=>a.slice(0,6)+'…'+a.slice(-4), key=a=>sh(a).toLowerCase();
-const wal=a=>`<a href="${BS}/address/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(sh(a))}</a>${named(a)}`;
+const wal=a=>`<a href="${BS}/address/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(sh(a))}</a><button type="button" class="tr" data-w="${esc(a.toLowerCase())}" aria-label="Trace ${esc(sh(a))}" title="Trace this wallet"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button>${named(a)}`;
 const named=a=>{const w=watchl.find(w=>w.a===a.toLowerCase());return w?`<span class="nm">${esc(w.n)}</span>`:''};
 const txl=h=>`<a href="${BS}/tx/${encodeURIComponent(h)}" target="_blank" rel="noopener">${esc(sh(h))}</a>`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('pack.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pack.'+k,JSON.stringify(v))}catch{}}};
@@ -606,7 +622,99 @@ $('wForm').onsubmit=e=>{e.preventDefault();const a=$('wAddr').value.trim().toLow
   if(!/^0x[0-9a-f]{40}$/.test(a)){$('wErr').textContent='That is not a full wallet address. It starts with 0x and has 42 characters.';return}
   const old=watchl.find(w=>w.a===a);if(!old&&watchl.length>=20){$('wErr').textContent='The watchlist holds up to 20 wallets. Remove one first.';return}
   $('wErr').textContent='';if(old)old.n=n||old.n;else watchl.push({a,n:n||'Watched'});$('wAddr').value=$('wName').value='';watchSave();balances().catch(()=>{$('wErr').textContent='Balance not loaded yet. It will be tried again at the next refresh.'})};
-$('wT').onclick=e=>{const b=e.target.closest('button');if(b){watchl.splice(+b.dataset.i,1);watchSave()}};
+$('wT').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){watchl.splice(+b.dataset.i,1);watchSave()}};
+// Wallet trace. ledger.json holds the older transactions, the newest blocks come live from the chain.
+// PACK bought by one wallet can only be sold by another after a transfer, so transfers are what links wallets.
+const SKIP=new Set([PM,LOCK.toLowerCase(),T.toLowerCase(),'0x'+'0'.repeat(40),'0x000000000000000000000000000000000000dead']),HUB=20,BUSY=8,LINK=1e4,MAXW=12;
+const plink=n=>n>=1e6?nf(n/1e6,1).replace('.0','')+'M':n>=1e3?nf(n/1e3)+'k':nf(n);
+const ago=t=>{const m=Math.max(0,Date.now()-t)/6e4;return m<60?Math.floor(m)+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d'};
+const day1=t=>new Date(t).toLocaleDateString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric'});
+let led,ledBusy,tr=null;
+async function ledger(say){
+  const m=await import('./ledger.mjs');
+  if(!led){say('Loading all PACK transactions…');const d=await once('ledger.json');led={block:d.block,eth:d.eth,tx:m.unpack(d),rpc:m.rpc};
+    m.ethPrices(1).then(e=>{Object.assign(led.eth,e);index();if(tr)traceDraw()}).catch(()=>{})}
+  if(Date.now()-(led.at||0)>6e4){
+    const to=await m.latest();if(to>led.block){const seen=new Set(led.tx.slice(-3000).map(g=>g.h));led.tx.push(...(await m.read(led.block+1,to,p=>p<1&&say(`Reading the newest blocks… ${nf(p*100)}%`))).filter(g=>!seen.has(g.h)));led.block=to}
+    led.at=Date.now();index();
+  }
+}
+// Per wallet: its trades and transfers, and how much PACK went to and from every other wallet.
+function index(){
+  const W=new Map,at=a=>{let w=W.get(a);if(!w)W.set(a,w={ev:[],peer:new Map,bal:0,got:0});return w},days=Object.keys(led.eth).sort(),live=S.dex?S.dex.priceUsd/S.dex.priceNative:0;let price=0;
+  const ethAt=t=>{const d=new Date(t).toISOString().slice(0,10);if(live&&Date.now()-t<DAY/2)return live;return led.eth[d]||led.eth[days.filter(x=>x<d).pop()]||led.eth[days[0]]||0};
+  for(const g of led.tx){
+    const t=g.t*1000,n=Object.entries(g.net),p=g.net[PM]||0,trade=g.e>0&&p;
+    if(trade){const u=g.e*ethAt(t);if(Math.abs(p)>=1000)price=u/Math.abs(p);
+      for(const [a,v] of n){const w=at(a);w.bal+=v;if(a===PM)continue;
+        if(v>0!==p>0)w.ev.push({k:v>0?'buy':'sell',t,h:g.h,v:Math.abs(v),u:u*Math.min(1,Math.abs(v/p))});
+        else w.ev.push({k:'in',t,h:g.h,v:Math.abs(v),u:Math.abs(v)*price,o:null})}
+    }else{const s=n.filter(x=>x[1]<0),r=n.filter(x=>x[1]>0),sum=r.reduce((q,x)=>q+x[1],0);for(const [a,v] of n)at(a).bal+=v;
+      for(const [a,x] of s)for(const [b,y] of r){const v=-x*y/sum,e={t,h:g.h,v,u:v*price},A=at(a),B=at(b);
+        A.ev.push({...e,k:'out',o:b});B.ev.push({...e,k:'in',o:a});
+        if(v<LINK/10||SKIP.has(a)||SKIP.has(b))continue;
+        for(const [M,o,f] of [[A,b,'out'],[B,a,'in']]){let q=M.peer.get(o);if(!q)M.peer.set(o,q={in:0,out:0,t0:t,t1:t});q[f]+=v;q.t1=t}}}
+  }
+  for(const w of W.values())w.got=w.ev.reduce((s,e)=>e.k==='buy'||e.k==='in'?s+e.v:s,0);
+  led.W=W;
+}
+const isHub=a=>(led.W.get(a)?.peer.size||0)>=HUB;
+// A link counts when it is at least 5% of all PACK that one of the two wallets ever got. Smaller ones are shown but left out of the figures.
+const strong=(a,b,q)=>q.in+q.out>=.05*Math.min(led.W.get(a).got,led.W.get(b).got);
+// Follows transfers up to three wallets away, but not beyond a wallet that deals with many others: that would link strangers.
+function group(a){
+  const out=[{a,d:0}],seen=new Set([a]),shared=[];let more=0;
+  for(let i=0;i<out.length;i++){const c=out[i];if(i&&(c.d>=3||c.weak||led.W.get(c.a).peer.size>=BUSY))continue;if(i&&isHub(a))break;
+    for(const [b,q] of [...led.W.get(c.a).peer].filter(x=>x[1].in+x[1].out>=LINK).sort((x,y)=>y[1].in+y[1].out-x[1].in-x[1].out)){
+      const weak=!strong(c.a,b,q);if(weak&&i)continue;
+      if(seen.has(b)){const s=shared.find(s=>s.a===b);if(s)s.l.push({from:c.a,q});continue}
+      seen.add(b);if(isHub(b))shared.push({a:b,l:[{from:c.a,q}]});else if(out.length<MAXW)out.push({a:b,d:c.d+1,from:c.a,q,weak});else more++}}
+  return{out,shared,more};
+}
+async function trace(raw){
+  const a=raw.trim().toLowerCase().match(/0x[0-9a-f]{40}(?![0-9a-f])/)?.[0],say=(t,bad)=>{$('trMsg').textContent=t;$('trMsg').classList.toggle('bad',!!bad)};
+  if(!a){say('That is not a full wallet address. It starts with 0x and has 42 characters.',1);return}
+  $('trIn').value=a;if(SKIP.has(a)){$('trOut').innerHTML='';tr=null;say('This is the pool, the lock or the token itself, not a wallet.',1);return}
+  const id=ledBusy=Symbol();$('trOut').innerHTML='';tr=null;say('Loading…');
+  try{await ledger(t=>id===ledBusy&&say(t))}catch(e){if(id===ledBusy)say('The transactions could not be loaded. Try again in a moment.',1);return}
+  if(id!==ledBusy)return;
+  if(!led.W.has(a)){say('This wallet has never held PACK.',1);return}
+  say('');tr={a,...group(a),f:'all',n:30,code:{}};tr.off=new Set(tr.out.filter(x=>x.weak).map(x=>x.a));traceDraw();const cur=tr;
+  try{const l=[...tr.out,...tr.shared].map(x=>x.a),j=await led.rpc(l.map((x,i)=>({jsonrpc:'2.0',id:i,method:'eth_getCode',params:[x,'latest']})));
+    // 0xef0100 marks a normal wallet with smart features.
+    if(Array.isArray(j)&&cur===tr){for(const r of j)tr.code[l[r.id]]=!!r.result&&r.result!=='0x'&&!r.result.startsWith('0xef0100');traceDraw()}}catch{}
+}
+function traceDraw(){
+  const {out,shared,off,f}=tr,L=a=>{const i=out.findIndex(x=>x.a===a);return i<0?'':String.fromCharCode(65+i)},on=out.filter(x=>!off.has(x.a)),sum=(l,k,q)=>l.reduce((s,e)=>e.k===k?s+e[q]:s,0);
+  const bd=a=>`<span class="bdg${a===tr.a?' me':''}">${L(a)}</span>`,nm=a=>L(a)?`wallet ${L(a)}`:(watchl.find(w=>w.a===a)?.n||sh(a));
+  const ev=on.flatMap(x=>led.W.get(x.a).ev.map(e=>({...e,a:x.a}))).sort((x,y)=>x.t-y.t);
+  // Average buy price so far, to show what each sale made.
+  let bv=0,bu=0;for(const e of ev){if(e.k==='buy'){bv+=e.v;bu+=e.u}else if(e.k==='sell'&&bv&&e.v)e.r=(e.u/e.v)/(bu/bv)-1}
+  const buys=ev.filter(e=>e.k==='buy'),sells=ev.filter(e=>e.k==='sell'),sv=sum(ev,'sell','v'),su=sum(ev,'sell','u'),bal=on.reduce((s,x)=>s+Math.max(0,led.W.get(x.a).bal),0);
+  const sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0,cap=p=>sup?` (market cap ${comp(p*sup)})`:'',cell=(t,v,s)=>`<div>${t}<b>${v}</b>${s||''}</div>`,pc=r=>`${r>=0?'+':'−'}${nf(Math.abs(r)*100)}%`;
+  const link=(from,q)=>[q.in&&`sent ${plink(q.in)} PACK to ${nm(from)}`,q.out&&`got ${plink(q.out)} PACK from ${nm(from)}`].filter(Boolean).join(' and ')+`, ${day1(q.t0)}${day1(q.t1)===day1(q.t0)?'':' to '+day1(q.t1)}`;
+  const f1=buys.find(e=>e.u>=1)||buys[0],s1=sells.find(e=>e.u>=1)||sells[0],other=f1&&s1&&sells.some(e=>e.a!==f1.a);
+  const src=ev.filter(e=>e.k==='in'&&!L(e.o)).sort((x,y)=>y.v-x.v)[0];
+  let h=`<div class="foot">${cell('Bought',usd(bu),plink(bv)+' PACK')}${cell('Sold',usd(su),plink(sv)+' PACK')}${cell('Sold minus bought',(su<bu?'−':'+')+usd(Math.abs(su-bu)))}${cell('Still held',plink(bal)+' PACK',S.price?'≈ '+usd(bal*S.price):'')}</div>`;
+  h+=`<div class="first">${f1?`<div class="sub" style="margin:0">First buy</div><b>${usd(f1.u)}</b> for ${nf(f1.v)} PACK by ${nm(f1.a)} on ${when(f1.t)}<p class="sub">Price ${px(f1.u/f1.v)}${cap(f1.u/f1.v)}. Average over ${buys.length} buy${buys.length>1?'s':''}: ${px(bu/bv)}.${sells.length?` Average sale: ${px(su/sv)}, ${pc(su/sv/(bu/bv)-1)} against the average buy.`:' Nothing sold so far.'}${other?` Sold with ${[...new Set(sells.map(e=>L(e.a)))].sort().map(x=>'wallet '+x).join(', ')}.`:''}</p>`
+    :`<div class="sub" style="margin:0">First buy</div>No buy found for these wallets.${src?` The largest amount came in as ${plink(src.v)} PACK ${!src.o?'inside a trade':src.o===PM?'from the pool (fees or liquidity)':/^0x0+$/.test(src.o)?'at the launch of the token':src.o===LOCK.toLowerCase()?'from the lock':'from '+esc(nm(src.o))} on ${when(src.t)}.`:''}`}</div>`;
+  h+=`<h3 style="margin-top:22px">${out.length>1?`${out.length} linked wallets`:'No linked wallets found'}</h3><p class="sub">${out.length>1?'Linked because PACK moved directly between them. That often means one owner, but it can also be a gift or a private sale. Hide a wallet to leave it out of the figures.'+(out.some(x=>x.weak)?' Wallets with only a small transfer start hidden.':'')+(isHub(tr.a)?' Careful: the wallet you searched deals with '+led.W.get(tr.a).peer.size+' wallets, so many of these are probably other people.':''):'This wallet did not exchange PACK with another wallet that can be followed.'}${tr.more?` ${tr.more} more not shown.`:''}</p><div class="grp">`+
+    out.map((x,i)=>{const w=led.W.get(x.a),b=sum(w.ev,'buy','u'),s=sum(w.ev,'sell','u'),o=off.has(x.a),fb=w.ev.filter(e=>e.k==='buy').sort((p,q)=>p.t-q.t),q1=fb.find(e=>e.u>=1)||fb[0];
+      return `<div class="${o?'off':''}">${bd(x.a)}<div>${wal(x.a)}${tr.code[x.a]?'<span class="tag">contract</span>':''}<p class="sub">${i?esc(link(x.from,x.q)).replace(/^./,c=>c.toUpperCase()):'The wallet you searched'}</p><p class="sub">${b?`<span class="pill up">Bought ${usd(b)}</span> `:''}${s?`<span class="pill down">Sold ${usd(s)}</span> `:''}${!b&&!s?'No trades. ':''}Holds ${plink(Math.max(0,w.bal))}</p>${q1?`<p class="sub">First buy ${day1(q1.t)}, ${usd(q1.u)} at ${px(q1.u/q1.v)}</p>`:''}</div>${i?`<button type="button" class="hide" data-hide="${x.a}">${o?'Show':'Hide'}</button>`:'<span></span>'}</div>`}).join('')+'</div>';
+  if(shared.length)h+=`<details${shared.length<4?' open':''}><summary>${shared.length} shared wallet${shared.length>1?'s':''}, not followed</summary><p class="sub">These exchange PACK with ${HUB} or more wallets, like a team wallet or a swap service. What happened to the PACK after that cannot be tied to one person.</p><div class="grp">${shared.map(x=>`<div><span class="bdg">·</span><div>${wal(x.a)}${tr.code[x.a]?'<span class="tag">contract</span>':''}<p class="sub">${led.W.get(x.a).peer.size} wallets · ${x.l.slice(0,3).map(l=>esc(link(l.from,l.q))).join('; ')}</p></div><span></span></div>`).join('')}</div></details>`;
+  const mv=ev.filter(e=>e.k==='in'||e.k==='out').filter(e=>!(e.k==='in'&&e.o&&L(e.o)&&!off.has(e.o))),list=(f==='buy'?buys:f==='sell'?sells:f==='move'?mv:[...buys,...sells]).slice().sort((x,y)=>y.t-x.t),mx=Math.max(...list.map(e=>e.u),1e-9);
+  h+=`<h3 style="margin-top:22px">Activity</h3><div class="seg fit" id="trF" style="margin-top:10px">${[['all','Trades'],['buy','Buys'],['sell','Sells'],['move','Transfers']].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===f}">${t}</button>`).join('')}</div><div class="tape"><div class="hd"><span>Age</span><span></span><span>Size</span><span>Value then</span></div>`+
+    list.slice(0,tr.n).map(e=>{const m=e.k==='in'||e.k==='out',c=m?'move':e.k,who=e.o===null?'a trade':e.o===PM?'pool':/^0x0+$/.test(e.o||'')?'launch':e.o===LOCK.toLowerCase()?'lock':e.o&&nm(e.o);
+      return `<a href="${BS}/tx/${esc(e.h)}" target="_blank" rel="noopener" title="${when(e.t)}" aria-label="Wallet ${L(e.a)} ${m?(e.k==='in'?'received from ':'sent to ')+esc(who):e.k==='buy'?'bought':'sold'} ${usd(e.u,2)}, ${when(e.t)}"><span class="age">${ago(e.t)}</span>${bd(e.a)}<span class="bar2 ${c}" style="width:${(e.u/mx*100).toFixed(1)}%"></span><span class="val ${c}">${usd(e.u,e.u<100?2:0)}<small>${plink(e.v)}${m?(e.k==='in'?' from ':' to ')+esc(who):e.r!=null?' · '+pc(e.r):''}</small></span></a>`}).join('')+'</div>'+
+    (list.length?'':`<p class="sub">None</p>`)+(list.length>tr.n?`<div class="row"><button type="button" id="trMore">Show ${Math.min(50,list.length-tr.n)} more of ${nf(list.length)}</button></div>`:'')+
+    `<p class="sub" style="margin-top:12px">Since the launch of PACK. Dollar values use the ETH price of that day${f==='move'?' and the PACK price at that moment':''}. ${f==='move'?'':'The percentage at a sale compares it with the average buy price up to then. '}Tap a row for the transaction. PACK that went through an exchange or swap service cannot be followed.</p>`;
+  $('trOut').innerHTML=h;
+}
+$('trForm').onsubmit=e=>{e.preventDefault();trace($('trIn').value)};
+$('trOut').onclick=e=>{const b=e.target.closest('button');if(!b||!tr)return;
+  if(b.dataset.f){tr.f=b.dataset.f;tr.n=30}else if(b.dataset.hide){const a=b.dataset.hide;tr.off.has(a)?tr.off.delete(a):tr.off.add(a)}else if(b.id==='trMore')tr.n+=50;else return;
+  const k=b.dataset.f?`[data-f="${b.dataset.f}"]`:b.dataset.hide&&`[data-hide="${b.dataset.hide}"]`;traceDraw();if(k)$('trOut').querySelector(k)?.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('.tr');if(b){go('wallets');trace(b.dataset.w)}});
 go(location.hash.slice(5));telegram();run(Object.keys(jobs));
 let full=Date.now();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const all=Date.now()-full>300000;if(all)full=Date.now();run(all?Object.keys(jobs):['DexScreener'])});

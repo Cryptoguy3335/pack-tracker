@@ -13,10 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: node collect.mjs
+      # A failed ledger update may not hold up the daily figures; the page reads what is missing itself.
+      - run: node ledger.mjs
+        continue-on-error: true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history.json
+          git add history.json ledger.json
           git diff --cached --quiet && exit 0
           git commit -m "Update history"
           git pull --rebase
