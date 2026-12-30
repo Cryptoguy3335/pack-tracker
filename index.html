@@ -288,19 +288,29 @@ function trades(){
   }
 }
 async function xdata(){
-  const u=(await get(FX+XU)).user;count('x','x',u.followers);
+  let bad;
+  try{const u=(await get(FX+XU)).user;count('x','x',u.followers);store.set('xf',{v:u.followers,at:Date.now()})}
+  catch(e){bad=e;const c=store.get('xf');if(c){$('x').textContent=nf(c.v);$('xD').className='pill';$('xD').textContent='Last read '+when(c.at)}}
+  try{await xposts()}catch(e){bad=e;const c=store.get('xp');if(c)showPosts(c)}
+  if(bad)throw bad;
+}
+async function xposts(){
   const cut=Date.now()-7*DAY,m=new Map;let cur='',old=false;
   for(let i=0;i<8&&!old;i++){
     const r=await get(`${FX}2/profile/${XU}/statuses?with_replies=true${cur?'&cursor='+encodeURIComponent(cur):''}`);
     if(!r.results?.length)break;
     for(const s of r.results){const own=s.author?.screen_name===XU,rp=s.reposted_by?.screen_name===XU;if(!own&&!rp)continue;
-      m.set(s.id+(rp?'r':''),{s,t:s.created_timestamp*1000,k:rp?'repost':s.replying_to?'reply':s.quote?'quote':'original'})}
+      m.set(s.id+(rp?'r':''),{s:{id:s.id,text:s.text,likes:s.likes,reposts:s.reposts,replies:s.replies,views:s.views},t:s.created_timestamp*1000,k:rp?'repost':s.replying_to?'reply':s.quote?'quote':'original'})}
     const o=[...m.values()].filter(p=>p.k==='original').map(p=>p.t);old=o.length&&Math.min(...o)<cut;
     if(!r.cursor?.bottom||r.cursor.bottom===cur)break;cur=r.cursor.bottom;if(!old)await pause(300);
   }
-  const n=Date.now(),P=[...m.values()],a=P.filter(p=>p.t>=n-DAY),b=P.filter(p=>p.t<n-DAY&&p.t>=n-2*DAY),w=P.filter(p=>p.t>=cut),c=k=>a.filter(p=>p.k===k).length;
+  if(!m.size)throw Error('no posts returned');
+  const c={P:[...m.values()],old:!!old,at:Date.now()};store.set('xp',c);showPosts(c,true);
+}
+function showPosts({P,old,at},fresh){
+  const n=at,cut=n-7*DAY,a=P.filter(p=>p.t>=n-DAY),b=P.filter(p=>p.t<n-DAY&&p.t>=n-2*DAY),w=P.filter(p=>p.t>=cut),c=k=>a.filter(p=>p.k===k).length;
   $('posts').textContent=a.length;pill('postsD',a.length-b.length,b.length?(a.length/b.length-1)*100:NaN,x=>nf(x));
-  $('postsS').textContent=`Previous 24h: ${b.length} posts\n${c('original')} original · ${c('quote')} quotes\n${c('reply')} replies · ${c('repost')} reposts\nLast 7 days: ${w.length}${old?'':' or more'} posts`;
+  $('postsS').textContent=`Previous 24h: ${b.length} posts\n${c('original')} original · ${c('quote')} quotes\n${c('reply')} replies · ${c('repost')} reposts\nLast 7 days: ${w.length}${old?'':' or more'} posts${fresh?'':'\nLast read '+when(at)}`;
   const sc=p=>p.s.likes+2*p.s.reposts+p.s.replies,own=p=>p.k==='original'||p.k==='quote';
   const best=(a.some(own)?a:w).filter(own).sort((x,y)=>sc(y)-sc(x))[0];if(!best){$('best').innerHTML='<h3>Top post</h3><p class="sub">No original posts this week</p>';return}
   const s=best.s;
@@ -311,11 +321,12 @@ function telegram(){
   if(g?.members){const t=Date.parse(g.at),day=new Date(t).toLocaleDateString('sv-SE',TZ);count('tg','tg',g.members,day);$('tgS').textContent=`${nf(g.online||0)} online · read ${when(t)}`}
   else{$('tg').textContent='628';$('tgD').textContent='29 Dec, from the PDF';$('tgS').textContent='Tap the Telegram link for the current count'}
 }
-const jobs={DexScreener:market,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};
+const jobs={DexScreener:market,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
 async function run(names){
   await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0}));
-  const bad=Object.entries(err);$('status').className=bad.length?'bad':'';
-  $('status').textContent=bad.length?'Not updated: '+bad.map(([k,m])=>`${k} (${m})`).join(', ')+'. Any figures shown from there are the last ones loaded.':'All live sources loaded.';
+  const bad=Object.entries(err),wait=Object.keys(busy).filter(k=>busy[k]);
+  if(err.X&&names.includes('X')){clearTimeout(xt);xt=setTimeout(()=>run(['X']),45000)}$('status').className=bad.length?'bad':'';
+  $('status').textContent=bad.length?'Not updated: '+bad.map(([k,m])=>`${k} (${m})`).join(', ')+'. Any figures shown from there are the last ones loaded.':wait.length?'Still loading: '+wait.join(', ')+'.':'All live sources loaded.';
   $('stamp').textContent=(bad.length?`${bad.length} source${bad.length>1?'s':''} failed · `:'')+'Checked '+when(Date.now());
 }
 const seg=(id,opts,cur,fn)=>{const e=$(id);e.innerHTML=opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
