@@ -189,8 +189,8 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 <section class="panel" id="p-wallets" role="tabpanel" aria-labelledby="t-wallets" hidden>
   <h2>Wallets</h2>
   <div class="grid">
-    <div class="card c12"><h3>Trace a wallet</h3><p class="sub">See every buy and sell of a wallet, and of the wallets it exchanged PACK with. So also when someone buys with one wallet and sells with another.</p>
-      <form class="row" id="trForm"><input id="trIn" aria-label="Wallet address to trace" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wallet address, 0x…"><button class="go">Trace wallet</button></form>
+    <div class="card c12"><h3>Trace a wallet</h3><p class="sub">See every buy and sell of a wallet, and of the wallets it exchanged PACK with. So also when someone buys with one wallet and sells with another. You can also paste a transaction to find who made that trade.</p>
+      <form class="row" id="trForm"><input id="trIn" aria-label="Wallet address or transaction to trace" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wallet or transaction, 0x…"><button class="go">Trace wallet</button></form>
       <p class="sub" id="trMsg" role="status" style="margin-top:10px"></p><div id="trOut"></div></div>
     <div class="card c12"><h3>Watchlist</h3><p class="sub">Saved on this device only. Names also appear on the other tabs.</p>
       <table class="cards" style="margin-top:8px"><thead><tr><th>Wallet<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>Last 7 days<th></tr></thead><tbody id="wT"></tbody></table>
@@ -672,17 +672,36 @@ function group(a){
   return{out,shared,more};
 }
 async function trace(raw){
-  const a=raw.trim().toLowerCase().match(/0x[0-9a-f]{40}(?![0-9a-f])/)?.[0],say=(t,bad)=>{$('trMsg').textContent=t;$('trMsg').classList.toggle('bad',!!bad)};
-  if(!a){say('That is not a full wallet address. It starts with 0x and has 42 characters.',1);return}
-  $('trIn').value=a;if(SKIP.has(a)){$('trOut').innerHTML='';tr=null;say('This is the pool, the lock or the token itself, not a wallet.',1);return}
+  const q=raw.trim().toLowerCase(),hash=q.match(/0x[0-9a-f]{64}(?![0-9a-f])/)?.[0];let a=q.match(/0x[0-9a-f]{40}(?![0-9a-f])/)?.[0],note='';const say=(t,bad)=>{$('trMsg').textContent=t;$('trMsg').classList.toggle('bad',!!bad)};
+  if(!a&&!hash){say('That is not a full wallet address or transaction. An address starts with 0x and has 42 characters, a transaction has 66.',1);$('trOut').innerHTML='';tr=null;return}
+  if(hash)a='';$('trIn').value=hash||a;if(SKIP.has(a)){$('trOut').innerHTML='';tr=null;say('This is the pool, the lock or the token itself, not a wallet.',1);return}
   const id=ledBusy=Symbol();$('trOut').innerHTML='';tr=null;say('Loading…');
   try{await ledger(t=>id===ledBusy&&say(t))}catch(e){if(id===ledBusy)say('The transactions could not be loaded. Try again in a moment.',1);return}
   if(id!==ledBusy)return;
-  if(!led.W.has(a)){say('This wallet has never held PACK.',1);return}
-  say('');tr={a,...group(a),f:'all',n:30,code:{}};tr.off=new Set(tr.out.filter(x=>x.weak).map(x=>x.a));traceDraw();const cur=tr;
+  if(hash){
+    const g=led.tx.find(g=>g.h===hash),e=g&&Object.keys(g.net).flatMap(w=>SKIP.has(w)?[]:led.W.get(w).ev.filter(e=>e.h===hash).map(e=>({...e,a:w}))).sort((x,y)=>({buy:0,sell:0,out:1,in:2})[x.k]-({buy:0,sell:0,out:1,in:2})[y.k]||y.v-x.v)[0];
+    if(!e){say('No PACK moved in this transaction. A trade from the last minute can take a moment to show up.',1);return}
+    a=e.a;note=`This transaction: wallet A ${({buy:'bought',sell:'sold',out:'sent',in:'received'})[e.k]} ${nf(e.v)} PACK (${usd(e.u,2)}) on ${when(e.t)}.`;
+  }
+  if(!led.W.has(a)){
+    say('This address has never held PACK. Checking if it sends trades for other wallets…');let l=[],ok=false;
+    try{l=await sentBy(a);ok=true}catch{}
+    if(id!==ledBusy)return;
+    say('This address has never held PACK itself.'+(l.length?` It only sent transactions for ${l.length===1?'the wallet':'the wallets'} below, as a service does for smart wallets.`:ok?' It did not send any of the newest PACK transactions either.':'')+' To find who made a certain trade, paste the link or code of that transaction.',!l.length);
+    $('trOut').innerHTML=l.length?`<div class="grp">${l.map(x=>`<div><span class="bdg">·</span><div>${wal(x.a)}<p class="sub">${x.n} of the newest PACK transactions, last on ${when(x.t)}</p></div><button type="button" class="hide" data-go="${x.a}">Trace</button></div>`).join('')}</div>`:'';return;
+  }
+  say(note);tr={a,...group(a),f:'all',n:30,code:{}};tr.off=new Set(tr.out.filter(x=>x.weak).map(x=>x.a));traceDraw();const cur=tr;
   try{const l=[...tr.out,...tr.shared].map(x=>x.a),j=await led.rpc(l.map((x,i)=>({jsonrpc:'2.0',id:i,method:'eth_getCode',params:[x,'latest']})));
     // 0xef0100 marks a normal wallet with smart features.
     if(Array.isArray(j)&&cur===tr){for(const r of j)tr.code[l[r.id]]=!!r.result&&r.result!=='0x'&&!r.result.startsWith('0xef0100');traceDraw()}}catch{}
+}
+// Smart wallets let a service send their transactions. Looks up for whom an address sent the newest ones.
+async function sentBy(a){
+  const tx=led.tx.slice(-240).reverse(),m=new Map;
+  for(let i=0;i<tx.length;i+=40){const b=tx.slice(i,i+40),j=await led.rpc(b.map((g,k)=>({jsonrpc:'2.0',id:k,method:'eth_getTransactionByHash',params:[g.h]})));if(!Array.isArray(j))throw Error('chain data not readable');
+    for(const r of j)if(r.result?.from.toLowerCase()===a){const g=b[r.id],w=Object.keys(g.net).filter(k=>!SKIP.has(k)).sort((x,y)=>Math.abs(g.net[y])-Math.abs(g.net[x]))[0];if(!w)continue;const o=m.get(w)||{a:w,n:0,t:0};o.n++;o.t=Math.max(o.t,g.t*1000);m.set(w,o)}
+    await pause(250)}
+  return[...m.values()].sort((x,y)=>y.t-x.t);
 }
 function traceDraw(){
   const {out,shared,off,f}=tr,L=a=>{const i=out.findIndex(x=>x.a===a);return i<0?'':String.fromCharCode(65+i)},on=out.filter(x=>!off.has(x.a)),sum=(l,k,q)=>l.reduce((s,e)=>e.k===k?s+e[q]:s,0);
@@ -711,7 +730,7 @@ function traceDraw(){
   $('trOut').innerHTML=h;
 }
 $('trForm').onsubmit=e=>{e.preventDefault();trace($('trIn').value)};
-$('trOut').onclick=e=>{const b=e.target.closest('button');if(!b||!tr)return;
+$('trOut').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.go){trace(b.dataset.go);return}if(!b||!tr)return;
   if(b.dataset.f){tr.f=b.dataset.f;tr.n=30}else if(b.dataset.hide){const a=b.dataset.hide;tr.off.has(a)?tr.off.delete(a):tr.off.add(a)}else if(b.id==='trMore')tr.n+=50;else return;
   const k=b.dataset.f?`[data-f="${b.dataset.f}"]`:b.dataset.hide&&`[data-hide="${b.dataset.hide}"]`;traceDraw();if(k)$('trOut').querySelector(k)?.focus({preventScroll:true})};
 document.addEventListener('click',e=>{const b=e.target.closest('.tr');if(b){go('wallets');trace(b.dataset.w)}});
