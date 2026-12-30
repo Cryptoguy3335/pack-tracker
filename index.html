@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PACK tracker</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -11,136 +11,215 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PACK">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png?v=2">
+<link rel="icon" type="image/png" href="icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0d0c;--card:#151817;--row:#1b201c;--line:#2b302d;--ink:#f3f5f2;--mute:#a3aaa5;--lime:#b8f22e;--limedim:#5f7d22;--blue:#6fb1ff;--amber:#ffc04d;--up:#86e05c;--upbg:#1a331c;--down:#ff7b70;--downbg:#3b1a1a}
+:root{color-scheme:dark;--bg:#0b0d0c;--card:#151817;--row:#1b201c;--line:#2b302d;--ink:#f3f5f2;--mute:#a3aaa5;--lime:#b8f22e;--blue:#6fb1ff;--amber:#ffc04d;--up:#86e05c;--upbg:#1a331c;--down:#ff7b70;--downbg:#3b1a1a;--side:max(16px,3vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--num:"Space Grotesk","Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",sans-serif;border-top:5px solid var(--lime);overflow-x:clip}
-main,header{max-width:1320px;margin:auto;padding:0 max(16px,3vw)}
-header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:18px;border-bottom:1px solid var(--line)}
-header img{width:60px;height:60px;border-radius:50%}
-h1,h2,h3,.big{font-family:"Space Grotesk","Segoe UI",sans-serif;font-weight:500;margin:0;line-height:1.15}
-h1{font-size:28px}h1 small{font-size:15px;color:var(--lime);margin-left:8px}
-h2{font-size:28px;margin:36px 0 16px}h3{font-size:20px}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+main,.bar{max-width:1240px;margin:auto;padding-inline:var(--side)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px}
+.bar img{width:40px;height:40px;border-radius:50%}
+h1,h2,h3,.big{font-family:var(--num);font-weight:500;margin:0;line-height:1.15}
+h1{font-size:22px}h2{font-size:26px;margin-bottom:16px}h3{font-size:19px}
 .sub{color:var(--mute);font-size:14px;margin:4px 0 0}
-.tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#stamp{font-size:13px;margin:0;white-space:nowrap}
+.hp{margin-left:auto;font:500 16px var(--num);text-align:right;line-height:1.25}.hp small{display:block;font:13px Inter,"Segoe UI",sans-serif;color:var(--mute)}.hp small.u{color:var(--up)}.hp small.d{color:var(--down)}
+[data-tab=overview] .hp{visibility:hidden}
 button,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
 button{cursor:pointer;font-size:14px}button:hover{border-color:var(--lime)}
-button[aria-pressed=true]{background:var(--lime);color:#10140a;border-color:var(--lime)}
+button[aria-pressed=true],.go{background:var(--lime);color:#10140a;border-color:var(--lime)}
+.ico{width:44px;padding:0;display:grid;place-items:center;flex:none}.ico svg,nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico[disabled] svg{animation:spin 1s linear infinite}
 :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(12,minmax(0,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
-.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+/* tabs: a row under the header on a computer, a bar at the bottom on a phone */
+nav{display:flex;gap:4px;max-width:1240px;margin:auto;padding-inline:var(--side)}
+nav button{display:flex;align-items:center;gap:8px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mute);font-size:15px;min-height:48px;padding:0 14px}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected=true]{color:var(--lime);border-color:var(--lime)}
+main{padding-block:24px 40px}
+.panel[hidden]{display:none}.all .panel[hidden]{display:block;margin-bottom:32px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.stack{display:grid;gap:16px;align-content:start}
+.tiles{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile .big{font-size:22px;margin:3px 0 2px}
 .lab{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px}
-.big{font-size:34px;margin:8px 0 10px;overflow-wrap:anywhere}
+.big{font-size:32px;margin:6px 0 8px;overflow-wrap:anywhere;border-radius:6px}
+#price{font-size:clamp(38px,5vw,52px);margin:2px 0 8px}
 .pill{display:inline-block;border-radius:99px;padding:3px 13px;font-size:14px;background:#232826;color:var(--mute);white-space:nowrap}
-.up{background:var(--upbg);color:var(--up)}.down{background:var(--downbg);color:var(--down)}
+.pill.up{background:var(--upbg);color:var(--up)}.pill.down{background:var(--downbg);color:var(--down)}
+.plain{display:block;background:none!important;padding:0;font-size:13px;white-space:normal}
 .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:start;margin-bottom:12px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.plot{position:relative}.plot svg{display:block;width:100%}
+.plot{position:relative;touch-action:pan-y}.plot svg{display:block;width:100%}
 .tip{position:absolute;pointer-events:none;background:#262c28;border:1px solid #49514b;border-radius:8px;padding:7px 10px;font-size:13px;white-space:nowrap;display:none;top:0}
-.foot{display:flex;flex-wrap:wrap;gap:8px 36px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mute)}
-.foot b{display:block;color:var(--ink);font:500 20px "Space Grotesk","Segoe UI",sans-serif}
-.scroll{overflow-x:auto}
+.foot{display:flex;flex-wrap:wrap;gap:8px 32px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mute)}
+.foot b{display:block;color:var(--ink);font:500 19px var(--num)}
+.foot.in{border:0;margin:0;padding:0;gap:8px 22px}
+#dig{margin:10px -10px -8px;display:grid}
+#dig button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px;font-size:15px;line-height:1.4}
+#dig button:first-child{border-top:0}#dig button:hover{background:var(--row)}
+#dig button::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
+#dig .warn{color:var(--amber)}
+.hit{border-color:var(--amber);background:#2b2412}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th{color:var(--mute);font-weight:400;font-size:13px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:9px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
-td.w{white-space:normal;min-width:210px}
+.scroll{overflow-x:auto}
+th{color:var(--mute);font-weight:400;font-size:13px;text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.w{white-space:normal;min-width:200px}
 tbody tr:nth-child(odd){background:var(--row)}
 .n{text-align:right}
-.tag{color:var(--mute);font-size:13px;margin-left:6px}
+.tag{color:var(--mute);font-size:13px;margin-left:6px}.tag:empty{display:none}.nm{display:block;color:var(--mute);font-size:13px}
 .watch{color:var(--amber);margin:14px 0 0;font-size:15px}
-.alert{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.alert label{color:var(--mute);font-size:14px}.alert input{width:150px;margin-left:6px}.alert #pct{width:80px}
-.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0}.row label{color:var(--mute);font-size:14px}.row label{display:flex;align-items:center;max-width:100%}.row input{margin-left:6px;flex:0 1 auto}.nm{display:block;color:var(--amber);font-size:13px}@media(max-width:560px){.row label:has(#wAddr),.row label:has(#wName){width:100%}#wAddr,#wName{flex:1!important;width:auto!important}#t10B{text-align:left!important}}
-.minis{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-.hit{border-color:var(--amber);background:#2b2412}
-.post{font-size:19px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 16px;max-width:70ch}
-.stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-bottom:12px;color:var(--mute);font-size:14px}
-.stats b{display:block;color:var(--ink);font:500 22px "Space Grotesk","Segoe UI",sans-serif}
-details{margin-top:14px;color:var(--mute);font-size:14px}summary{cursor:pointer;padding:8px 0}
-#src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin:36px 0 40px;padding-top:14px}
-#src p{margin:0 0 8px}.bad{color:var(--down)}
-@media(max-width:1000px){.c3,.c4{grid-column:span 6}.c6,.c8{grid-column:span 12}}
-@media(max-width:560px){.c3,.c4{grid-column:span 12}.card{padding:16px}.tools{margin-left:0}}
-@media print{@page{size:A3 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tools,.seg,.alert button,details{display:none}.card{break-inside:avoid}h2{break-after:avoid}}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0}.row label{display:flex;align-items:center;max-width:100%;color:var(--mute);font-size:14px}.row input{margin-left:8px;flex:0 1 auto}
+.minis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.post{font-size:18px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 16px;max-width:66ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-bottom:12px;color:var(--mute);font-size:14px}.stats b{display:block;color:var(--ink);font:500 21px var(--num)}
+details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;padding:10px 0}
+#src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}#src p{margin:0 0 8px}.bad{color:var(--down)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--mute);font-size:15px}dialog input{width:150px}
+#lock table{font-size:13px}#lock td,#lock th{padding-inline:4px}#p-trades .c6 td,#p-trades .c6 th{padding-inline:6px}@media(max-width:1200px){#p-trades .c6{grid-column:span 12}} until the first figures arrive */
+.big:empty::before,.pill:empty::before,#dig:empty::before,#best:empty::before,#impB:empty::before,.plot:empty::before,tbody:empty::before,#lockT:empty::before{content:"";display:block;height:1em;width:6em;max-width:100%;border-radius:8px;background:#262c28;animation:pulse 1.3s ease-in-out infinite alternate}
+.pill:empty{background:none;padding:0}.pill:empty::before{height:20px;width:8em}#dig:empty::before,#best:empty::before,.plot:empty::before{height:170px;width:100%}#impB:empty::before{height:48px;width:100%}#dig:empty{margin-inline:0}tbody:empty::before{height:120px;width:min(560px,75vw);margin-top:12px}
+.flash{animation:flash 1.4s ease-out}
+@keyframes pulse{to{opacity:.45}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes flash{0%,25%{background:#3a4620}100%{background:transparent}}
+@media(max-width:1000px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+@media(max-width:920px){
+  main{padding-block:14px calc(96px + env(safe-area-inset-bottom,0px))}
+  .bar{min-height:58px;gap:10px}.bar img{width:36px;height:36px}h1{font-size:19px}h2{font-size:22px;margin-bottom:12px}
+  nav{position:fixed;inset:auto 0 0;z-index:6;gap:0;background:#101312;border-top:1px solid var(--line);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px))}
+  nav button{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:12px;min-height:60px;padding:0;border-bottom:0;border-top:3px solid transparent}
+  .grid,.stack{gap:12px}.card{padding:15px 16px}.seg.fit{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.seg.fit button{padding:0 6px}
+  #metric button{padding:0 9px;font-size:13px}#metric{gap:4px;flex-wrap:nowrap}.foot.in{gap:8px 14px!important}.foot:has(.in){gap:8px}
+  .foot{gap:8px 26px}.foot b{font-size:17px}
+  .row label:has(#wAddr),.row label:has(#wName){width:100%}#wAddr,#wName{flex:1!important;width:auto!important}#wForm button{width:100%}
+  .t10b{text-align:left!important}
+  /* rows become cards: main item and value on top, details below */
+  .cards thead{display:none}.cards,.cards tbody{display:block}
+  .cards tr{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;padding:11px 0;background:none!important;border-top:1px solid var(--line)}.cards tr:first-child{border-top:0}
+  .cards tr::after{content:"";order:3;flex-basis:100%}
+  .cards td{padding:0;order:4;font-size:14px;color:var(--mute)}
+  .cards td[data-l]::before{content:attr(data-l) " ";color:var(--mute)}
+  .cards td.r{order:0;width:1.3em}.cards td.m{order:1;flex:1 1 40%;color:var(--ink);font-size:15px}.cards td.v{order:2;flex:0 1 auto;color:var(--ink);font:500 17px var(--num)}
+  .cards td.w{min-width:0;flex:1 1 100%;white-space:normal}.cards td.skip{display:none}.cards td .nm{display:inline;margin-left:6px}.cards td.m .nm{display:block;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{@page{size:A3 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.ico,.seg,details{display:none!important}header{position:static}.card{break-inside:avoid}h2{break-after:avoid}}
 </style>
 </head>
-<body>
+<body data-tab="overview">
 <header>
-  <img src="https://assets.coingecko.com/coins/images/102176686/small/PACK_CoinGecko_Logo_200x200.png" alt="" onerror="this.remove()">
-  <div><h1>PACK <small>The Brotherhood</small></h1><p class="sub">Robinhood Chain · live tracker</p></div>
-  <div class="tools"><span class="sub" id="stamp" role="status">Loading…</span><button id="refresh">Refresh now</button></div>
+  <div class="bar">
+    <img src="https://assets.coingecko.com/coins/images/102176686/small/PACK_CoinGecko_Logo_200x200.png" alt="" onerror="this.remove()">
+    <div><h1>PACK</h1><p class="sub" id="stamp" role="status">Loading…</p></div>
+    <div class="hp" id="hp"></div>
+    <button class="ico" id="refresh" aria-label="Refresh now" title="Refresh now"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
+    <button class="ico" id="gear" aria-label="Price alert settings" title="Price alert settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </div>
+  <nav role="tablist" aria-label="Sections" id="tabs">
+    <button role="tab" id="t-overview" aria-controls="p-overview"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>Overview</button>
+    <button role="tab" id="t-holders" aria-controls="p-holders"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 5.2a3 3 0 0 1 0 5.6M18 14c2 .7 3 2.500 3 5"/></svg>Holders</button>
+    <button role="tab" id="t-wallets" aria-controls="p-wallets"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10h18M16 14.500h2"/></svg>Wallets</button>
+    <button role="tab" id="t-trades" aria-controls="p-trades"><svg viewBox="0 0 24 24"><path d="M7 4v15M3.500 15.500 7 19l3.500-3.500M17 20V5M13.500 8.500 17 5l3.500 3.500"/></svg>Trades</button>
+    <button role="tab" id="t-x" aria-controls="p-x"><svg viewBox="0 0 24 24"><path d="M5 4l14 16M19 4 5 20"/></svg>X</button>
+  </nav>
 </header>
 <main>
-<h2>Market overview</h2>
-<div class="grid">
-  <div class="card c3"><div class="lab"><span>Price</span><span>24h</span></div><div class="big" id="price">–</div><span class="pill" id="priceD">Loading</span></div>
-  <div class="card c3"><div class="lab"><span>Market cap</span><span>24h, derived</span></div><div class="big" id="mc">–</div><span class="pill" id="mcD">Loading</span></div>
-  <div class="card c3"><div class="lab"><span>FDV</span><span>24h, derived</span></div><div class="big" id="fdv">–</div><span class="pill" id="fdvD">Loading</span></div>
-  <div class="card c3"><div class="lab"><span>24h volume</span><span>vs previous 24h</span></div><div class="big" id="vol">–</div><span class="pill" id="volD">Loading</span></div>
-  <div class="card c12 alert" id="alert">
-    <div style="flex:1 1 300px"><h3 id="alertT">Price alert</h3><p class="sub" id="alertS">Waiting for a price</p></div>
-    <label>Baseline $<input id="base" inputmode="decimal"></label><label>Alert at ±%<input id="pct" inputmode="decimal"></label>
-    <button id="rebase">Use current price</button>
+<section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+  <div class="grid">
+    <div class="card c7">
+      <div class="top" style="margin-bottom:6px"><div><div class="lab" id="lineT">Price</div><div class="big" id="price"></div><span class="pill" id="priceD"></span></div></div>
+      <div class="plot" id="lineP"></div>
+      <div class="seg fit" id="range" style="margin-top:8px"></div>
+      <div class="foot" style="align-items:center"><div class="foot in" id="lineF"></div><div class="seg" id="metric" style="margin-left:auto"></div></div>
+    </div>
+    <div class="c5 stack">
+      <div class="tiles">
+        <div class="tile"><div class="lab">Market cap</div><div class="big" id="mc"></div><span class="pill plain" id="mcD"></span></div>
+        <div class="tile"><div class="lab">24h volume</div><div class="big" id="vol"></div><span class="pill plain" id="volD"></span></div>
+        <div class="tile"><div class="lab">Liquidity</div><div class="big" id="liq"></div><span class="pill plain">in the pool</span></div>
+        <div class="tile"><div class="lab">Holders</div><div class="big" id="holders2"></div><span class="pill plain" id="holders2D"></span></div>
+      </div>
+      <div class="card" id="lock"><h3 id="lockT"></h3><p class="sub" id="lockS"></p>
+        <details><summary>Lock details and history</summary><div id="lockB"></div><div class="scroll"><table class="cards" style="margin-top:12px"><thead><tr><th>Date<th>What<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="lockH"></tbody></table></div></details></div>
+      <div class="card"><h3>What changed</h3><div id="dig"></div></div>
+    </div>
+    <div class="card c12"><h3>Daily volume (USD)</h3><p class="sub">Per UTC day · the lighter bar is today, still in progress</p><div class="plot" id="volP"></div><div class="foot" id="volF"></div>
+      <details><summary>Show daily figures</summary><table class="cards"><thead><tr><th>Day (UTC)<th class="n">Close<th class="n">Market cap<th class="n">Volume</tr></thead><tbody id="days"></tbody></table></details></div>
   </div>
-  <div class="card c12" id="lock"><h3 id="lockT">Token lock</h3><p class="sub" id="lockS">Loading</p><div id="lockB"></div>
-    <details><summary>Show earlier locks and unlocks</summary><div class="scroll"><table><thead><tr><th>Date<th>What<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="lockH"><tr><td colspan="5">Not loaded</tr></tbody></table></div></details></div>
-  <div class="card c12" style="padding-block:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="sub" style="margin:0">Chart range</span><div class="seg" id="range"></div></div>
-  <div class="card c6"><div class="top"><div><h3>Daily volume (USD)</h3><p class="sub">Per UTC day · muted bar is today, still in progress</p></div></div><div class="plot" id="volP"></div><div class="foot" id="volF"></div></div>
-  <div class="card c6"><div class="top"><div><h3 id="lineT">Price (USD)</h3><p class="sub">Daily close, UTC</p></div><div class="seg" id="metric"></div></div><div class="plot" id="lineP"></div><div class="foot" id="lineF"></div></div>
-  <div class="card c12"><h3>Price impact</h3><p class="sub">What a trade of this size would do to the PACK price right now</p>
-    <div class="row"><div class="seg" id="side"></div><label>Amount $<input id="amt" inputmode="decimal" style="width:130px"></label><div class="seg" id="amts"></div></div>
-    <div class="foot" id="impB">Loading</div><p class="sub" id="impS" style="margin-top:12px"></p></div>
-</div>
-<details><summary>Show daily figures as a table</summary><div class="scroll"><table><thead><tr><th>Day (UTC)<th class="n">Close<th class="n">Market cap<th class="n">Volume</tr></thead><tbody id="days"></tbody></table></div></details>
+</section>
 
-<h2>Community and top holders</h2>
-<div class="grid">
-  <div class="card c4"><div class="lab"><span>Holders</span><span>Blockscout</span></div><div class="big" id="holders">–</div><span class="pill" id="holdersD">Loading</span></div>
-  <div class="card c4"><div class="lab"><span>X followers</span><a href="https://x.com/NoWolfAlone" target="_blank" rel="noopener">@NoWolfAlone</a></div><div class="big" id="x">–</div><span class="pill" id="xD">Loading</span></div>
-  <div class="card c4"><div class="lab"><span>Telegram members</span><a href="https://t.me/thebrotherhoodrobin" target="_blank" rel="noopener">@thebrotherhoodrobin</a></div><div class="big" id="tg">–</div><span class="pill" id="tgD">Loading</span><p class="sub" id="tgS"></p></div>
-  <div class="card c12"><h3>Daily history</h3><p class="sub" id="histS">Loading</p><div class="minis" style="margin-top:14px"><div><b>Holders</b><p class="sub" id="hhD"></p><div class="plot" id="hhP"></div></div><div><b>X followers</b><p class="sub" id="hxD"></p><div class="plot" id="hxP"></div></div><div><b>Telegram members</b><p class="sub" id="htD"></p><div class="plot" id="htP"></div></div></div></div>
-  <div class="card c12"><div class="top"><div><h3>Top 10 holders: bought or sold in the last 24h?</h3><p class="sub" id="topS"></p></div><div class="seg" id="topP"></div></div>
-    <div class="scroll"><table><thead><tr><th>#<th>Holder<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>PACK moved in window</tr></thead><tbody id="top"></tbody></table></div><div id="watch"></div>
-    <p class="sub" style="margin-top:12px">A trade is PACK that came from or went to the Uniswap pool in the same transaction, including through a router. Wallet-to-wallet transfers are listed but not counted as buys or sells.</p></div>
-  <div class="card c12"><h3>Large wallet-to-wallet transfers, last 24h</h3><p class="sub">500,000 PACK or more, not through the pool</p><div class="scroll"><table><thead><tr><th>Time<th>From<th>To<th class="n">PACK<th class="n">≈ USD now<th>Tx</tr></thead><tbody id="moves"></tbody></table></div></div>
-</div>
+<section class="panel" id="p-holders" role="tabpanel" aria-labelledby="t-holders" hidden>
+  <h2>Holders and community</h2>
+  <div class="grid">
+    <div class="card c4"><div class="lab"><span>Holders</span><span>Blockscout</span></div><div class="big" id="holders"></div><span class="pill plain" id="holdersD"></span><div class="plot" id="hhP"></div></div>
+    <div class="card c4"><div class="lab"><span>X followers</span><a href="https://x.com/NoWolfAlone" target="_blank" rel="noopener">@NoWolfAlone</a></div><div class="big" id="x"></div><span class="pill plain" id="xD"></span><div class="plot" id="hxP"></div></div>
+    <div class="card c4"><div class="lab"><span>Telegram</span><a href="https://t.me/thebrotherhoodrobin" target="_blank" rel="noopener">@thebrotherhoodrobin</a></div><div class="big" id="tg"></div><span class="pill plain" id="tgD"></span><div class="plot" id="htP"></div><p class="sub" id="tgS"></p></div>
+    <p class="sub c12" id="histS" style="margin:0"></p>
+    <div class="card c12"><div class="top"><div><h3>Top 10 holders</h3><p class="sub" id="topS"></p><div class="seg" id="topP" style="margin-top:10px"></div></div><div class="t10b" style="text-align:right"><span class="sub">Together they own</span><div class="big" id="t10" style="margin:2px 0 4px"></div><span class="pill plain" id="t10D"></span></div></div>
+      <table class="cards"><thead><tr><th>#<th>Holder<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>PACK moved in 24h</tr></thead><tbody id="top"></tbody></table><div id="watch"></div>
+      <p class="sub" style="margin-top:12px">A trade is PACK that came from or went to the Uniswap pool in the same transaction, including through a router. Transfers between wallets are not counted as buys or sells.</p></div>
+    <div class="card c12"><h3>Large transfers between wallets, last 24h</h3><p class="sub">500,000 PACK or more, not through the pool</p><table class="cards"><thead><tr><th>Time<th>From<th>To<th class="n">PACK<th class="n">≈ USD now<th>Tx</tr></thead><tbody id="moves"></tbody></table></div>
+  </div>
+</section>
 
-<h2>Wallets</h2>
-<div class="grid">
-  <div class="card c12"><h3>Watchlist</h3><p class="sub">Saved on this device only. Names also appear in the other tables.</p>
-    <form class="row" id="wForm"><label>Address<input id="wAddr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" style="width:340px"></label><label>Name<input id="wName" maxlength="30" autocomplete="off" style="width:170px"></label><button>Add wallet</button></form>
-    <p class="sub bad" id="wErr" role="alert"></p>
-    <div class="scroll"><table><thead><tr><th>Wallet<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>Last 7 days<th></tr></thead><tbody id="wT"><tr><td colspan="6">Loading</tr></tbody></table></div></div>
-  <div class="card c12"><div class="top"><div><h3>Who is accumulating, last 7 days</h3><p class="sub" id="accS">Loading</p></div><div id="t10B" style="text-align:right"><span class="sub">Top 10 holders own</span><div class="big" id="t10" style="margin:2px 0 6px">–</div><span class="pill" id="t10D">Loading</span></div></div>
-    <div class="minis"><div><b style="color:var(--lime)">Biggest net buyers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD now</tr></thead><tbody id="accB"></tbody></table></div></div><div><b style="color:var(--down)">Biggest net sellers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD now</tr></thead><tbody id="accZ"></tbody></table></div></div></div>
-    <p class="sub" style="margin-top:12px">Net is bought minus sold through the pool. Transfers between wallets are not counted, and one person can use several wallets.</p></div>
-</div>
+<section class="panel" id="p-wallets" role="tabpanel" aria-labelledby="t-wallets" hidden>
+  <h2>Wallets</h2>
+  <div class="grid">
+    <div class="card c12"><h3>Watchlist</h3><p class="sub">Saved on this device only. Names also appear on the other tabs.</p>
+      <table class="cards" style="margin-top:8px"><thead><tr><th>Wallet<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>Last 7 days<th></tr></thead><tbody id="wT"></tbody></table>
+      <form class="row" id="wForm"><label>Address<input id="wAddr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" style="width:340px"></label><label>Name<input id="wName" maxlength="30" autocomplete="off" style="width:170px"></label><button>Add wallet</button></form>
+      <p class="sub bad" id="wErr" role="alert"></p></div>
+    <div class="card c12"><h3>Who is accumulating, last 7 days</h3><p class="sub" id="accS"></p>
+      <div class="minis" style="margin-top:16px"><div><b>Biggest net buyers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD</tr></thead><tbody id="accB"></tbody></table></div></div><div><b>Biggest net sellers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD</tr></thead><tbody id="accZ"></tbody></table></div></div></div>
+      <p class="sub" style="margin-top:12px">Net is bought minus sold through the pool. Transfers between wallets are not counted, and one person can use several wallets.</p></div>
+  </div>
+</section>
 
-<h2>X activity</h2>
-<div class="grid">
-  <div class="card c4"><div class="lab"><span>Posts in the last 24h</span></div><div class="big" id="posts" style="font-size:64px">–</div><span class="pill" id="postsD">Loading</span><p class="sub" id="postsS" style="font-size:16px;margin-top:14px;white-space:pre-line"></p></div>
-  <div class="card c8" id="best"><h3>Top post</h3><p class="sub">Loading</p></div>
-</div>
+<section class="panel" id="p-trades" role="tabpanel" aria-labelledby="t-trades" hidden>
+  <h2>Trades, last 24 hours</h2>
+  <div class="grid">
+    <div class="card c6"><div class="top"><div><h3>Buys</h3><div class="big" id="buyN" style="margin-bottom:0"></div></div><span class="pill" id="buyD"></span></div><table class="cards"><thead><tr><th>Time<th class="n">USD<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="buys"></tbody></table><p class="sub" id="buyS"></p></div>
+    <div class="card c6"><div class="top"><div><h3>Sells</h3><div class="big" id="sellN" style="margin-bottom:0"></div></div><span class="pill" id="sellD"></span></div><table class="cards"><thead><tr><th>Time<th class="n">USD<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="sells"></tbody></table><p class="sub" id="sellS"></p></div>
+    <div class="card c12"><h3>Price impact</h3><p class="sub">What a trade of this size would do to the PACK price right now</p>
+      <div class="row"><div class="seg" id="side"></div><label>Amount $<input id="amt" inputmode="decimal" style="width:130px"></label><div class="seg" id="amts"></div></div>
+      <div class="foot" id="impB"></div><p class="sub" id="impS" style="margin-top:12px"></p></div>
+  </div>
+</section>
 
-<h2>Biggest buys and sells, last 24 hours</h2>
-<div class="grid">
-  <div class="card c6"><div class="top"><div><h3 style="color:var(--lime)">Buys</h3><div class="big" id="buyN">–</div></div><span class="pill" id="buyD">Loading</span></div><div class="scroll"><table><thead><tr><th>Time<th class="n">USD<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="buys"></tbody></table></div><p class="sub" id="buyS"></p></div>
-  <div class="card c6"><div class="top"><div><h3 style="color:var(--down)">Sells</h3><div class="big" id="sellN">–</div></div><span class="pill" id="sellD">Loading</span></div><div class="scroll"><table><thead><tr><th>Time<th class="n">USD<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="sells"></tbody></table></div><p class="sub" id="sellS"></p></div>
-</div>
+<section class="panel" id="p-x" role="tabpanel" aria-labelledby="t-x" hidden>
+  <h2>X activity</h2>
+  <div class="grid">
+    <div class="card c4"><div class="lab">Posts in the last 24h</div><div class="big" id="posts" style="font-size:52px"></div><span class="pill" id="postsD"></span><p class="sub" id="postsS" style="font-size:15px;margin-top:12px;white-space:pre-line"></p></div>
+    <div class="card c8" id="best"></div>
+  </div>
+</section>
+
 <div id="src">
   <p id="status"></p>
-  <p>Price, market cap, FDV, liquidity and 24h volume: DexScreener. Charts and earlier volume: GeckoTerminal, whose price can differ slightly. Holders and transfers: Blockscout. X: FxTwitter, a third-party reader of public X data. Reposts are dated by the original post. Times are Amsterdam time.</p>
+  <details style="margin-top:0"><summary>Sources and contract</summary>
+  <p>Price, market cap, FDV, liquidity and 24h volume: DexScreener. Charts and earlier volume: GeckoTerminal, whose price can differ slightly. Holders and transfers: Blockscout. Lock, watchlist, 7-day trades and price impact: the Robinhood Chain itself. X: FxTwitter, a third-party reader of public X data. Reposts are dated by the original post. Times are Amsterdam time.</p>
   <p id="supply"></p>
-  <p>Contract <a href="https://robinhoodchain.blockscout.com/token/0x27495511b8A2e163efC75d788706a40Dd100Bc27" target="_blank" rel="noopener" style="overflow-wrap:anywhere">0x27495511b8A2e163efC75d788706a40Dd100Bc27</a>. Information only, not investment advice.</p>
+  <p>Contract <a href="https://robinhoodchain.blockscout.com/token/0x27495511b8A2e163efC75d788706a40Dd100Bc27" target="_blank" rel="noopener" style="overflow-wrap:anywhere">0x27495511b8A2e163efC75d788706a40Dd100Bc27</a></p></details>
+  <p>Information only, not investment advice.</p>
 </div>
 </main>
+<dialog id="alert" aria-labelledby="alertT">
+  <h3 id="alertT">Price alert</h3><p class="sub" id="alertS">Waiting for a price</p>
+  <label>Baseline price ($)<input id="base" inputmode="decimal"></label><label>Alert at ± (%)<input id="pct" inputmode="decimal"></label>
+  <p class="sub" style="margin-top:12px">The alert shows on this page only. For alerts on your phone, use DexScreener.</p>
+  <div class="row" style="margin-bottom:0"><button id="rebase">Use current price</button><button class="go" id="done" style="margin-left:auto">Done</button></div>
+</dialog>
 <script src="telegram.js" onerror="window.TG=null"></script>
 <script>
 {
@@ -164,6 +243,9 @@ const wal=a=>`<a href="${BS}/address/${encodeURIComponent(a)}" target="_blank" r
 const named=a=>{const w=watchl.find(w=>w.a===a.toLowerCase());return w?`<span class="nm">${esc(w.n)}</span>`:''};
 const txl=h=>`<a href="${BS}/tx/${encodeURIComponent(h)}" target="_blank" rel="noopener">${esc(sh(h))}</a>`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('pack.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pack.'+k,JSON.stringify(v))}catch{}}};
+// Sets a figure and briefly marks it when it changed.
+const put=(id,t)=>{const e=$(id),was=e.textContent;if(was===t)return;e.textContent=t;if(was&&was!=='–'){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}};
+const mil=n=>n>=1e6?nf(n/1e6,1).replace('.0','')+'M':n>=1e3?nf(n/1e3)+'k':nf(n);
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function get(u,o){
   for(let i=0;;i++)try{return await once(u,o)}catch(e){if(i>=3||/rate/.test(e.message))throw e;await pause(1500*(i+1))}
@@ -174,10 +256,10 @@ async function once(u,o){
   return r.json();
 }
 function pill(id,diff,pct,fmt,tail=''){
-  const e=$(id),z=!diff;e.className='pill '+(z?'':diff>0?'up':'down');
+  const e=$(id),z=!diff;e.classList.toggle('up',diff>0);e.classList.toggle('down',diff<0);
   e.textContent=(z?'No change':(diff>0?'▲ +':'▼ −')+fmt(Math.abs(diff))+(isFinite(pct)?` (${diff>0?'+':'−'}${nf(Math.abs(pct),2)}%)`:''))+tail;
 }
-const watchl=store.get('watch',[{a:'0x6103286b1de7fe2cc03d17fc31c72a6ee324cad5',n:'Big buyer 28 Dec'},{a:'0x526daaa05a975f52fd550a51da8d332e6804ecbd',n:'Moved 29M'},{a:'0xf8df127b13a8f45a070cc24eee0ce73b5c25e168',n:'Lock owner'}]);
+const watchl=store.get('watch',[{a:'0x6103286b1de7fe2cc03d17fc31c72a6ee324cad5',n:'Big buyer 28 Dec'},{a:'0x526daaa05a975f52fd550a51da8d332e6804ecbd',n:'Wallet 0x526d'},{a:'0xf8df127b13a8f45a070cc24eee0ce73b5c25e168',n:'Lock owner'}]);
 // Daily readings. The first one comes from the 29 Dec 2026 PDF.
 const hist=store.get('hist',{});
 hist['2026-12-29']??={holders:685,x:2937,tg:628,top:['0xf926…add3','0xf8df…e168','0x706e…1ca5','0xf86e…ea10','0x0180…3296','0x526d…ecbd','0xe2a9…07e2','0x1ded…adcf','0xbf8d…2426','0x5bb4…7427']};
@@ -186,7 +268,7 @@ hist['2026-12-29'].top10??=26.6;
 const prior=(k,day=today())=>{const d=Object.keys(hist).filter(d=>d<day&&hist[d][k]!=null).sort().pop();return d&&{d,v:hist[d][k]}};
 const save=(k,v,day=today())=>{(hist[day]??={})[k]=v;store.set('hist',hist)};
 function count(id,k,v,day){
-  $(id).textContent=nf(v);save(k,v,day);const p=prior(k,day);
+  put(id,nf(v));save(k,v,day);const p=prior(k,day);
   if(p)pill(id+'D',v-p.v,(v/p.v-1)*100,n=>nf(n),' since '+dU(p.d));else $(id+'D').textContent='First reading';
 }
 let range=store.get('range',14),metric='price';
@@ -195,10 +277,11 @@ async function market(){
   const j=await get('https://api.dexscreener.com/latest/dex/tokens/'+T);
   const p=(j.pairs||[]).find(p=>p.pairAddress.toLowerCase()===POOL);if(!p)throw Error('pair not found');
   S.dex=p;const v=+p.priceUsd,c=p.priceChange?.h24;S.price=v;
-  $('price').textContent=px(v);$('mc').textContent=usd(p.marketCap);$('fdv').textContent=usd(p.fdv);
-  for(const [id,n,f] of [['priceD',v,px],['mcD',p.marketCap,usd],['fdvD',p.fdv,usd]])
+  put('price',px(v));put('mc',usd(p.marketCap));put('liq',usd(p.liquidity?.usd||0));
+  $('hp').innerHTML=`${px(v)}<small class="${c>0?'u':c<0?'d':''}">${c==null?'':(c>0?'+':c<0?'−':'')+nf(Math.abs(c),2)+'% 24h'}</small>`;
+  for(const [id,n,f] of [['priceD',v,px],['mcD',p.marketCap,usd]])
     c==null?$(id).textContent='No 24h change reported':pill(id,n-n/(1+c/100),c,f);
-  document.title=px(v)+' PACK tracker';alertBox();lockBox();impact();accum();volume();supply();draw();trades();
+  document.title=px(v)+' PACK tracker';if(/^Loading/.test($('stamp').textContent))$('stamp').textContent='Loading more…';alertBox();lockBox();impact();accum();volume();supply();draw();trades();
 }
 async function chart(){
   const l=(await get(GT+'/ohlcv/day?limit=200&currency=usd&token=base')).data.attributes.ohlcv_list.slice().reverse();
@@ -208,7 +291,7 @@ async function chart(){
   S.hours=(await get(GT+'/ohlcv/hour?limit=100&currency=usd&token=base')).data.attributes.ohlcv_list;volume();
 }
 function volume(){
-  if(!S.dex)return;const v=S.dex.volume?.h24||0;$('vol').textContent=usd(v,2);
+  if(!S.dex)return;const v=S.dex.volume?.h24||0;put('vol',usd(v));
   if(!S.hours)return;const n=Date.now();
   const p=S.hours.reduce((a,r)=>{const t=r[0]*1000;return t>=n-2*DAY&&t<n-DAY?a+r[5]:a},0);
   pill('volD',v-p,p?(v/p-1)*100:NaN,x=>usd(x));
@@ -220,13 +303,13 @@ function supply(){
 function alertBox(){
   const b=+$('base').value,p=+$('pct').value,c=S.price;if(!c)return;
   const ok=b>0&&p>0,d=ok?(c/b-1)*100:0,hit=ok&&Math.abs(d)>=p;
-  $('alert').classList.toggle('hit',hit);
+  S.hit=hit&&`Price is ${d>0?'up':'down'} ${nf(Math.abs(d),1)}% from your alert baseline`;
   $('alertT').textContent=hit?`Price alert: ${d>0?'up':'down'} ${nf(Math.abs(d),2)}%`:'Price alert: not triggered';
   $('alertS').textContent=ok?`Now ${px(c)}, ${d>=0?'+':'−'}${nf(Math.abs(d),2)}% from the ${px(b)} baseline. Triggers at ±${p}%.`:'Enter a baseline and a percentage above zero.';
-  if(ok)store.set('alert',{b,p});
+  if(ok)store.set('alert',{b,p});digest();
 }
 function plot(el,data,val,fmt,type){
-  const W=Math.max(280,el.clientWidth),cnt=type==='count',Ht=cnt?190:270,L=type==='line'?88:56,R=12,Tp=24,B=28,h=Ht-Tp-B,n=data.length,bw=(W-L-R)/n;
+  const W=Math.max(280,el.clientWidth),cnt=type==='count',Ht=cnt?150:W<600?180:type==='line'?360:240,L=type==='line'?(metric==='cap'?52:78):52,R=12,Tp=24,B=28,h=Ht-Tp-B,n=data.length,bw=(W-L-R)/n;
   const vs=data.map(val),mx=Math.max(...vs),mn=Math.min(...vs),pad=cnt?Math.max(2,Math.ceil((mx-mn)*.12)):0,lo=type==='bar'?0:cnt?mn-pad:Math.max(0,mn-(mx-mn||mx)*.12),hi=(type==='bar'?mx*1.08:cnt?mx+pad+(mx-mn)%2:mx+(mx-mn||mx)*.1)||1;
   const X=i=>L+bw*(i+.5),Y=v=>Tp+h*(1-(v-lo)/(hi-lo));let s='';
   for(const f of [0,.5,1]){const v=lo+(hi-lo)*f,y=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,1)}</text>`}
@@ -234,11 +317,11 @@ function plot(el,data,val,fmt,type){
   for(let i=n-1;i>=0;i-=step)s+=`<text x="${Math.min(X(i),W-24)}" y="${Ht-6}" text-anchor="middle">${dU(data[i].t)}</text>`;
   if(type==='bar'){const w=Math.max(1,Math.min(26,bw-2));
     data.forEach((d,i)=>{const y=Y(vs[i]),k=Math.max(vs[i]?1.5:0,Tp+h-y),r=Math.min(4,w/2,k);
-      s+=`<path d="M${X(i)-w/2} ${Tp+h}v${-(k-r)}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}v${k-r}z" fill="var(${d.live?'--limedim':'--lime'})"/>`;
+      s+=`<path d="M${X(i)-w/2} ${Tp+h}v${-(k-r)}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}v${k-r}z" fill="var(--blue)" opacity="${d.live?.45:.85}"/>`;
       if(n<=14&&bw>=36)s+=`<text x="${X(i)}" y="${Tp+h-k-6}" text-anchor="middle" style="fill:var(--ink)">${nf(vs[i])}</text>`});
   }else{const pts=vs.map((v,i)=>X(i)+' '+Y(v)).join('L');
     s+=`<path d="M${X(0)} ${Tp+h}L${pts}L${X(n-1)} ${Tp+h}z" fill="var(--blue)" opacity=".1"/><path d="M${pts}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(n-1)}" cy="${Y(vs[n-1])}" r="4.5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/>`}
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" height="${Ht}" role="img" aria-label="Daily ${type==='bar'?'volume':cnt?'count':metric} chart"><style>text{fill:var(--mute);font:13px Inter,"Segoe UI",sans-serif}</style>${s}<line class="x" y1="${Tp}" y2="${Tp+h}" stroke="#8a938c" visibility="hidden"/></svg><div class="tip"></div>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" height="${Ht}" role="img" aria-label="Daily ${type==='bar'?'volume':cnt?'count':metric} chart"><style>text{fill:var(--mute);font:12px Inter,"Segoe UI",sans-serif}</style>${s}<line class="x" y1="${Tp}" y2="${Tp+h}" stroke="#8a938c" visibility="hidden"/></svg><div class="tip"></div>`;
   const tip=el.querySelector('.tip'),x=el.querySelector('.x');
   el.onpointermove=e=>{const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-el.getBoundingClientRect().left-L)/bw)));
     x.setAttribute('x1',X(i));x.setAttribute('x2',X(i));x.setAttribute('visibility','visible');
@@ -248,17 +331,18 @@ function plot(el,data,val,fmt,type){
 function draw(){
   histDraw();if(!S.days)return;const d=S.days.slice(-range),sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0,cap=metric==='cap'&&sup;
   plot($('volP'),d,r=>r.v,(v,a)=>a?comp(v):usd(v,2),'bar');
-  $('lineT').textContent=cap?'Derived market cap (USD)':'Price (USD)';
+  $('lineT').textContent=cap?'Price · chart shows market cap':'Price';
   plot($('lineP'),d,r=>cap?r.c*sup:r.c,(v,a)=>cap?(a?comp(v):usd(v)):px(a?+v.toPrecision(3):v),'line');
   const full=S.days.filter(r=>!r.live),avg=a=>a.reduce((s,r)=>s+r.v,0)/(a.length||1),a=full.slice(-7),b=full.slice(-14,-7);
   const cell=(t,v)=>`<div>${t}<b>${v}</b></div>`,rg=r=>dU(r[0].t)+' to '+dU(r.at(-1).t);
   if(b.length)$('volF').innerHTML=cell('Daily average, '+rg(a),usd(avg(a),2))+cell('Prior 7 days, '+rg(b),usd(avg(b),2));
   const h6=S.dex?.priceChange?.h6;
-  if(S.dex)$('lineF').innerHTML=cell('Price change, 6h',h6==null?'–':(h6>=0?'+':'−')+nf(Math.abs(h6),2)+'%')+cell('Liquidity',usd(S.dex.liquidity?.usd||0,2));
-  $('days').innerHTML=d.slice().reverse().map(r=>`<tr><td>${dU(r.t)}${r.live?' (so far)':''}<td class="n">${px(r.c)}<td class="n">${sup?usd(r.c*sup):'–'}<td class="n">${usd(r.v,2)}</tr>`).join('');
+  if(S.dex)$('lineF').innerHTML=cell('6h change',h6==null?'–':(h6>=0?'+':'−')+nf(Math.abs(h6),2)+'%')+cell('FDV',usd(S.dex.fdv));
+  $('days').innerHTML=d.slice().reverse().map(r=>`<tr><td class="m">${dU(r.t)}${r.live?' (so far)':''}<td class="n v">${px(r.c)}<td class="n" data-l="Market cap">${sup?usd(r.c*sup):'–'}<td class="n" data-l="Volume">${usd(r.v,2)}</tr>`).join('');
 }
 async function chain(){
   const [tok,h]=await Promise.all([get(API),get(API+'/holders')]);S.tok=tok;count('holders','holders',+tok.holders_count);supply();
+  put('holders2',nf(tok.holders_count));{const a=$('holders2D'),b=$('holdersD');a.textContent=b.textContent.replace(/ \(.*?\)/,'');a.className=b.className}
   const cut=Date.now()-2*DAY;let q='',all=[],done=false;
   for(let i=0;i<20&&!done;i++){
     const r=await get(API+'/transfers'+q);
@@ -288,36 +372,39 @@ function holders(){
     if(bu)tally.buy++;if(se)tally.sell++;if(!bu&&!se)tally.none++;
     const mv=[bu&&'Bought '+nf(bu),se&&'Sold '+nf(se),inn&&`Received ${nf(inn)} by transfer`,ou&&`Sent ${nf(ou)} by transfer`].filter(Boolean).join(' · ');
     const tag=x.address.is_contract?(x.address.proxy_type?'smart wallet':x.address.name||'contract'):'';
-    return `<tr><td>${i+1}<td>${wal(a)}<span class="tag">${esc(tag)}</span><td class="n">${nf(b)}<td class="n">${nf(b/1e7,2)}%<td>${bu?'<span class="pill up">Bought</span> ':''}${se?'<span class="pill down">Sold</span>':''}${!bu&&!se?'<span class="pill">No trade</span>':''}<td class="w">${mv||'<span class="tag" style="margin:0">No PACK movement</span>'}</tr>`}).join('');
+    return `<tr><td class="r">${i+1}<td class="m">${wal(a)}<span class="tag">${esc(tag)}</span><td class="n v">${nf(b)}<td class="n">${nf(b/1e7,2)}%<td>${bu?'<span class="pill up">Bought</span> ':''}${se?'<span class="pill down">Sold</span>':''}${!bu&&!se?'<span class="pill">No trade</span>':''}<td class="w${mv?'':' skip'}">${mv||'<span class="tag" style="margin:0">Nothing</span>'}</tr>`}).join('');
   $('topP').innerHTML=`<span class="pill up">${tally.buy} bought</span><span class="pill down">${tally.sell} sold</span><span class="pill">${tally.none} no trade</span>`;
-  const own=S.top.reduce((s,x)=>s+x.value/1e25,0),was=prior('top10');save('top10',+own.toFixed(2));$('t10').textContent=nf(own,1)+'%';
-  if(was){const c=own-was.v,z=Math.abs(c)<.05,e=$('t10D');e.className='pill';e.textContent=(z?'No change':(c>0?'▲ +':'▼ −')+nf(Math.abs(c),1)+' points')+' since '+dU(was.d)}else $('t10D').textContent='First reading';
+  const own=S.top.reduce((s,x)=>s+x.value/1e25,0),was=prior('top10');save('top10',+own.toFixed(2));put('t10',nf(own,1)+'%');
+  if(was){const c=own-was.v,z=Math.abs(c)<.05,e=$('t10D');e.textContent=(z?'No change':(c>0?'▲ +':'▼ −')+nf(Math.abs(c),1)+' points')+' since '+dU(was.d)}else $('t10D').textContent='First reading';
   // Notes: ranking changes, and top holders whose transfer recipient then sold.
-  const note=[],keys=S.top.map(x=>key(x.address.hash)),p=prior('top');save('top',keys);
+  const note=[],keys=S.top.map(x=>key(x.address.hash)),p=prior('top');save('top',keys);S.left=p?{d:p.d,k:p.v.filter(k=>!keys.includes(k))}:null;
   if(p){const gone=p.v.filter(k=>!keys.includes(k)),nw=keys.filter(k=>!p.v.includes(k));if(gone.length||nw.length)note.push(`Since ${dU(p.d)}: ${gone.length?gone.join(', ')+' left the top 10':''}${gone.length&&nw.length?'; ':''}${nw.length?nw.join(', ')+' entered':''}.`)}
   const watch=new Set([...keys,...(p?.v||[])]),pair={};
   for(const g of win)if(!g.pool)for(const l of g.legs)if(watch.has(key(l.f))&&!watch.has(key(l.to))){const q=pair[l.f+l.to]??={f:l.f,to:l.to,v:0,t:g.t};q.v+=l.v;q.t=Math.min(q.t,g.t)}
   for(const q of Object.values(pair)){const sold=win.filter(g=>g.kind==='sell'&&g.t>=q.t).reduce((s,g)=>s+Math.max(0,-(g.net[q.to.toLowerCase()]||0)),0);
     if(sold)note.push(`${sh(q.f)} sent ${nf(q.v)} PACK to ${sh(q.to)}, which then sold ${nf(sold)} to the pool. Shared ownership is not proven, so this is not counted as a sale by the holder.`)}
-  $('watch').innerHTML=note.map(t=>`<p class="watch">Watch: ${esc(t)}</p>`).join('');
+  $('watch').innerHTML=note.map(t=>`<p class="watch">${esc(t)}</p>`).join('');digest();
 }
 async function gecko(){S.usd=new Map((await get(GT+'/trades')).data.map(d=>[d.attributes.tx_hash,+d.attributes.volume_in_usd]));trades()}
 function trades(){
   if(!S.tx)return;const n=Date.now();
   const mv=S.tx.filter(g=>!g.pool&&g.t>=n-DAY).flatMap(g=>g.legs).filter(l=>l.v>=5e5).sort((a,b)=>b.v-a.v).slice(0,12);
-  $('moves').innerHTML=mv.map(l=>`<tr><td>${when(l.t)}<td>${wal(l.f)}<td>${wal(l.to)}<td class="n">${nf(l.v)}<td class="n">${S.price?usd(l.v*S.price):'–'}<td>${txl(l.h)}</tr>`).join('')||'<tr><td colspan="6">None in the last 24 hours</tr>';
+  $('moves').innerHTML=mv.map(l=>`<tr><td>${when(l.t)}<td class="m" data-l="From">${wal(l.f)}<td data-l="To">${wal(l.to)}<td class="n v">${nf(l.v)}<td class="n">${S.price?usd(l.v*S.price):'–'}<td data-l="Tx">${txl(l.h)}</tr>`).join('')||'<tr><td colspan="6">None in the last 24 hours</tr>';
   for(const k of ['buy','sell']){
     const all=S.tx.filter(g=>g.kind===k),a=all.filter(g=>g.t>=n-DAY),b=all.length-a.length;
-    $(k+'N').textContent=a.length;pill(k+'D',a.length-b,b?(a.length/b-1)*100:NaN,x=>nf(x),` vs ${b} the day before`);
+    put(k+'N',nf(a.length));S[k]={n:a.length,b};pill(k+'D',a.length-b,b?(a.length/b-1)*100:NaN,x=>nf(x),` vs ${b} the day before`);
     let est=false;const val=g=>S.usd?.get(g.h)??(est=true,g.amt*(S.price||0));
-    $(k+'s').innerHTML=a.map(g=>({g,u:val(g),e:!S.usd?.has(g.h)})).sort((x,y)=>y.u-x.u).slice(0,5).map(({g,u,e})=>`<tr><td>${when(g.t)}<td class="n">${e?'≈ ':''}${usd(u,2)}<td class="n">${nf(g.amt)}<td>${wal(g.who)}<td>${txl(g.h)}</tr>`).join('')||`<tr><td colspan="5">No ${k}s in the last 24 hours</tr>`;
+    $(k+'s').innerHTML=a.map(g=>({g,u:val(g),e:!S.usd?.has(g.h)})).sort((x,y)=>y.u-x.u).slice(0,5).map(({g,u,e})=>`<tr><td>${when(g.t)}<td class="n v">${e?'≈ ':''}${usd(u,2)}<td class="n" data-l="PACK">${nf(g.amt)}<td class="m">${wal(g.who)}<td data-l="Tx">${txl(g.h)}</tr>`).join('')||`<tr><td colspan="5">No ${k}s in the last 24 hours</tr>`;
     $(k+'S').textContent=`Largest ${Math.min(5,a.length)} of ${a.length}. Wallet is where the PACK ${k==='buy'?'ended up':'came from'}, not the relayer that sent the transaction.${est&&a.length?' ≈ uses the current price.':''}${S.partial?' Very busy period: counts may be incomplete.':''}`;
   }
+  digest();
 }
 async function xdata(){
-  let bad;
+  let bad;const fc=store.get('xf'),pc=store.get('xp');
+  if(fc&&!$('x').firstChild){$('x').textContent=nf(fc.v);$('xD').textContent='Last read '+when(fc.at)}
+  if(pc&&!$('posts').firstChild)showPosts(pc);
   try{const u=(await get(FX+XU)).user;count('x','x',u.followers);store.set('xf',{v:u.followers,at:Date.now()})}
-  catch(e){bad=e;const c=store.get('xf');if(c){$('x').textContent=nf(c.v);$('xD').className='pill';$('xD').textContent='Last read '+when(c.at)}}
+  catch(e){bad=e;const c=store.get('xf');if(c){put('x',nf(c.v));$('xD').classList.remove('up','down');$('xD').textContent='Last read '+when(c.at)}}
   try{await xposts()}catch(e){bad=e;const c=store.get('xp');if(c)showPosts(c)}
   if(bad)throw bad;
 }
@@ -336,7 +423,7 @@ async function xposts(){
 }
 function showPosts({P,old,at},fresh){
   const n=at,cut=n-7*DAY,a=P.filter(p=>p.t>=n-DAY),b=P.filter(p=>p.t<n-DAY&&p.t>=n-2*DAY),w=P.filter(p=>p.t>=cut),c=k=>a.filter(p=>p.k===k).length;
-  $('posts').textContent=a.length;pill('postsD',a.length-b.length,b.length?(a.length/b.length-1)*100:NaN,x=>nf(x));
+  put('posts',nf(a.length));S.posts=c('original')+c('quote');digest();pill('postsD',a.length-b.length,b.length?(a.length/b.length-1)*100:NaN,x=>nf(x));
   $('postsS').textContent=`Previous 24h: ${b.length} posts\n${c('original')} original · ${c('quote')} quotes\n${c('reply')} replies · ${c('repost')} reposts\nLast 7 days: ${w.length}${old?'':' or more'} posts${fresh?'':'\nLast read '+when(at)}`;
   const sc=p=>p.s.likes+2*p.s.reposts+p.s.replies,own=p=>p.k==='original'||p.k==='quote';
   const best=(a.some(own)?a:w).filter(own).sort((x,y)=>sc(y)-sc(x))[0];if(!best){$('best').innerHTML='<h3>Top post</h3><p class="sub">No original posts this week</p>';return}
@@ -362,13 +449,11 @@ async function readings(){
 }
 function histDraw(){
   const ds=Object.keys(hist).sort(),t=Date.parse(today());
-  $('histS').textContent='Saved automatically several times a day, also when this page is closed'+(S.histAt?' · last saved '+when(S.histAt):'');
+  $('histS').textContent='Daily readings, saved automatically also when this page is closed'+(S.histAt?' · last saved '+when(S.histAt):'');
   for(const [p,k] of [['hh','holders'],['hx','x'],['ht','tg']]){
     const f=ds.find(d=>hist[d][k]!=null);if(!f)continue;const a=[];
     for(let i=Date.parse(f);i<=t;i+=DAY){const v=hist[new Date(i).toISOString().slice(0,10)]?.[k];a.push({t:i,v:v??a.at(-1).v,gap:v==null})}
-    const s=a.slice(-range),x=s[0],y=s.at(-1),n=y.v-x.v;
-    $(p+'D').textContent=s.length>1?`${n>0?'+':n<0?'−':'±'}${nf(Math.abs(n))} since ${dU(x.t)}`:'First reading';
-    plot($(p+'P'),s,r=>r.v,v=>nf(v),'count');
+    plot($(p+'P'),a.slice(-90),r=>r.v,v=>nf(v),'count');
   }
 }
 async function rpc(method,params){
@@ -394,7 +479,7 @@ function watchDraw(){
   const n=Date.now(),act=(a,d)=>{if(!S.flow)return'–';const r={b:0,s:0,i:0,o:0};
     for(const g of S.flow.tx){const v=g.net[a];if(!v||g.t<n-d*DAY)continue;r[g.trade?(v>0?'b':'s'):(v>0?'i':'o')]+=Math.abs(v)}
     return [r.b&&`<span class="pill up">Bought ${nf(r.b)}</span>`,r.s&&`<span class="pill down">Sold ${nf(r.s)}</span>`,r.i&&`Received ${nf(r.i)}`,r.o&&`Sent ${nf(r.o)}`].filter(Boolean).join(' · ')||'<span class="tag" style="margin:0">Nothing</span>'};
-  $('wT').innerHTML=watchl.map((w,i)=>{const b=S.bal?.[w.a];return `<tr><td>${wal(w.a)}<td class="n">${b==null?'–':nf(b)}<td class="n">${b==null?'–':nf(b/1e7,2)+'%'}<td class="w">${act(w.a,1)}<td class="w">${act(w.a,7)}<td><button type="button" data-i="${i}" aria-label="Remove ${esc(w.n)}">Remove</button></tr>`}).join('')||'<tr><td colspan="6">No wallets yet. Add one above.</tr>';
+  $('wT').innerHTML=watchl.map((w,i)=>{const b=S.bal?.[w.a];return `<tr><td class="m">${wal(w.a)}<td class="n v">${b==null?'–':nf(b)}<td class="n" data-l="Supply">${b==null?'–':nf(b/1e7,2)+'%'}<td class="w" data-l="24h">${act(w.a,1)}<td class="w" data-l="7 days">${act(w.a,7)}<td><button type="button" data-i="${i}" aria-label="Remove ${esc(w.n)}">Remove</button></tr>`}).join('')||'<tr><td colspan="6">No wallets yet. Add one below.</tr>';
 }
 function watchSave(){store.set('watch',watchl);watchDraw();accum();trades();if(S.tx&&S.top)holders()}
 function accum(){
@@ -403,7 +488,27 @@ function accum(){
     const w=Object.keys(g.net).filter(k=>k!==PM).sort((a,b)=>s*(g.net[b]-g.net[a]))[0];if(w)m[w]=(m[w]||0)+g.net[w]}
   const r=Object.entries(m),top=(S.top||[]).map(x=>x.address.hash.toLowerCase()),up=r.filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]),dn=r.filter(x=>x[1]<=-1).sort((a,b)=>a[1]-b[1]);
   $('accS').textContent=`${up.length} wallets bought more than they sold, ${dn.length} sold more than they bought · since ${when(cut)}`;
-  for(const [id,a] of [['accB',up],['accZ',dn]])$(id).innerHTML=a.slice(0,7).map(([w,v])=>`<tr><td>${wal(w)}${top.includes(w)?`<span class="tag">holder #${top.indexOf(w)+1}</span>`:''}<td class="n">${v>0?'+':'−'}${nf(Math.abs(v))}<td class="n">${S.price?usd(Math.abs(v)*S.price):'–'}</tr>`).join('')||'<tr><td colspan="3">None</tr>';
+  for(const [id,a] of [['accB',up],['accZ',dn]])$(id).innerHTML=a.slice(0,7).map(([w,v])=>`<tr><td>${wal(w)}${top.includes(w)?`<span class="tag">holder #${top.indexOf(w)+1}</span>`:''}<td class="n">${v>0?'+':'−'}${nf(Math.abs(v))}<td class="n">${S.price?usd(Math.abs(v)*S.price):'–'}</tr>`).join('')||'<tr><td colspan="3">None</tr>';digest();
+}
+// The few things worth knowing, each one opening its tab.
+function digest(){
+  const out=[],n=Date.now(),top=(S.top||[]).map(x=>x.address.hash.toLowerCase());
+  if(S.hit)out.push(['alert',S.hit,1]);
+  if(S.flow){
+    const own=S.locks?.[0]?.owner,name=a=>watchl.find(w=>w.a===a)?.n||(a===own?'Lock owner':'Holder #'+(top.indexOf(a)+1)),r=[];
+    for(const a of new Set([...watchl.map(w=>w.a),...(own?[own]:[]),...top])){
+      const s={bought:0,sold:0,received:0,sent:0};
+      for(const g of S.flow.tx){const v=g.net[a];if(v&&g.t>=n-DAY)s[g.trade?(v>0?'bought':'sold'):(v>0?'received':'sent')]+=Math.abs(v)}
+      const p=Object.entries(s).filter(x=>x[1]>=1e5).sort((x,y)=>y[1]-x[1]);
+      if(p.length)r.push([p[0][1],watchl.some(w=>w.a===a)?'wallets':'holders',`${name(a)}: ${p.map(x=>x[0]+' '+mil(x[1])).join(' and ')} PACK`]);
+    }
+    for(const x of r.sort((a,b)=>b[0]-a[0]).slice(0,3))out.push([x[1],x[2]]);
+  }
+  if(S.buy&&S.sell){const c=S.buy.n+S.sell.n,b=S.buy.b+S.sell.b;out.push(['trades',`${S.buy.n} buys and ${S.sell.n} sells, ${c===b?'as many trades as':c>b?'more than':'fewer than'} the day before${c===b?'':` (${S.buy.b} and ${S.sell.b})`}`])}
+  if(S.left?.k.length){const f=S.left.k.map(k=>watchl.find(w=>key(w.a)===k)?.n||k);out.push(['holders',`${f.join(', ')} left the top 10 since ${dU(S.left.d)}`])}
+  if(S.posts)out.push(['x',`${S.posts} new post${S.posts>1?'s':''} from @${XU}`]);
+  if(!out.length&&!(S.flow&&S.tx))return;
+  $('dig').innerHTML=out.slice(0,6).map(([g,t,w])=>`<button type="button" data-go="${g}"${w?' class="warn"':''}>${esc(t)}</button>`).join('')||'<p class="sub" style="margin:0 10px 10px">Nothing notable in the last 24 hours.</p>';
 }
 // Same maths as the Uniswap pool: s is the square root of PACK per ETH, L the liquidity, f the fee.
 function quote(buy,x){
@@ -432,25 +537,30 @@ async function lock(){
   }
   S.locks=out.filter(l=>l.v>0).sort((a,b)=>a.t-b.t);lockBox();amtButtons();impact();
   const h=await get(`${BS}/api/v2/addresses/${LOCK}/token-transfers?token=${T}`),L=LOCK.toLowerCase();
-  $('lockH').innerHTML=h.items.map(x=>{const o=x.from.hash.toLowerCase()===L;return `<tr><td>${when(x.timestamp)}<td>${o?'Unlocked':'Locked'}<td class="n">${nf(x.total.value/1e18)}<td>${wal(o?x.to.hash:x.from.hash)}<td>${txl(x.transaction_hash)}</tr>`}).join('')||'<tr><td colspan="5">None</tr>';
+  $('lockH').innerHTML=h.items.map(x=>{const o=x.from.hash.toLowerCase()===L;return `<tr><td>${when(x.timestamp)}<td class="m">${o?'Unlocked':'Locked'}<td class="n v">${nf(x.total.value/1e18)}<td>${wal(o?x.to.hash:x.from.hash)}<td data-l="Tx">${txl(x.transaction_hash)}</tr>`}).join('')||'<tr><td colspan="5">None</tr>';
 }
 function lockBox(){
   const a=S.locks;if(!a)return;const l=a[0];
-  if(!l){$('lock').classList.remove('hit');$('lockT').textContent='Token lock: no PACK is locked';$('lockS').textContent='The lock contract holds no active PACK lock.';$('lockB').innerHTML='';return}
+  if(!l){$('lock').classList.remove('hit');$('lockT').textContent='No PACK is locked';$('lockS').textContent='The lock contract holds no active PACK lock.';$('lockB').innerHTML='';return}
   const m=Math.floor((l.t-Date.now())/6e4),left=m>=1440?`${Math.floor(m/1440)}d ${Math.floor(m%1440/60)}h`:m>=60?`${Math.floor(m/60)}h ${m%60}m`:m+'m';
   $('lock').classList.toggle('hit',m<7*1440);
-  $('lockT').textContent=m>0?`Token lock: ${nf(l.v)} PACK can unlock in ${left}`:`Token lock: ${nf(l.v)} PACK can be withdrawn now`;
-  $('lockS').textContent='The owner has to withdraw it: unlocking does not mean selling. The owner can also extend the lock.';
+  $('lockT').textContent=m>0?`${mil(l.v)} PACK can unlock in ${left}`:`${mil(l.v)} PACK can be withdrawn now`;
+  $('lockS').textContent=`${new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})} · ${nf(l.v/1e7,1)}% of supply${S.price?' · ≈ '+usd(l.v*S.price):''}`;
   $('lockB').innerHTML=a.map(l=>{const r=(S.top||[]).findIndex(x=>x.address.hash.toLowerCase()===l.owner);
-    return `<div class="foot"><div>Unlock date<b>${esc(new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b></div><div>Share of supply<b>${nf(l.v/1e7,1)}%</b></div><div>Value now<b>${S.price?'≈ '+usd(l.v*S.price):'–'}</b></div><div>Pool liquidity<b>${S.dex?usd(S.dex.liquidity?.usd||0):'–'}</b></div><div>Label<b>${esc(l.name||'none')}</b></div><div>Owner${r>=0?', holder #'+(r+1):''}<b>${wal(l.owner)}</b></div></div>${l.steps?'<p class="sub">Released in steps, starting on this date.</p>':''}`}).join('');
+    return `<div class="foot"><div>Unlock date<b>${esc(new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b></div><div>Share of supply<b>${nf(l.v/1e7,1)}%</b></div><div>Value now<b>${S.price?'≈ '+usd(l.v*S.price):'–'}</b></div><div>Pool liquidity<b>${S.dex?usd(S.dex.liquidity?.usd||0):'–'}</b></div><div>Label<b>${esc(l.name||'none')}</b></div><div>Owner${r>=0?', holder #'+(r+1):''}<b>${wal(l.owner)}</b></div></div>${l.steps?'<p class="sub">Released in steps, starting on this date.</p>':''}`}).join('')+'<p class="sub" style="margin-top:10px">The owner has to withdraw it: unlocking does not mean selling. The owner can also extend the lock.</p>';
 }
 const jobs={DexScreener:market,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
 async function run(names){
-  await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0}));
+  await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0;state()}));
+}
+// Runs after every source, so one slow source does not hold up the rest.
+function state(){
   const bad=Object.entries(err),wait=Object.keys(busy).filter(k=>busy[k]);
-  if(err.X&&names.includes('X')){clearTimeout(xt);xt=setTimeout(()=>run(['X']),45000)}$('status').className=bad.length?'bad':'';
+  clearTimeout(xt);if(bad.length)xt=setTimeout(()=>run(Object.keys(err)),45000);$('status').className=bad.length?'bad':'';
   $('status').textContent=bad.length?'Not updated: '+bad.map(([k,m])=>`${k} (${m})`).join(', ')+'. Any figures shown from there are the last ones loaded.':wait.length?'Still loading: '+wait.join(', ')+'.':'All live sources loaded.';
-  $('stamp').textContent=(bad.length?`${bad.length} source${bad.length>1?'s':''} failed · `:'')+'Checked '+when(Date.now());
+  if(!wait.length||!/^Loading/.test($('stamp').textContent))$('stamp').textContent='Checked '+new Date().toLocaleTimeString('en-GB',{...TZ,hour:'2-digit',minute:'2-digit'})+(bad.length?` · ${bad.length} failed`:'');
+  if(err['GeckoTerminal charts'])for(const i of ['lineP','volP'])if(!$(i).firstChild)$(i).innerHTML='<p class="sub">Chart not loaded yet. Trying again shortly.</p>';
+  if(!wait.length){for(const e of document.querySelectorAll('.big:empty,.pill:empty'))e.textContent='–';for(const e of document.querySelectorAll('tbody:empty'))e.innerHTML='<tr><td>Not loaded yet</tr>';for(const i of ['best','dig','impB','lockT'])if(!$(i).firstChild)$(i).textContent='Not loaded yet'}
 }
 const seg=(id,opts,cur,fn)=>{const e=$(id);e.innerHTML=opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
   e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;for(const o of e.children)o.setAttribute('aria-pressed',o===b);fn(b.dataset.v);draw()}};
@@ -459,8 +569,22 @@ seg('metric',[['price','Price'],['cap','Market cap']],metric,v=>metric=v);
 const al=store.get('alert',{b:.0001687,p:10});$('base').value=al.b;$('pct').value=al.p;
 $('base').oninput=$('pct').oninput=alertBox;$('rebase').onclick=()=>{if(S.price){$('base').value=S.price;alertBox()}};
 
-$('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Refreshing…';await run(Object.keys(jobs));b.disabled=false;b.textContent='Refresh now'};
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});addEventListener('beforeprint',draw);
+$('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await run(Object.keys(jobs));b.disabled=false};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+addEventListener('beforeprint',()=>{document.body.classList.add('all');draw()});addEventListener('afterprint',()=>{document.body.classList.remove('all');draw()});
+const TABS=['overview','holders','wallets','trades','x'];
+function go(t,focus){
+  if(!TABS.includes(t))t='overview';document.body.dataset.tab=t;
+  for(const k of TABS){const on=k===t,b=$('t-'+k);$('p-'+k).hidden=!on;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()}
+  try{window.history.replaceState(null,'','#tab-'+t)}catch{}
+  scrollTo(0,0);draw();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.id.slice(2))};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)go(TABS[(TABS.indexOf(document.body.dataset.tab)+d+TABS.length)%TABS.length],true)};
+$('dig').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.go==='alert'?$('alert').showModal():go(b.dataset.go)};
+$('gear').onclick=()=>$('alert').showModal();$('done').onclick=()=>$('alert').close();
+$('alert').onclick=e=>{if(e.target===$('alert'))$('alert').close()};
+
 function amtButtons(){
   const a=[100,500,1000,2500],l=S.locks?.[0],v=+$('amt').value;
   $('amts').innerHTML=a.map(x=>`<button type="button" data-v="${x}" aria-pressed="${!unlock&&v===x}">$${nf(x)}</button>`).join('')+(l?`<button type="button" data-v="lock" aria-pressed="${unlock}">Sell the ${nf(l.v/1e6)}M unlock</button>`:'');
@@ -475,7 +599,7 @@ $('wForm').onsubmit=e=>{e.preventDefault();const a=$('wAddr').value.trim().toLow
   const old=watchl.find(w=>w.a===a);if(!old&&watchl.length>=20){$('wErr').textContent='The watchlist holds up to 20 wallets. Remove one first.';return}
   $('wErr').textContent='';if(old)old.n=n||old.n;else watchl.push({a,n:n||'Watched'});$('wAddr').value=$('wName').value='';watchSave();balances().catch(()=>{$('wErr').textContent='Balance not loaded yet. It will be tried again at the next refresh.'})};
 $('wT').onclick=e=>{const b=e.target.closest('button');if(b){watchl.splice(+b.dataset.i,1);watchSave()}};
-telegram();histDraw();run(Object.keys(jobs));
+go(location.hash.slice(5));telegram();run(Object.keys(jobs));
 let full=Date.now();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const all=Date.now()-full>300000;if(all)full=Date.now();run(all?Object.keys(jobs):['DexScreener'])});
 setInterval(()=>{if(!document.hidden){lockBox();run(['DexScreener'])}},60000);
