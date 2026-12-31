@@ -90,7 +90,7 @@ details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;
 /* My PACK and the lock: one line each, the rest opens on tap */
 .strips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
 .tot{flex:none;max-width:55%;text-align:right}.tot b,.tot small{display:block}.tot small:empty{display:none}.coh{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}.coh h3{margin:0;font-size:17px;color:var(--ink)}.coh .up{color:var(--up)}.coh .down{color:var(--down)}#coins{margin:0}#coins[hidden]{display:none}.coh>b{font:500 22px var(--num)}#coF input,#pjF input{flex:1 1 180px;margin:0;min-width:0}#coE:empty,#pjE:empty{display:none}.co{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--line);padding:12px 0;color:var(--ink)}.co>:nth-child(2){text-align:right}.co small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.co small.up{color:var(--up)}.co small.down{color:var(--down)}.co b{font:500 18px var(--num)}.co .ed{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.co .ed input{flex:1;min-width:0;margin:0}
-#coR button,#pjR button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;margin:8px 0 0;height:auto;padding:10px 14px}#coR button span:nth-child(2),#pjR button span:nth-child(2){text-align:right}#coR small,#pjR small{display:block;color:var(--mute);font-size:13px;font-weight:400;overflow-wrap:anywhere}
+#coR button,#pjR button{display:grid;align-items:center;grid-template-columns:40px 1fr auto;gap:2px 12px;width:100%;text-align:left;margin:8px 0 0;height:auto;padding:10px 14px}#coR button span:nth-child(3),#pjR button span:nth-child(3){text-align:right}#coR small,#pjR small{display:block;color:var(--mute);font-size:13px;font-weight:400;overflow-wrap:anywhere}
 .blk{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:var(--ink)}#bigB{margin-top:0}.blk h4{margin:0 0 6px;font:500 16px var(--num)}.blk label{display:block;margin-top:10px;color:var(--mute)}.blk label[hidden]{display:none}.blk label input{width:130px;margin-left:8px}
 .r3{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:6px 0;font-size:15px}.r3>:nth-child(n+2){text-align:right}.r3 b{font:500 17px var(--num)}.r3.hd{color:var(--mute);font-size:13px}.r3 .down{color:var(--down)}.r3 small{display:block;color:var(--mute);font-size:13px}
 #lineK{flex-wrap:wrap;gap:2px 16px;font-size:13px;margin-top:4px}#lineK[hidden]{display:none}#lineK i{width:18px;height:0;border-radius:0;border-top:2px dashed var(--lime);vertical-align:4px}#lineK .b{color:var(--blue)}#lineK .s{color:var(--amber)}
@@ -129,8 +129,9 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 .flash{animation:flash 1.4s ease-out}
 @keyframes pulse{to{opacity:.45}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes flash{0%,25%{background:#3a4620}100%{background:transparent}}
 #pjF{margin:12px 0}#pjE{margin-bottom:12px}#pjF input{flex-basis:140px}#pjR:not(:empty){margin-bottom:14px}#pjB[hidden]{display:none}#pjL{margin:12px 0}
-.pj{border-top:1px solid var(--line);padding:4px 0 14px;color:var(--ink)}.pj:last-child{border-bottom:1px solid var(--line)}.pj .ph{display:grid;grid-template-columns:1fr auto 20px;gap:4px 12px;align-items:center;width:100%;height:auto;padding:10px 0 4px;background:none;border:0;border-radius:6px;text-align:left;color:inherit}.pj .ph:hover b{color:var(--lime)}.pj .ph svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2}.pj .ph[aria-expanded=true] svg{transform:rotate(180deg)}.pj .ph b{font:500 18px var(--num)}.pj .ph small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.pj .cp{display:inline-flex;align-items:center;gap:8px;min-height:40px;height:auto;margin:0 0 -6px;padding:0 12px 0 0;background:none;border:0;color:var(--mute);font-size:13px;text-align:left;overflow-wrap:anywhere}.pj .cp:hover{color:var(--lime)}.pj .cp svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.pj .cp span{user-select:text;-webkit-user-select:text}.pj .pr{text-align:right}.pj .up{color:var(--up)}.pj .down{color:var(--down)}.pj .nt{margin:2px 0 0;color:var(--mute);font-size:14px;font-style:italic;overflow-wrap:anywhere}
+.pj{border-top:1px solid var(--line);padding:4px 0 14px;color:var(--ink)}.pj:last-child{border-bottom:1px solid var(--line)}.fc{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:#303832;color:var(--ink);display:grid;place-items:center;font:500 17px var(--num);overflow:hidden}.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card)}.pj .ph{display:grid;grid-template-columns:40px 1fr auto 20px;gap:4px 12px;align-items:center;width:100%;height:auto;padding:10px 0 4px;background:none;border:0;border-radius:6px;text-align:left;color:inherit}.pj .ph:hover b{color:var(--lime)}.pj .ph svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2}.pj .ph[aria-expanded=true] svg{transform:rotate(180deg)}.pj .ph b{font:500 18px var(--num)}.pj .ph small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.pj .cp{display:inline-flex;align-items:center;gap:8px;min-height:40px;height:auto;margin:0 0 -6px 52px;padding:0 12px 0 0;background:none;border:0;color:var(--mute);font-size:13px;text-align:left;overflow-wrap:anywhere}.pj .cp:hover{color:var(--lime)}.pj .cp svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.pj .cp span{user-select:text;-webkit-user-select:text}.pj .pr{text-align:right}.pj .up{color:var(--up)}.pj .down{color:var(--down)}.pj .nt{margin:2px 0 0;color:var(--mute);font-size:14px;font-style:italic;overflow-wrap:anywhere}
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin-top:10px;color:var(--mute);font-size:13px}.pg b{display:block;color:var(--ink);font-weight:400;font-size:15px}.p2>.pg{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}.p2 .sub{margin-top:10px}.pl,.pt{margin-top:14px;color:var(--mute);font-size:13px}.pl svg{display:block;width:100%;height:64px;margin:6px 0}.pl .lh{display:flex;justify-content:space-between;gap:8px}.pt div{display:flex;gap:2px;height:8px;margin-top:6px}.pt i{background:var(--buy);border-radius:4px}.pt i+i{background:var(--sell)}.rk h4{margin:16px 0 4px;font:500 16px var(--num)}.rk ul{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.rk li{padding:3px 0;color:var(--amber)}.rk li.bad{color:var(--down)}.rk .sub{margin-top:6px}.lks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lks a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}.lks a:hover{border-color:var(--lime)}.pj label{display:block;margin:14px 0 10px;color:var(--mute);font-size:14px}.pj .ni{display:block;box-sizing:border-box;width:100%;margin:6px 0 0}
+@media(max-width:370px){.pj .ph{grid-template-columns:40px 1fr 20px;row-gap:2px}.pj .ph .fc{grid-row:1/3}.pj .ph .pr{grid-area:2/2;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;text-align:left}.pj .ph svg{grid-area:1/3/3/4}#coR button,#pjR button{grid-template-columns:40px 1fr}#coR button .fc,#pjR button .fc{grid-row:1/3}#coR button span:nth-child(3),#pjR button span:nth-child(3){grid-column:2;text-align:left}}
 @media(max-width:350px){nav button{font-size:11px!important}.hp{font-size:13px;white-space:nowrap}.hp *{font-size:12px!important}.bar{gap:8px!important}#pjB button{padding:0 2px;font-size:13px}}
 @media(max-width:1000px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
 @media(max-width:920px){
@@ -446,7 +447,7 @@ const gtPool=a=>({ch:a?.price_change_percentage?.h24==null?null:+a.price_change_
 async function gtFind(q){
   const r=await get(GN+'search/pools?include=base_token&query='+encodeURIComponent(q)),tk=new Map((r.included||[]).map(t=>[t.id,t.attributes])),m=new Map;
   for(const p of r.data||[]){const id=p.relationships.base_token.data.id,t=tk.get(id),a=p.attributes,l=+a.reserve_in_usd||0;if(!t||!(a.base_token_price_usd>0)||m.get(id)?.l>=l)continue;
-    m.set(id,{s:t.symbol,n:t.name,c:netBack(id.slice(0,-t.address.length-1)),a:t.address,p:+a.base_token_price_usd,...gtPool(a),l})}
+    m.set(id,{s:t.symbol,n:t.name,c:netBack(id.slice(0,-t.address.length-1)),a:t.address,img:pjImg(t.image_url),p:+a.base_token_price_usd,...gtPool(a),l})}
   return[...m.values()];
 }
 async function gtPrices(l){
@@ -484,26 +485,38 @@ let projl=store.get('proj',[]),pjs=store.get('pjs','ch'),pjO='';const pjD=new Ma
 if(!['ch','mc','vol'].includes(pjs))pjs='ch';
 const isBasic=c=>BASIC.some(b=>b[3]===c.a),fin=v=>v==null||v===''||!Number.isFinite(+v)?null:+v,big$=v=>v==null?'–':v>=1e12?'$'+nf(v/1e12,1)+'T':v>=1e9?'$'+nf(v/1e9,1)+'B':v>=1e6?'$'+nf(v/1e6,1)+'M':v>=1e3?'$'+nf(v/1e3)+'k':'$'+nf(v),many$=(n,w)=>`${nf(n)} ${w}${n===1?'':'s'}`;
 const web=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch{return''}};
+// Logo of a coin, with its first letter behind it for when there is none or it does not load.
+const TW='https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/',LOGO={BTC:'bitcoin',ETH:'ethereum',SOL:'solana',BNB:'binance'};
+const pjImg=u=>{u=web(u);return/missing/.test(u)?'':u},pjLogo=c=>isBasic(c)?TW+LOGO[BASIC.find(b=>b[3]===c.a)[0]]+'/info/logo.png':pjImg(c.img);
+function pjFace(c){
+  // DexScreener offers a small version; if that fails the full one is tried once.
+  const u=pjLogo(c),sm=/^https:\/\/cdn\.dexscreener\.com\/cms\//.test(u)?u.split('?')[0]+'?width=128&height=128&fit=crop&quality=95&format=auto':u;
+  return`<span class="fc" data-u="${esc(u)}" aria-hidden="true">${esc([...String(c.s).replace(/^\$/,'')][0]||'?')}${u?`<img src="${esc(sm)}"${sm!==u?` data-f="${esc(u)}"`:''} alt="" decoding="async" referrerpolicy="no-referrer">`:''}</span>`;
+}
+document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('.fc img'))return;const f=i.dataset.f;if(f){delete i.dataset.f;i.src=f}else i.remove()},true);
 // All pools of one coin: the largest gives the price, volume and trades are added up.
 async function pjRead(c){
   const l=(await get(`${DS}token-pairs/v1/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`)||[]).filter(p=>p.priceUsd>0&&coKey(p.chainId,p.baseToken.address)===pjK(c)).sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0)),p=l[0];if(!p)return null;
   const sum=f=>l.reduce((s,x)=>s+(+f(x)||0),0),i=l.find(x=>x.info)?.info||{},st=l.map(x=>x.pairCreatedAt).filter(Boolean);
-  return{p:+p.priceUsd,ch:fin(p.priceChange?.h24),h1:fin(p.priceChange?.h1),h6:fin(p.priceChange?.h6),mc:fin(p.marketCap),fdv:fin(p.fdv),vol:sum(x=>x.volume?.h24),liq:sum(x=>x.liquidity?.usd),b:sum(x=>x.txns?.h24?.buys),s:sum(x=>x.txns?.h24?.sells),t0:st.length?Math.min(...st):null,pool:p.pairAddress,pools:l.map(x=>x.pairAddress.toLowerCase()),site:web(i.websites?.[0]?.url),x:web(i.socials?.find(s=>s.type==='twitter')?.url)};
+  return{p:+p.priceUsd,ch:fin(p.priceChange?.h24),h1:fin(p.priceChange?.h1),h6:fin(p.priceChange?.h6),mc:fin(p.marketCap),fdv:fin(p.fdv),vol:sum(x=>x.volume?.h24),liq:sum(x=>x.liquidity?.usd),b:sum(x=>x.txns?.h24?.buys),s:sum(x=>x.txns?.h24?.sells),t0:st.length?Math.min(...st):null,pool:p.pairAddress,pools:l.map(x=>x.pairAddress.toLowerCase()),img:pjImg(i.imageUrl),site:web(i.websites?.[0]?.url),x:web(i.socials?.find(s=>s.type==='twitter')?.url)};
 }
 // Quiet coins that DexScreener leaves out.
 async function pjGecko(c){
   const r=await get(`${GN}networks/${encodeURIComponent(NET[c.c]||c.c)}/tokens/${encodeURIComponent(c.a)}?include=top_pools`),t=r.data?.attributes,l=(r.included||[]).map(x=>x.attributes),p=l[0];if(!(t?.price_usd>0))return null;
   const st=l.map(x=>Date.parse(x.pool_created_at)).filter(Boolean),pc=p?.price_change_percentage||{},tx=p?.transactions?.h24;
-  return{p:+t.price_usd,ch:fin(pc.h24),h1:fin(pc.h1),h6:fin(pc.h6),mc:fin(t.market_cap_usd),fdv:fin(t.fdv_usd),vol:fin(t.volume_usd?.h24),liq:fin(t.total_reserve_in_usd),b:fin(tx?.buys),s:fin(tx?.sells),t0:st.length?Math.min(...st):null,pool:p?.address,pools:l.map(x=>x.address.toLowerCase()),site:'',x:''};
+  return{p:+t.price_usd,ch:fin(pc.h24),h1:fin(pc.h1),h6:fin(pc.h6),mc:fin(t.market_cap_usd),fdv:fin(t.fdv_usd),vol:fin(t.volume_usd?.h24),liq:fin(t.total_reserve_in_usd),b:fin(tx?.buys),s:fin(tx?.sells),t0:st.length?Math.min(...st):null,pool:p?.address,pools:l.map(x=>x.address.toLowerCase()),img:pjImg(t.image_url),site:'',x:''};
 }
 let pjAt=0;
 async function projects(){
   if(document.body.dataset.tab!=='projects'||!projl.length)return;
   const first=!pjD.size,todo=[...projl],miss=[];let bad=null;
-  const put=(c,d)=>{const k=pjK(c),o=pjD.get(k);pjD.set(k,d?{...d,risk:o?.risk,line:o?.line}:{...o,no:true});if(d&&!(c.p0>0)){c.p0=d.p;c.at=Date.now()}};
+  const put=(c,d)=>{const k=pjK(c),o=pjD.get(k);pjD.set(k,d?{...d,risk:o?.risk,line:o?.line}:{...o,no:true});if(d?.img)c.img=d.img;if(d&&!(c.p0>0)){c.p0=d.p;c.at=Date.now()}};
   await Promise.all(Array.from({length:6},async()=>{for(let c;c=todo.shift();)try{const d=await pjRead(c);if(d)put(c,d);else miss.push(c)}catch(e){bad=e}}));
+  // Show what is there; a quiet coin from the slower source does not hold up the rest.
+  const show=f=>{store.set('proj',projl);if(f&&!$('pjL').contains(document.activeElement))pjDraw();else pjVals()};
+  if(miss.length&&pjD.size)show(first);
   for(const c of miss)try{put(c,await pjGecko(c))}catch(e){if(/404/.test(e.message))put(c,null);else bad=e}
-  store.set('proj',projl);pjAt=Date.now();if(first&&!$('pjL').contains(document.activeElement))pjDraw();else pjVals();
+  pjAt=Date.now();show(first&&!pjO);
   if(pjO)pjMore(pjO);if(bad)throw bad;
 }
 // Risk check of an opened coin. Same sources and limits as the check in Altcoin Radar.
@@ -568,6 +581,7 @@ function pjVals(){
   $('pjS').textContent=projl.length?`${many$(projl.length,'coin')}${D.some(d=>d?.p)?` · ${up} up, ${dn} down in 24h`:''}`:'Add coins you want to keep an eye on. They do not count as yours.';$('pjB').hidden=projl.length<2;
   for(const e of $('pjL').children){
     const c=projl.find(c=>pjK(c)===e.dataset.k),d=pjD.get(e.dataset.k),b=isBasic(c),q=s=>e.querySelector(s);if(!c)continue;
+    if(q('.fc').dataset.u!==pjLogo(c))q('.fc').outerHTML=pjFace(c);
     q('.pr').innerHTML=d?.p?`<b>${px(d.p)}</b><small>${d.no?'last known price':chT(d.ch,2)}</small>`:`<small>${d?.no?'No price found':err.Projects?'Not loaded':'Loading…'}</small>`;
     if(!d?.p){q('.p1').innerHTML=q('.p2').innerHTML='';continue}
     q('.p1').innerHTML=b?'':pjG([d.mc||!d.fdv?['Market cap',big$(d.mc||null)]:['FDV',big$(d.fdv)],['24h volume',big$(d.vol)],['In pools',big$(d.liq)]]);
@@ -582,7 +596,7 @@ function pjVals(){
 const CPI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></svg>';
 function pjDraw(){
   const v=c=>{const d=pjD.get(pjK(c));return(pjs==='mc'?isBasic(c)?null:d?.mc||d?.fdv:pjs==='vol'?isBasic(c)?null:d?.vol:d?.ch)??-Infinity},l=[...projl].sort((a,b)=>v(b)-v(a)||0);
-  $('pjL').innerHTML=l.map((c,i)=>{const k=pjK(c),o=k===pjO;return`<div class="pj" data-k="${esc(k)}"><button type="button" class="ph" aria-expanded="${o}" aria-controls="pj${i}"><span><b>${esc(c.s)}</b><small>${esc(c.n)}${coNet(c)}</small></span><span class="pr"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${isBasic(c)?'':`<button type="button" class="cp" aria-label="Copy contract address of ${esc(c.s)}" title="Copy contract address"><span role="status">${esc(sh(c.a))}</span>${CPI}</button>`}<p class="nt"${c.note?'':' hidden'}>${esc(c.note||'')}</p><div class="p1"></div><div id="pj${i}"${o?'':' hidden'}><div class="p2"></div><label>My note<input class="ni" maxlength="200" autocomplete="off" placeholder="Why do you follow it?" value="${esc(c.note||'')}"></label><button type="button" class="rm">Remove</button></div></div>`}).join('');pjVals();
+  $('pjL').innerHTML=l.map((c,i)=>{const k=pjK(c),o=k===pjO;return`<div class="pj" data-k="${esc(k)}"><button type="button" class="ph" aria-expanded="${o}" aria-controls="pj${i}">${pjFace(c)}<span><b>${esc(c.s)}</b><small>${esc(c.n)}${coNet(c)}</small></span><span class="pr"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${isBasic(c)?'':`<button type="button" class="cp" aria-label="Copy contract address of ${esc(c.s)}" title="Copy contract address"><span role="status">${esc(sh(c.a))}</span>${CPI}</button>`}<p class="nt"${c.note?'':' hidden'}>${esc(c.note||'')}</p><div class="p1"></div><div id="pj${i}"${o?'':' hidden'}><div class="p2"></div><label>My note<input class="ni" maxlength="200" autocomplete="off" placeholder="Why do you follow it?" value="${esc(c.note||'')}"></label><button type="button" class="rm">Remove</button></div></div>`}).join('');pjVals();
 }
 const FS={co:{n:0,l:[]},pj:{n:0,l:[]}};
 // One search for both lists: u is co (coins owned) or pj (projects followed).
@@ -591,11 +605,11 @@ async function coFind(q,u='co'){
   try{
     const l=q.toLowerCase(),bs=BASIC.filter(b=>b[0].toLowerCase()===l||b[1].toLowerCase()===l),[r,...bp]=await Promise.all([get(DS+'latest/dex/search?q='+encodeURIComponent(q)),...bs.map(b=>get(DS+`tokens/v1/${b[2]}/${b[3]}`))]);if(n!==F.n)return;
     const bm=pools(bp.flat());F.l=bs.flatMap(([s,name,c,a])=>{const p=bm.get(coKey(c,a));return p?[{s,n:name,c,a,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0}]:[]});
-    const pk=coKey('robinhood',T),rest=[...pools(r.pairs)].filter(([k,p])=>k!==pk&&!F.l.some(h=>coKey(h.c,h.a)===k)&&(addr?p.baseToken.address.toLowerCase()===l:(p.liquidity?.usd||0)>=1000)).map(([,p])=>({s:p.baseToken.symbol,n:p.baseToken.name,c:p.chainId,a:p.baseToken.address,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0})).sort((x,y)=>y.l-x.l);
+    const pk=coKey('robinhood',T),rest=[...pools(r.pairs)].filter(([k,p])=>k!==pk&&!F.l.some(h=>coKey(h.c,h.a)===k)&&(addr?p.baseToken.address.toLowerCase()===l:(p.liquidity?.usd||0)>=1000)).map(([,p])=>({s:p.baseToken.symbol,n:p.baseToken.name,c:p.chainId,a:p.baseToken.address,img:pjImg(p.info?.imageUrl),p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0})).sort((x,y)=>y.l-x.l);
     F.l=[...F.l,...rest].slice(0,6);
     if(!F.l.length&&l!==T.toLowerCase()){const g=await gtFind(q);if(n!==F.n)return;F.l=g.filter(h=>coKey(h.c,h.a)!==pk&&(addr?h.a.toLowerCase()===l:h.l>=1000)).sort((x,y)=>y.l-x.l).slice(0,6)}
     e.textContent=F.l.length?'Tap your coin. Many coins share a name, so check the network and the money in the pool, or search by contract address.':l===T.toLowerCase()?u==='pj'?'PACK already has the rest of this app.':'PACK is already in this list once you fill in your number or wallet under My PACK.':'Not found. Try the contract address. Coins that are only on exchanges cannot be found here.';
-    $(u+'R').innerHTML=F.l.map((h,i)=>`<button type="button" data-i="${i}"><span>${esc(h.s)}<small>${esc(h.n)}${coNet(h)}</small></span><span>${px(h.p)}<small>${usd(h.l)} in pool</small></span></button>`).join('');
+    $(u+'R').innerHTML=F.l.map((h,i)=>`<button type="button" data-i="${i}">${pjFace(h)}<span>${esc(h.s)}<small>${esc(h.n)}${coNet(h)}</small></span><span>${px(h.p)}<small>${usd(h.l)} in pool</small></span></button>`).join('');
   }catch(x){if(n===F.n)e.textContent='The search did not work ('+x.message+'). Try again.'}
 }
 function myStrip(){
@@ -971,9 +985,9 @@ $('goalN').oninput=e=>{const m=e.target.value.trim().toLowerCase().match(/^\$?([
 $('mine').ontoggle=()=>$('coins').hidden=!$('mine').open;
 seg('pjB',[['ch','24h change'],['mc','Market cap'],['vol','Volume']],pjs,v=>{pjs=v;store.set('pjs',v);pjDraw()});
 $('pjF').onsubmit=e=>{e.preventDefault();const q=$('pjN').value.trim();if(q)coFind(q,'pj')};
-$('pjR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {s,n,c,a}=FS.pj.l[b.dataset.i],k=coKey(c,a),had=projl.some(x=>pjK(x)===k);
+$('pjR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {s,n,c,a,img}=FS.pj.l[b.dataset.i],k=coKey(c,a),had=projl.some(x=>pjK(x)===k);
   if(!had&&projl.length>=PJMAX){$('pjE').textContent=`You can follow ${PJMAX} coins at most. Remove one first.`;return}
-  if(!had){projl.push({s:String(s||'?').slice(0,80),n:String(n||'').slice(0,200),c,a,note:''});store.set('proj',projl)}
+  if(!had){projl.push({s:String(s||'?').slice(0,80),n:String(n||'').slice(0,200),c,a,img:img||'',note:''});store.set('proj',projl)}
   FS.pj.n++;$('pjR').innerHTML='';$('pjE').textContent=had?`${s} is already in your list.`:`${s} added.`;$('pjN').value='';pjO=k;pjDraw();if(had)pjMore(k);else pjNew(k);
   const r=[...$('pjL').children].find(x=>x.dataset.k===k);r.querySelector('.ph').focus({preventScroll:true});r.scrollIntoView({block:'nearest'})};
 // A coin added while a round is still running waits for that round and then gets its own.
@@ -989,7 +1003,7 @@ $('pjL').onclick=e=>{const b=e.target.closest('button'),r=b?.closest('.pj');if(!
 $('pjL').oninput=e=>{const r=e.target.closest('.pj'),c=projl.find(c=>pjK(c)===r?.dataset.k);if(!c)return;c.note=e.target.value;store.set('proj',projl);const n=r.querySelector('.nt');n.textContent=c.note;n.hidden=!c.note.trim()};
 pjDraw();
 $('coF').onsubmit=e=>{e.preventDefault();const q=$('coN').value.trim();if(q)coFind(q)};
-$('coR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {l,...h}=FS.co.l[b.dataset.i];let i=coinl.findIndex(c=>coKey(c.c,c.a)===coKey(h.c,h.a));
+$('coR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {l,img,...h}=FS.co.l[b.dataset.i];let i=coinl.findIndex(c=>coKey(c.c,c.a)===coKey(h.c,h.a));
   if(i<0)i=coinl.push({...h,v:0})-1;store.set('coins',coinl);FS.co.n++;$('coR').innerHTML='';$('coE').textContent='';$('coN').value='';coDraw();$('coL').children[i].querySelector('input').focus()};
 $('coL').oninput=e=>{const c=coinl[e.target.dataset.i],n=e.target.value.trim()?amount(e.target.value):0,ok=n>=0&&n<1e18;e.target.setAttribute('aria-invalid',!ok);if(ok){c.v=n;store.set('coins',coinl);coVals()}};
 $('coL').onchange=e=>{const c=coinl[e.target.dataset.i];e.target.value=amt(c.v);e.target.setAttribute('aria-invalid',false)};
@@ -1053,7 +1067,7 @@ $('dig').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.go==='ale
 // Backup: what the visitor filled in, as one piece of text. Every part is checked again when it comes back.
 const BK='PACK-BACKUP-1:',bkAdr=a=>typeof a==='string'&&/^0x[0-9a-f]{40}$/.test(a),bkNum=(lo,hi)=>v=>Number.isFinite(v)&&v>=lo&&v<=hi,bkStr=(v,n)=>typeof v==='string'&&v.length<=n,bkMany=f=>v=>Array.isArray(v)&&v.length<=500&&v.every(f),bkNamed=bkMany(w=>bkAdr(w?.a)&&bkStr(w.n,80)),bkOne=(...l)=>v=>l.includes(v);
 const PARTS={myw:bkMany(bkAdr),mynot:bkMany(bkAdr),mine:bkNum(0,1e10),fomo:bkNamed,watch:bkNamed,alert:v=>bkNum(1e-18,1e9)(v?.b)&&bkNum(0,1e6)(v.p),amt:bkNum(0,1e12),goal:bkNum(0,1e12),goalX:bkNum(0,1e12),candle:bkOne(1,7,14,30),soldD:bkOne(1,7,30),list:v=>LISTS.includes(v),pjs:bkOne('ch','mc','vol'),
-  proj:v=>bkMany(c=>bkStr(c?.s,80)&&bkStr(c.n,200)&&bkStr(c.note??'',200)&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&/^[A-Za-z0-9:_-]{3,120}$/.test(c.a)&&bkNum(0,1e12)(c.p0??0)&&bkNum(0,9e12)(c.at??0))(v)&&v.length<=PJMAX,
+  proj:v=>bkMany(c=>bkStr(c?.s,80)&&bkStr(c.n,200)&&bkStr(c.note??'',200)&&bkStr(c.img??'',600)&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&/^[A-Za-z0-9:_-]{3,120}$/.test(c.a)&&bkNum(0,1e12)(c.p0??0)&&bkNum(0,9e12)(c.at??0))(v)&&v.length<=PJMAX,
   coins:bkMany(c=>bkStr(c?.s,80)&&bkStr(c.n,200)&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&/^[A-Za-z0-9:_-]{3,120}$/.test(c.a)&&bkNum(0,1e18)(c.v)&&bkNum(0,1e12)(c.p??0)&&(c.ch==null||Number.isFinite(c.ch)))};
 let bkSkip=[];
 function bkMake(){
