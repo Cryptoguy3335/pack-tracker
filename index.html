@@ -188,7 +188,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
           <div id="coP"></div><div id="coL"></div>
           <form class="row" id="coF"><input id="coN" aria-label="Coin name or contract address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Add coin or address"><button class="go">Search</button></form>
           <p class="sub" id="coE" role="status"></p><div id="coR"></div>
-          <p class="sub">Prices come from DexScreener. Your coins and amounts stay on this device; only the coin itself is looked up there.</p></div>
+          <p class="sub">Prices come from DexScreener, or GeckoTerminal for quiet coins. Your coins and amounts stay on this device; only the coin itself is looked up there.</p></div>
       <details class="card strip" id="lock"><summary><div><h3 id="lockT"></h3><p class="sub" id="lockS"></p></div></summary>
         <div id="lockB"></div><div class="scroll"><table class="cards" style="margin-top:12px"><thead><tr><th>Date<th>What<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="lockH"></tbody></table></div></details>
       <details class="card strip" id="bigW"><summary><div><h3>Big wallets, last 7 days</h3><p class="sub" id="bigS">Loading all PACK transactions…</p></div></summary><div class="blk" id="bigB"></div></details>
@@ -420,19 +420,35 @@ const coNet=c=>BASIC.some(b=>b[3]===c.a)?'':' · '+esc(c.c);
 const amt=n=>n?n.toLocaleString('en-US',{maximumFractionDigits:8}):'';
 // The most traded pool per coin gives the price.
 function pools(P){const m=new Map;for(const p of P||[]){if(!(p.priceUsd>0))continue;const k=coKey(p.chainId,p.baseToken.address),o=m.get(k);if(!o||(p.liquidity?.usd||0)>(o.liquidity?.usd||0))m.set(k,p)}return m}
+// Second source, for quiet coins that DexScreener leaves out. It has its own names for some networks.
+const GN='https://api.geckoterminal.com/api/v2/',NET={ethereum:'eth',polygon:'polygon_pos',avalanche:'avax'},netBack=n=>Object.keys(NET).find(k=>NET[k]===n)||n;
+const gtPool=a=>({ch:a?.price_change_percentage?.h24==null?null:+a.price_change_percentage.h24,q:+a?.volume_usd?.h24===0});
+async function gtFind(q){
+  const r=await get(GN+'search/pools?include=base_token&query='+encodeURIComponent(q)),tk=new Map((r.included||[]).map(t=>[t.id,t.attributes])),m=new Map;
+  for(const p of r.data||[]){const id=p.relationships.base_token.data.id,t=tk.get(id),a=p.attributes,l=+a.reserve_in_usd||0;if(!t||!(a.base_token_price_usd>0)||m.get(id)?.l>=l)continue;
+    m.set(id,{s:t.symbol,n:t.name,c:netBack(id.slice(0,-t.address.length-1)),a:t.address,p:+a.base_token_price_usd,...gtPool(a),l})}
+  return[...m.values()];
+}
+async function gtPrices(l){
+  const by={};for(const c of l)(by[NET[c.c]||c.c]||=[]).push(c);
+  for(const [n,cs] of Object.entries(by))for(let i=0;i<cs.length;i+=30){
+    const r=await get(`${GN}networks/${encodeURIComponent(n)}/tokens/multi/${cs.slice(i,i+30).map(c=>c.a).join(',')}?include=top_pools`),pl=new Map((r.included||[]).map(x=>[x.id,x.attributes]));
+    for(const t of r.data||[]){const c=cs.find(c=>coKey('',c.a)===coKey('',t.attributes.address));if(c&&t.attributes.price_usd>0){const {ch,q}=gtPool(pl.get(t.relationships?.top_pools?.data?.[0]?.id));Object.assign(c,{p:+t.attributes.price_usd,ch,q,no:false})}}
+  }
+}
 async function coins(){
   if(!coinl.length)return;const by={};for(const c of coinl)(by[c.c]||=[]).push(c.a);
   const got=(await Promise.all(Object.entries(by).flatMap(([c,l])=>{const q=[];for(let i=0;i<l.length;i+=30)q.push(get(`${DS}tokens/v1/${encodeURIComponent(c)}/${l.slice(i,i+30).join(',')}`));return q}))).flat(),m=pools(got);
-  for(const c of coinl){const p=m.get(coKey(c.c,c.a));c.no=!p;if(p){c.p=+p.priceUsd;c.ch=p.priceChange?.h24??null}}
-  store.set('coins',coinl);coVals();
+  for(const c of coinl){const p=m.get(coKey(c.c,c.a));c.no=!p;if(p){c.p=+p.priceUsd;c.ch=p.priceChange?.h24??null;c.q=false}}
+  const miss=coinl.filter(c=>c.no);try{if(miss.length)await gtPrices(miss)}finally{store.set('coins',coinl);coVals()}
 }
-const chg=c=>c==null?'':`<small class="${c<0?'down':'up'}">${c<0?'▼ −':'▲ +'}${nf(Math.abs(c),2)}%</small>`;
+const chg=c=>c==null?'':!+c?'<small>0.00%</small>':`<small class="${c<0?'down':'up'}">${c<0?'▼ −':'▲ +'}${nf(Math.abs(c),2)}%</small>`;
 // Figures only, so an amount being typed stays put when prices refresh.
 function coVals(){
   const v=S.price,pc=S.dex?.priceChange?.h24??null;let t=mine*(v||0),was=pc==null?t:t/(1+pc/100);
   $('coP').innerHTML=mine&&v?`<div class="co"><div><b>PACK</b><small>${nf(mine)} PACK</small><small>${px(v)}</small></div><div class="va"><b>${val2(t)}</b>${chg(pc)}</div></div>`:'';
   coinl.forEach((c,i)=>{const w=(c.v||0)*(c.p||0),e=$('coL').children[i];t+=w;was+=c.ch==null?w:w/(1+c.ch/100);
-    if(e){e.querySelector('.pr').textContent=c.no?`No price now, last ${px(c.p)}`:px(c.p);e.querySelector('.va').innerHTML=(c.v?`<b>${val2(w)}</b>`:'<small>No amount yet</small>')+chg(c.ch)}});
+    if(e){e.querySelector('.pr').textContent=c.no?`No price now, last ${px(c.p)}`:px(c.p)+(c.q?' · no trades in 24h':'');e.querySelector('.va').innerHTML=(c.v?`<b>${val2(w)}</b>`:'<small>No amount yet</small>')+chg(c.ch)}});
   const d=t-was,e=$('coS');e.className='sub';$('coQ').textContent=t?val2(t):'';
   if(!t)e.textContent=coinl.length?'Fill in how many you have':'Add the coins you own';
   else{e.classList.add(d<0?'down':'up');e.textContent=Math.abs(d)<.005?'No change in 24h':`${d<0?'▼ −':'▲ +'}${val2(Math.abs(d))} (${d<0?'−':'+'}${nf(Math.abs(d/was)*100,1)}%) in 24h`}
@@ -448,7 +464,8 @@ async function coFind(q){
     const bm=pools(bp.flat());coHits=bs.flatMap(([s,name,c,a])=>{const p=bm.get(coKey(c,a));return p?[{s,n:name,c,a,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0}]:[]});
     const pk=coKey('robinhood',T),rest=[...pools(r.pairs)].filter(([k,p])=>k!==pk&&!coHits.some(h=>coKey(h.c,h.a)===k)&&(addr?p.baseToken.address.toLowerCase()===l:(p.liquidity?.usd||0)>=1000)).map(([,p])=>({s:p.baseToken.symbol,n:p.baseToken.name,c:p.chainId,a:p.baseToken.address,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0})).sort((x,y)=>y.l-x.l);
     coHits=[...coHits,...rest].slice(0,6);
-    e.textContent=coHits.length?'Tap your coin. Many coins share a name, so check the network and the money in the pool, or search by contract address.':l===T.toLowerCase()?'PACK is already in this list once you fill in your number or wallet under My PACK.':'Not found. Try the contract address. Coins that are only on exchanges are not on DexScreener.';
+    if(!coHits.length&&l!==T.toLowerCase()){const g=await gtFind(q);if(n!==coT)return;coHits=g.filter(h=>coKey(h.c,h.a)!==pk&&(addr?h.a.toLowerCase()===l:h.l>=1000)).sort((x,y)=>y.l-x.l).slice(0,6)}
+    e.textContent=coHits.length?'Tap your coin. Many coins share a name, so check the network and the money in the pool, or search by contract address.':l===T.toLowerCase()?'PACK is already in this list once you fill in your number or wallet under My PACK.':'Not found. Try the contract address. Coins that are only on exchanges cannot be found here.';
     $('coR').innerHTML=coHits.map((h,i)=>`<button type="button" data-i="${i}"><span>${esc(h.s)}<small>${esc(h.n)}${coNet(h)}</small></span><span>${px(h.p)}<small>${usd(h.l)} in pool</small></span></button>`).join('');
   }catch(x){if(n===coT)e.textContent='The search did not work ('+x.message+'). Try again.'}
 }
