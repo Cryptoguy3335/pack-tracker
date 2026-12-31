@@ -104,7 +104,7 @@ details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;
 .info{border-left:2px solid var(--line);padding-left:12px;margin:10px 0}
 #src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}#src p{margin:0 0 8px}.bad{color:var(--down)}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
-dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--mute);font-size:15px}dialog input{width:150px}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--mute);font-size:15px}dialog input{width:150px}dialog{max-height:calc(100dvh - 32px);overflow:auto}#bk{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}#bk .row{margin:14px 0 0}#bkS:empty{display:none}#bkS{margin-top:10px}#bk textarea{display:block;box-sizing:border-box;width:100%;margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:12px 14px;font:inherit;font-size:16px;resize:vertical;overflow-wrap:anywhere}#bkI{margin:10px 0 0;white-space:pre-line}#bkI:empty{display:none}#bkR:disabled{opacity:.4;cursor:default}
 .unit{position:relative}.unit input{width:100%;height:48px;font-size:18px;background:var(--bg);padding-right:66px}.unit span{position:absolute;right:14px;top:12px;color:var(--mute);pointer-events:none}
 #myF input{flex:1 1 180px;margin:0}#myL{outline:0}.lk{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.lk .row{margin:8px 0 0;gap:8px}#myR .up,#prsF .up,#prfB .up{color:var(--up)}#myR .down,#prsF .down,#prfB .down{color:var(--down)}#myN[readonly]{color:var(--mute)}@media(min-width:921px){.ph{display:none}}
 /* wallet trace */
@@ -159,7 +159,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     <div><h1>PACK</h1><p class="sub" id="stamp" role="status">Loading…</p></div>
     <div class="hp" id="hp"></div>
     <button class="ico" id="refresh" aria-label="Refresh now" title="Refresh now"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
-    <button class="ico" id="gear" aria-label="Price alert settings" title="Price alert settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+    <button class="ico" id="gear" aria-label="Price alert and backup" title="Price alert and backup"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   </div>
   <nav role="tablist" aria-label="Sections" id="tabs">
     <button role="tab" id="t-overview" aria-controls="p-overview"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>Overview</button>
@@ -289,6 +289,11 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
   <label>Baseline price ($)<input id="base" inputmode="decimal"></label><label>Alert at ± (%)<input id="pct" inputmode="decimal"></label>
   <p class="sub" style="margin-top:12px">The alert shows on this page only. For alerts on your phone, use DexScreener.</p>
   <div class="row" style="margin-bottom:0"><button id="rebase">Use current price</button><button class="go" id="done" style="margin-left:auto">Done</button></div>
+  <div id="bk"><h3>Backup</h3><p class="sub">Your wallets, lists, coins and settings are only on this device. Copy them to keep them safe or to use them on another device.</p>
+    <div class="row"><button class="go" id="bkC">Copy my settings</button><button id="bkP" aria-expanded="false" aria-controls="bkF">Paste settings</button></div>
+    <p class="sub" id="bkS" role="status"></p>
+    <div id="bkF" hidden><textarea id="bkT" rows="3" aria-label="Your backup" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your backup here"></textarea><p id="bkI" role="status"></p>
+      <div class="row"><button class="go" id="bkR" disabled>Restore</button><button id="bkX">Cancel</button></div></div></div>
 </dialog>
 <script src="telegram.js" onerror="window.TG=null"></script>
 <script>
@@ -904,6 +909,33 @@ function go(t,focus){
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.id.slice(2))};
 $('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)go(TABS[(TABS.indexOf(document.body.dataset.tab)+d+TABS.length)%TABS.length],true)};
 $('dig').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.go==='alert'?$('alert').showModal():go(b.dataset.go)};
+// Backup: what the visitor filled in, as one piece of text. Every part is checked again when it comes back.
+const BK='PACK-BACKUP-1:',bkAdr=a=>typeof a==='string'&&/^0x[0-9a-f]{40}$/.test(a),bkNum=(lo,hi)=>v=>Number.isFinite(v)&&v>=lo&&v<=hi,bkStr=(v,n)=>typeof v==='string'&&v.length<=n,bkMany=f=>v=>Array.isArray(v)&&v.length<=500&&v.every(f),bkNamed=bkMany(w=>bkAdr(w?.a)&&bkStr(w.n,80)),bkOne=(...l)=>v=>l.includes(v);
+const PARTS={myw:bkMany(bkAdr),mynot:bkMany(bkAdr),mine:bkNum(0,1e10),fomo:bkNamed,watch:bkNamed,alert:v=>bkNum(1e-18,1e9)(v?.b)&&bkNum(0,1e6)(v.p),amt:bkNum(0,1e12),goal:bkNum(0,1e12),goalX:bkNum(0,1e12),candle:bkOne(1,7,14,30),soldD:bkOne(1,7,30),list:v=>LISTS.includes(v),
+  coins:bkMany(c=>bkStr(c?.s,80)&&bkStr(c.n,200)&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&/^[A-Za-z0-9:_-]{3,120}$/.test(c.a)&&bkNum(0,1e18)(c.v)&&bkNum(0,1e12)(c.p??0)&&(c.ch==null||Number.isFinite(c.ch)))};
+let bkSkip=[];
+function bkMake(){
+  const d={};bkSkip=[];for(const k in PARTS){const v=store.get(k,null);if(v===null)continue;if(PARTS[k](v))d[k]=v;else bkSkip.push({myw:'wallets',fomo:'FOMO list',watch:'watchlist',coins:'coins'}[k]||'a setting')}
+  return BK+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({at:Date.now(),d}))));
+}
+function bkRead(t){
+  const m=t.replace(/\s+/g,'').match(/PACK-BACKUP-1:([A-Za-z0-9+/=]+)/);if(!m)throw Error('This is not a backup from this page.');
+  let o;try{o=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0))))}catch{throw Error('This backup is not complete. Copy the whole text again.')}
+  const d={};for(const k in PARTS)if(o?.d&&Object.hasOwn(o.d,k)){if(!PARTS[k](o.d[k]))throw Error('This backup is damaged, so nothing was changed.');d[k]=o.d[k]}
+  if(!Object.keys(d).length)throw Error('This backup is empty.');return{d,at:o.at};
+}
+let bkD=null;
+function bkForm(open){$('bkF').hidden=!open;$('bkP').setAttribute('aria-expanded',open);$('bkT').value=$('bkI').textContent=$('bkS').textContent='';$('bkT').readOnly=false;$('bkR').disabled=true;bkD=null;$('bkC').textContent='Copy my settings'}
+$('bkC').onclick=async()=>{bkForm(false);const t=bkMake(),w=(bkSkip.length?`Not included, because it could not be read: ${bkSkip.join(', ')}. `:'')+'Paste it in a note or a message to yourself. It shows your wallets and amounts, so do not share it.';
+  try{await navigator.clipboard.writeText(t);$('bkC').textContent='Copied ✓';$('bkS').textContent=w}
+  catch{bkForm(true);$('bkT').value=t;$('bkT').readOnly=true;$('bkT').select();$('bkS').textContent='Copying did not work by itself. Copy the text below. '+w}};
+$('bkP').onclick=()=>{const o=$('bkF').hidden||$('bkT').readOnly;bkForm(o);if(o)$('bkT').focus()};$('bkX').onclick=()=>bkForm(false);
+$('bkT').oninput=()=>{const e=$('bkI');bkD=null;e.textContent='';e.className='';$('bkR').disabled=true;if(!$('bkT').value.trim())return;
+  try{const {d,at}=bkRead($('bkT').value),n=(l,a,b)=>l?.length?[`${l.length} ${l.length===1?a:b}`]:[],f=[...n(d.myw,'wallet','wallets'),...n(d.fomo,'FOMO holder','FOMO holders'),...n(d.watch,'wallet on your watchlist','wallets on your watchlist'),...n(d.coins,'coin','coins')];
+    bkD=d;$('bkR').disabled=false;e.textContent=`Found: ${f.length?f.join(', '):'only settings'}.\n${bkNum(1e12,9e12)(at)?'Saved '+when(at)+'. ':''}This replaces what is on this device now.`}
+  catch(x){e.textContent=x.message;e.className='down'}};
+$('bkR').onclick=()=>{if(!bkD)return;for(const k in PARTS){if(k in bkD)store.set(k,bkD[k]);else try{localStorage.removeItem('pack.'+k)}catch{}}location.reload()};
+$('alert').addEventListener('close',()=>bkForm(false));
 $('gear').onclick=()=>$('alert').showModal();$('done').onclick=()=>$('alert').close();
 $('alert').onclick=e=>{if(e.target===$('alert'))$('alert').close()};
 
