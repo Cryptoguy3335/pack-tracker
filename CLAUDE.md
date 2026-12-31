@@ -20,6 +20,6 @@ Start `python3 -m http.server 8001` in deze map en open http://localhost:8001. E
 - `index.html`: de hele pagina.
 - `collect.mjs`: haalt de dagcijfers op. GitHub draait dit elke 6 uur via `.github/workflows/history.yml`.
 - `history.json`: wordt door GitHub bijgewerkt. Pas dit niet met de hand aan, en commit het niet na een lokale test van `collect.mjs`.
-- `ledger.json`: alle PACK-transacties sinds de start, voor "Trace a wallet" op het scherm Wallets. Wordt gemaakt door `ledger.mjs`; GitHub ververst het ongeveer elke 12 dagen in dezelfde ronde als de dagcijfers. De nieuwste transacties leest de pagina zelf van de keten. Pas dit niet met de hand aan.
+- `ledger.json`: alle PACK-transacties sinds de start, voor "Trace a wallet" op het scherm Trace. Wordt gemaakt door `ledger.mjs`; GitHub ververst het ongeveer elke 12 dagen in dezelfde ronde als de dagcijfers. De nieuwste transacties leest de pagina zelf van de keten. Pas dit niet met de hand aan.
 - `ledger.mjs`: leest de transacties van de keten. De pagina gebruikt dit bestand ook.
 - De pagina leest `history.json` uit de openbare repository. Maak de repository dus niet privé zonder dit aan te passen.
