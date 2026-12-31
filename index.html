@@ -90,6 +90,7 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);co
 dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--mute);font-size:15px}dialog input{width:150px}
 .unit{position:relative}.unit input{width:100%;height:48px;font-size:18px;background:var(--bg);padding-right:66px}.unit span{position:absolute;right:14px;top:12px;color:var(--mute);pointer-events:none}
 /* wallet trace */
+#fIn{box-sizing:border-box;width:100%;margin-top:10px;padding:10px 14px;font:16px/1.5 inherit;font-family:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 .tr{min-height:0;width:26px;height:26px;padding:4px;margin-left:4px;border:0;background:none;color:var(--mute);vertical-align:middle}.tr:hover{color:var(--lime)}.tr svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #trForm input{flex:1 1 240px;min-width:0;margin-left:0}#trForm{margin-bottom:0}
 .bdg{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2a302d;color:var(--ink);font:600 13px var(--num)}.bdg.me{background:var(--lime);color:#10140a}
@@ -198,6 +199,10 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="card c12"><h3>Trace a wallet</h3><p class="sub">See every buy and sell of a wallet, and of the wallets it exchanged PACK with. So also when someone buys with one wallet and sells with another. You can also paste a transaction to find who made that trade.</p>
       <form class="row" id="trForm"><input id="trIn" aria-label="Wallet address or transaction to trace" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wallet or transaction, 0x…"><button class="go">Trace wallet</button></form>
       <p class="sub" id="trMsg" role="status" style="margin-top:10px"></p><div id="trOut"></div></div>
+    <div class="card c12"><h3>FOMO top holders</h3><p class="sub" id="fS"></p>
+      <table class="cards" id="fTb" style="margin-top:8px"><thead><tr><th>#<th>Holder<th class="n">Balance (PACK)<th class="n">≈ USD<th class="n">Supply<th>Last 24h<th>Last 7 days</tr></thead><tbody id="fT"></tbody></table>
+      <details id="fD"><summary>Add or replace the list</summary><p class="sub">One holder per line: name, then wallet address. Saved on this device only.</p>
+        <form id="fForm"><textarea id="fIn" rows="6" aria-label="FOMO holders, one per line" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Name 0x…"></textarea><div class="row"><button class="go">Save list</button></div></form><p class="sub" id="fErr" role="status"></p></details></div>
     <div class="card c12"><h3>Watchlist</h3><p class="sub">Saved on this device only. Names also appear on the other tabs.</p>
       <table class="cards" style="margin-top:8px"><thead><tr><th>Wallet<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>Last 7 days<th></tr></thead><tbody id="wT"></tbody></table>
       <form class="row" id="wForm"><label>Address<input id="wAddr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" style="width:340px"></label><label>Name<input id="wName" maxlength="30" autocomplete="off" style="width:170px"></label><button>Add wallet</button></form>
@@ -262,7 +267,8 @@ const dU=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric'
 const today=()=>new Date().toLocaleDateString('sv-SE',TZ);
 const sh=a=>a.slice(0,6)+'…'+a.slice(-4), key=a=>sh(a).toLowerCase();
 const wal=a=>`<a href="${BS}/address/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(sh(a))}</a><button type="button" class="tr" data-w="${esc(a.toLowerCase())}" aria-label="Trace ${esc(sh(a))}" title="Trace this wallet"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button>${named(a)}`;
-const named=a=>{const w=watchl.find(w=>w.a===a.toLowerCase());return w?`<span class="nm">${esc(w.n)}</span>`:''};
+const known=a=>watchl.find(w=>w.a===a)||fomo.find(w=>w.a===a);
+const named=a=>{const w=known(a.toLowerCase());return w?`<span class="nm">${esc(w.n)}</span>`:''};
 const txl=h=>`<a href="${BS}/tx/${encodeURIComponent(h)}" target="_blank" rel="noopener">${esc(sh(h))}</a>`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('pack.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pack.'+k,JSON.stringify(v))}catch{}}};
 // Sets a figure and briefly marks it when it changed.
@@ -282,6 +288,8 @@ function pill(id,diff,pct,fmt,tail=''){
   e.textContent=(z?'No change':(diff>0?'▲ +':'▼ −')+fmt(Math.abs(diff))+(isFinite(pct)?` (${diff>0?'+':'−'}${nf(Math.abs(pct),2)}%)`:''))+tail;
 }
 const watchl=store.get('watch',[{a:'0x6103286b1de7fe2cc03d17fc31c72a6ee324cad5',n:'Big buyer 28 Dec'},{a:'0x526daaa05a975f52fd550a51da8d332e6804ecbd',n:'Wallet 0x526d'},{a:'0xf8df127b13a8f45a070cc24eee0ce73b5c25e168',n:'Lock owner'}]);
+// FOMO names and their wallets. These stay on the device: this page and its code are public.
+let fomo=store.get('fomo',[]);
 // Daily readings. The first one comes from the 29 Dec 2026 PDF.
 const hist=store.get('hist',{});
 hist['2026-12-29']??={holders:685,x:2937,tg:628,top:['0xf926…add3','0xf8df…e168','0x706e…1ca5','0xf86e…ea10','0x0180…3296','0x526d…ecbd','0xe2a9…07e2','0x1ded…adcf','0xbf8d…2426','0x5bb4…7427']};
@@ -313,7 +321,7 @@ async function market(){
   $('hp').innerHTML=`${px(v)}<small class="${c>0?'u':c<0?'d':''}">${c==null?'':(c>0?'+':c<0?'−':'')+nf(Math.abs(c),2)+'% 24h'}</small>`;
   for(const [id,n,f] of [['priceD',v,px],['mcD',p.marketCap,usd]])
     c==null?$(id).textContent='No 24h change reported':pill(id,n-n/(1+c/100),c,f);
-  document.title=px(v)+' PACK tracker';if(/^Loading/.test($('stamp').textContent))$('stamp').textContent='Loading more…';alertBox();lockBox();impact();accum();volume();supply();draw();trades();myBox();
+  document.title=px(v)+' PACK tracker';if(/^Loading/.test($('stamp').textContent))$('stamp').textContent='Loading more…';alertBox();lockBox();impact();accum();watchDraw();volume();supply();draw();trades();myBox();
 }
 async function chart(){
   const l=(await get(GT+'/ohlcv/day?limit=1000&currency=usd&token=base')).data.attributes.ohlcv_list.slice().reverse();
@@ -514,14 +522,20 @@ async function pool(){
   S.flow={from:Number(b.timestamp)*1000,tx:[...m.values()]};impact();accum();await balances();
 }
 async function balances(){
-  const v=await Promise.all(watchl.map(w=>rpc('eth_call',[{to:T,data:'0x70a08231'+w.a.slice(2).padStart(64,'0')},'latest'])));
-  S.bal=S.bal||{};watchl.forEach((w,i)=>{if(v[i])S.bal[w.a]=Number(BigInt(v[i]))/1e18});watchDraw();
+  const l=[...new Set([...watchl,...fomo].map(w=>w.a))];S.bal=S.bal||{};if(!l.length){watchDraw();return}
+  const v=await get(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(l.map((a,id)=>({jsonrpc:'2.0',id,method:'eth_call',params:[{to:T,data:'0x70a08231'+a.slice(2).padStart(64,'0')},'latest']})))});
+  if(!Array.isArray(v))throw Error('chain data not readable');
+  for(const r of v)if(r.result)S.bal[l[r.id]]=Number(BigInt(r.result))/1e18;watchDraw();
 }
 function watchDraw(){
   const n=Date.now(),act=(a,d)=>{if(!S.flow)return'–';const r={b:0,s:0,i:0,o:0};
     for(const g of S.flow.tx){const v=g.net[a];if(!v||g.t<n-d*DAY)continue;r[g.trade?(v>0?'b':'s'):(v>0?'i':'o')]+=Math.abs(v)}
     return [r.b&&`<span class="pill up">Bought ${nf(r.b)}</span>`,r.s&&`<span class="pill down">Sold ${nf(r.s)}</span>`,r.i&&`Received ${nf(r.i)}`,r.o&&`Sent ${nf(r.o)}`].filter(Boolean).join(' · ')||'<span class="tag" style="margin:0">Nothing</span>'};
   $('wT').innerHTML=watchl.map((w,i)=>{const b=S.bal?.[w.a];return `<tr><td class="m">${wal(w.a)}<td class="n v">${b==null?'–':nf(b)}<td class="n" data-l="Supply">${b==null?'–':nf(b/1e7,2)+'%'}<td class="w" data-l="24h">${act(w.a,1)}<td class="w" data-l="7 days">${act(w.a,7)}<td><button type="button" data-i="${i}" aria-label="Remove ${esc(w.n)}">Remove</button></tr>`}).join('')||'<tr><td colspan="6">No wallets yet. Add one below.</tr>';
+  // FOMO holders, biggest first.
+  $('fTb').hidden=!fomo.length;const f=fomo.map(w=>({...w,b:S.bal?.[w.a]})).sort((x,y)=>(y.b??-1)-(x.b??-1)),tot=f.reduce((s,w)=>s+(w.b||0),0);
+  $('fS').textContent=fomo.length?(tot?`${f.length} holders from the FOMO app own ${nf(tot/1e7,1)}% of the supply${S.price?', ≈ '+usd(tot*S.price):''}. `:'')+'Names are saved on this device only and also appear on the other tabs.':'No list on this device yet. Open the part below to add one.';
+  $('fT').innerHTML=f.map((w,i)=>`<tr><td class="r">${i+1}<td class="m"><b>${esc(w.n)}</b><br>${wal(w.a).replace(named(w.a),'')}<td class="n v">${w.b==null?'–':nf(w.b)}<td class="n" data-l="≈">${w.b==null||!S.price?'–':usd(w.b*S.price)}<td class="n" data-l="Supply">${w.b==null?'–':nf(w.b/1e7,2)+'%'}<td class="w" data-l="24h">${act(w.a,1)}<td class="w" data-l="7 days">${act(w.a,7)}</tr>`).join('');
 }
 function watchSave(){store.set('watch',watchl);watchDraw();accum();trades();if(S.tx&&S.top)holders()}
 function accum(){
@@ -537,12 +551,12 @@ function digest(){
   const out=[],n=Date.now(),top=(S.top||[]).map(x=>x.address.hash.toLowerCase());
   if(S.hit)out.push(['alert',S.hit,1]);
   if(S.flow){
-    const own=S.locks?.[0]?.owner,name=a=>watchl.find(w=>w.a===a)?.n||(a===own?'Lock owner':'Holder #'+(top.indexOf(a)+1)),r=[];
-    for(const a of new Set([...watchl.map(w=>w.a),...(own?[own]:[]),...top])){
+    const own=S.locks?.[0]?.owner,name=a=>known(a)?.n||(a===own?'Lock owner':'Holder #'+(top.indexOf(a)+1)),r=[];
+    for(const a of new Set([...watchl.map(w=>w.a),...fomo.map(w=>w.a),...(own?[own]:[]),...top])){
       const s={bought:0,sold:0,received:0,sent:0};
       for(const g of S.flow.tx){const v=g.net[a];if(v&&g.t>=n-DAY)s[g.trade?(v>0?'bought':'sold'):(v>0?'received':'sent')]+=Math.abs(v)}
       const p=Object.entries(s).filter(x=>x[1]>=1e5).sort((x,y)=>y[1]-x[1]);
-      if(p.length)r.push([p[0][1],watchl.some(w=>w.a===a)?'wallets':'holders',`${name(a)}: ${p.map(x=>x[0]+' '+mil(x[1])).join(' and ')} PACK`]);
+      if(p.length)r.push([p[0][1],known(a)?'wallets':'holders',`${name(a)}: ${p.map(x=>x[0]+' '+mil(x[1])).join(' and ')} PACK`]);
     }
     for(const x of r.sort((a,b)=>b[0]-a[0]).slice(0,3))out.push([x[1],x[2]]);
   }
@@ -651,6 +665,15 @@ $('wForm').onsubmit=e=>{e.preventDefault();const a=$('wAddr').value.trim().toLow
   if(!/^0x[0-9a-f]{40}$/.test(a)){$('wErr').textContent='That is not a full wallet address. It starts with 0x and has 42 characters.';return}
   const old=watchl.find(w=>w.a===a);if(!old&&watchl.length>=20){$('wErr').textContent='The watchlist holds up to 20 wallets. Remove one first.';return}
   $('wErr').textContent='';if(old)old.n=n||old.n;else watchl.push({a,n:n||'Watched'});$('wAddr').value=$('wName').value='';watchSave();balances().catch(()=>{$('wErr').textContent='Balance not loaded yet. It will be tried again at the next refresh.'})};
+if(!fomo.length)$('fD').open=true;
+$('fIn').value=fomo.map(w=>w.n+' '+w.a).join('\n');
+$('fForm').onsubmit=e=>{e.preventDefault();const l=$('fIn').value.split('\n').map(x=>x.trim()).filter(Boolean),out=[],bad=[];
+  for(const x of l){const m=x.match(/^(.+?)[\s,;:]+(0x[0-9a-f]{40})$/i);if(!m)bad.push(x);else if(!out.some(w=>w.a===m[2].toLowerCase()))out.push({n:m[1].slice(0,30),a:m[2].toLowerCase()})}
+  const msg=(t,b)=>{$('fErr').textContent=t;$('fErr').classList.toggle('bad',!!b)};
+  if(bad.length){msg(`Not saved. This line has no name and full address: ${bad[0].slice(0,60)}`,1);return}
+  if(out.length>50){msg('Not saved. The list holds up to 50 wallets.',1);return}
+  fomo=out;store.set('fomo',fomo);msg(fomo.length?`${fomo.length} holders saved.`:'List cleared.');if(fomo.length)$('fD').open=false;watchSave();digest();
+  balances().catch(()=>msg('Saved. Balances are not loaded yet and will be tried again at the next refresh.'))};
 $('wT').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){watchl.splice(+b.dataset.i,1);watchSave()}};
 // Wallet trace. ledger.json holds the older transactions, the newest blocks come live from the chain.
 // PACK bought by one wallet can only be sold by another after a transfer, so transfers are what links wallets.
@@ -734,7 +757,7 @@ async function sentBy(a){
 }
 function traceDraw(){
   const {out,shared,off,f}=tr,L=a=>{const i=out.findIndex(x=>x.a===a);return i<0?'':String.fromCharCode(65+i)},on=out.filter(x=>!off.has(x.a)),sum=(l,k,q)=>l.reduce((s,e)=>e.k===k?s+e[q]:s,0);
-  const bd=a=>`<span class="bdg${a===tr.a?' me':''}">${L(a)}</span>`,nm=a=>L(a)?`wallet ${L(a)}`:(watchl.find(w=>w.a===a)?.n||sh(a));
+  const bd=a=>`<span class="bdg${a===tr.a?' me':''}">${L(a)}</span>`,nm=a=>L(a)?`wallet ${L(a)}`:(known(a)?.n||sh(a));
   const ev=on.flatMap(x=>led.W.get(x.a).ev.map(e=>({...e,a:x.a}))).sort((x,y)=>x.t-y.t);
   // Average buy price so far, to show what each sale made.
   let bv=0,bu=0;for(const e of ev){if(e.k==='buy'){bv+=e.v;bu+=e.u}else if(e.k==='sell'&&bv&&e.v)e.r=(e.u/e.v)/(bu/bv)-1}
