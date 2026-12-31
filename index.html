@@ -211,7 +211,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
       <form class="row" id="wForm"><label>Address<input id="wAddr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" style="width:340px"></label><label>Name<input id="wName" maxlength="30" autocomplete="off" style="width:170px"></label><button>Add wallet</button></form>
       <p class="sub bad" id="wErr" role="alert"></p></div>
     </div>
-    <div class="card c8"><h3>Who is accumulating, last 7 days</h3><p class="sub" id="accS"></p>
+    <div class="card c8" id="accC"><h3>Who is accumulating, last 7 days</h3><p class="sub" id="accS"></p>
       <div class="minis" style="margin-top:16px"><div><b>Biggest net buyers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD</tr></thead><tbody id="accB"></tbody></table></div></div><div><b>Biggest net sellers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD</tr></thead><tbody id="accZ"></tbody></table></div></div></div>
       <p class="sub" style="margin-top:12px">Net is bought minus sold through the pool. Transfers between wallets are not counted, and one person can use several wallets.</p></div>
     <div class="card c4"><div class="lab"><span>Holders</span><span>Blockscout</span></div><div class="big" id="holders"></div><span class="pill plain" id="holdersD"></span><div class="plot" id="hhP"></div><p class="sub" data-hist></p></div>
@@ -743,7 +743,7 @@ const LISTS=['top','fomo','watch','sold','profit'];let list=store.get('list','to
 let soldD=store.get('soldD',7);if(![1,7,30].includes(soldD))soldD=7;
 function show(k){
   list=LISTS.includes(k)?k:'top';store.set('list',list);
-  for(const x of LISTS)$('l-'+x).hidden=x!==list;
+  for(const x of LISTS)$('l-'+x).hidden=x!==list;$('accC').hidden=list==='profit';
   for(const b of $('lists').children)b.setAttribute('aria-pressed',b.dataset.v===list);
   if(list==='fomo'&&document.body.dataset.tab==='holders'&&!S.linked?.by)run(['Linked wallets']);
   if(list==='sold'&&document.body.dataset.tab==='holders')run(['Holder sales']);
