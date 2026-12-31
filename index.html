@@ -90,7 +90,7 @@ details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;
 /* My PACK and the lock: one line each, the rest opens on tap */
 .strips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
 .blk{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:var(--ink)}#bigB{margin-top:0}.blk h4{margin:0 0 6px;font:500 16px var(--num)}.blk label{display:block;margin-top:10px;color:var(--mute)}.blk label[hidden]{display:none}.blk label input{width:130px;margin-left:8px}
-.r3{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:6px 0;font-size:15px}.r3>:nth-child(n+2){text-align:right}.r3 b{font:500 17px var(--num)}.r3.hd{color:var(--mute);font-size:13px}.r3 .down{color:var(--down)}
+.r3{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:6px 0;font-size:15px}.r3>:nth-child(n+2){text-align:right}.r3 b{font:500 17px var(--num)}.r3.hd{color:var(--mute);font-size:13px}.r3 .down{color:var(--down)}.r3 small{display:block;color:var(--mute);font-size:13px}
 #lineK{flex-wrap:wrap;gap:2px 16px;font-size:13px;margin-top:4px}#lineK[hidden]{display:none}#lineK i{width:18px;height:0;border-radius:0;border-top:2px dashed var(--lime);vertical-align:4px}#lineK .b{color:var(--blue)}#lineK .s{color:var(--amber)}
 .strip{margin:0;padding-block:0!important}.strip[open]{padding-bottom:16px!important}.strip>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:12px 0;min-height:64px}.strip>summary::-webkit-details-marker{display:none}
 .strip>summary h3{font-size:17px;color:var(--ink)}.strip>summary>div{flex:1}.strip>summary .sub{margin-top:3px}.strip .num{font:500 22px var(--num);color:var(--ink)}.strip .big{color:var(--ink)}#volF:empty{display:none}.strip .sub.up{color:var(--up)}.strip .sub.down{color:var(--down)}
@@ -928,8 +928,8 @@ function sales(from){
       if(mine.has(a)||was.get(a)>t-M30){from1.clear();from1.set(a,{v:-v,t})}
       if(trade&&p>0){
         if(t>=from)for(const [o,x] of from1)if(mine.has(o)||o===a||x.t>=from-M30){
-          const e=led.W.get(a).ev.find(e=>e.h===g.h&&e.k==='sell'),h=S1.get(o)||{a:o,v:0,u:0,t:0,by:new Map},b=h.by.get(a)||{v:0,n:0},u=e?e.u*x.v/-v:0;
-          h.v+=x.v;h.u+=u;h.t=t;b.v+=x.v;b.n++;h.by.set(a,b);S1.set(o,h)}
+          const e=led.W.get(a).ev.find(e=>e.h===g.h&&e.k==='sell'),h=S1.get(o)||{a:o,v:0,u:0,t:0,by:new Map},b=h.by.get(a)||{v:0,u:0,n:0},u=e?e.u*x.v/-v:0;
+          h.v+=x.v;h.u+=u;h.t=t;b.v+=x.v;b.u+=u;b.n++;h.by.set(a,b);S1.set(o,h)}
       }else for(const [b,w] of ins)for(const [o,x] of from1){
         if(b===o||mine.has(b)||isHub(b))continue;
         const m=tag.get(b)||new Map,q=m.get(o)||{v:0,t:0};q.v+=x.v*w/sum;q.t=Math.max(q.t,x.t);m.set(o,q);tag.set(b,m)}
@@ -971,13 +971,14 @@ async function big(){
 }
 function bigDraw(){
   if(!led?.W||!S.price)return;
-  const from=Date.now()-7*DAY,own=(a,k)=>(led.W.get(a)?.ev||[]).reduce((s,e)=>e.k===k&&e.t>=from?s+e.v:s,0),sl=new Map(sales(from).map(h=>[h.a,h]));
+  const from=Date.now()-7*DAY,own=(a,k,f)=>(led.W.get(a)?.ev||[]).reduce((s,e)=>e.k===k&&e.t>=from?s+e[f]:s,0),sl=new Map(sales(from).map(h=>[h.a,h]));
   const top=[...led.W].filter(([a,w])=>w.bal>=1e6&&!SKIP.has(a)&&!isHub(a)).sort((x,y)=>y[1].bal-x[1].bal).slice(0,10).map(x=>x[0]),fo=fomo.map(w=>w.a),G=[['Top 10',top],['FOMO',fo],['Profit',winners().map(x=>x.a)]].filter(g=>g[1].length),all=new Set(G.flatMap(g=>g[1])),lead=new Set([...top,...fo]);
   // What a Profit wallet sold for a top holder is already counted with that holder.
-  const out=a=>lead.has(a)?sl.get(a)?.v||0:Math.max(0,own(a,'sell')-[...sl.values()].reduce((s,h)=>h.a!==a&&lead.has(h.a)?s+(h.by.get(a)?.v||0):s,0)),sum=(l,f)=>[...l].reduce((s,a)=>s+f(a),0),b=sum(all,a=>own(a,'buy')),z=sum(all,out),n=b-z,e=$('bigS');
-  e.className='sub'+(Math.abs(n)<1e4?'':n<0?' down':' up');e.textContent=b+z<1?'Nothing bought or sold':Math.abs(n)<1e4?'As much bought as sold':`${n<0?'▼':'▲'} ${mil(Math.abs(n))} more ${n<0?'sold than bought':'bought than sold'}`;
-  const row=(t,x,y)=>`<div class="r3"><span>${t}</span><span>${mil(x)}</span><span>${mil(y)}</span></div>`;
-  $('bigB').innerHTML=`<div class="r3 hd"><span>Group</span><span>Bought</span><span>Sold</span></div>${G.map(([t,l])=>row(t,sum(l,a=>own(a,'buy')),sum(l,out))).join('')}${row('<b>Together</b>',b,z)}<p class="sub">${all.size} wallets. One that is in two groups counts once in the total. Sales through another wallet count too, buys only from their own wallet.${fo.length?'':' Add your FOMO list under Holders to include it.'}</p>`;
+  // Every total is a pair: PACK (v) and the dollars at the moment of each trade (u).
+  const out=(a,f)=>lead.has(a)?sl.get(a)?.[f]||0:Math.max(0,own(a,'sell',f)-[...sl.values()].reduce((s,h)=>h.a!==a&&lead.has(h.a)?s+(h.by.get(a)?.[f]||0):s,0)),tot=(l,g)=>['v','u'].map(f=>[...l].reduce((s,a)=>s+g(a,f),0)),buy=(a,f)=>own(a,'buy',f),B=tot(all,buy),Z=tot(all,out),b=B[0],z=Z[0],n=b-z,nu=B[1]-Z[1],e=$('bigS');
+  e.className='sub'+(Math.abs(n)<1e4?'':n<0?' down':' up');e.textContent=b+z<1?'Nothing bought or sold':Math.abs(n)<1e4?'As much bought as sold':`${n<0?'▼':'▲'} ${mil(Math.abs(n))} more ${n<0?'sold than bought':'bought than sold'}${nu*n>0&&Math.abs(nu)>=1?` (${usd(Math.abs(nu))})`:''}`;
+  const row=(t,x,y)=>`<div class="r3"><span>${t}</span>${[x,y].map(([v,u])=>`<span>${mil(v)}${v>=1?`<small>${usd(u)}</small>`:''}</span>`).join('')}</div>`;
+  $('bigB').innerHTML=`<div class="r3 hd"><span>Group</span><span>Bought</span><span>Sold</span></div>${G.map(([t,l])=>row(t,tot(l,buy),tot(l,out))).join('')}${row('<b>Together</b>',B,Z)}<p class="sub">Dollars at the price of each trade. ${all.size} wallets. One that is in two groups counts once in the total. Sales through another wallet count too, buys only from their own wallet.${fo.length?'':' Add your FOMO list under Holders to include it.'}</p>`;
 }
 async function trace(raw){
   const q=raw.trim().toLowerCase(),hash=q.match(/0x[0-9a-f]{64}(?![0-9a-f])/)?.[0];let a=q.match(/0x[0-9a-f]{40}(?![0-9a-f])/)?.[0],note='';const say=(t,bad)=>{$('trMsg').textContent=t;$('trMsg').classList.toggle('bad',!!bad)};
