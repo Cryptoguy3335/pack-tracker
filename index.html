@@ -88,6 +88,7 @@ details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;
 #src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}#src p{margin:0 0 8px}.bad{color:var(--down)}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
 dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--mute);font-size:15px}dialog input{width:150px}
+.unit{position:relative}.unit input{width:100%;height:48px;font-size:18px;background:var(--bg);padding-right:66px}.unit span{position:absolute;right:14px;top:12px;color:var(--mute);pointer-events:none}
 /* wallet trace */
 .tr{min-height:0;width:26px;height:26px;padding:4px;margin-left:4px;border:0;background:none;color:var(--mute);vertical-align:middle}.tr:hover{color:var(--lime)}.tr svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #trForm input{flex:1 1 240px;min-width:0;margin-left:0}#trForm{margin-bottom:0}
@@ -163,6 +164,11 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
         <div class="tile"><div class="lab">Liquidity</div><div class="big" id="liq"></div><span class="pill plain">in the pool</span></div>
         <div class="tile"><div class="lab">Holders</div><div class="big" id="holders2"></div><span class="pill plain" id="holders2D"></span></div>
       </div>
+      <div class="card" id="mine"><div class="lab" style="align-items:baseline"><h3 style="color:var(--ink)">My PACK</h3><span>Saved on this device</span></div>
+        <label for="myN" class="sub" style="display:block;margin:10px 0 6px">Number of tokens</label>
+        <div class="unit"><input id="myN" inputmode="numeric" autocomplete="off" placeholder="0"><span>PACK</span></div>
+        <div class="lab" style="margin-top:14px">Value now</div><div class="big" id="myV" style="margin-bottom:4px"></div>
+        <div class="lab" style="flex-wrap:wrap"><span class="pill plain" id="myD">Enter how many PACK you hold</span><span id="myP"></span></div></div>
       <div class="card" id="lock"><h3 id="lockT"></h3><p class="sub" id="lockS"></p>
         <details><summary>Lock details and history</summary><div id="lockB"></div><div class="scroll"><table class="cards" style="margin-top:12px"><thead><tr><th>Date<th>What<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="lockH"></tbody></table></div></details></div>
       <div class="card"><h3>What changed</h3><div id="dig"></div></div>
@@ -289,6 +295,16 @@ function count(id,k,v,day){
 }
 let range=store.get('candle',1),metric='price';if(![1,7,14,30].includes(range))range=1;
 
+// Value of the visitor's own tokens. The number stays in this browser and is never sent anywhere.
+let mine=+store.get('mine',0)||0;
+function myBox(typed){
+  const v=S.price,c=S.dex?.priceChange?.h24,w=mine*v,e=$('myD');
+  if(!v)return;
+  $('myP').textContent=`at ${px(v)} per PACK`;
+  if(!mine){$('myV').textContent='–';e.classList.remove('up','down');e.textContent='Enter how many PACK you hold';return}
+  if(typed)$('myV').textContent=usd(w,2);else put('myV',usd(w,2));
+  if(c==null){e.classList.remove('up','down');e.textContent='No 24h change reported'}else pill('myD',w-w/(1+c/100),c,n=>usd(n,2),' in 24h');
+}
 async function market(){
   const j=await get('https://api.dexscreener.com/latest/dex/tokens/'+T);
   const p=(j.pairs||[]).find(p=>p.pairAddress.toLowerCase()===POOL);if(!p)throw Error('pair not found');
@@ -297,7 +313,7 @@ async function market(){
   $('hp').innerHTML=`${px(v)}<small class="${c>0?'u':c<0?'d':''}">${c==null?'':(c>0?'+':c<0?'−':'')+nf(Math.abs(c),2)+'% 24h'}</small>`;
   for(const [id,n,f] of [['priceD',v,px],['mcD',p.marketCap,usd]])
     c==null?$(id).textContent='No 24h change reported':pill(id,n-n/(1+c/100),c,f);
-  document.title=px(v)+' PACK tracker';if(/^Loading/.test($('stamp').textContent))$('stamp').textContent='Loading more…';alertBox();lockBox();impact();accum();volume();supply();draw();trades();
+  document.title=px(v)+' PACK tracker';if(/^Loading/.test($('stamp').textContent))$('stamp').textContent='Loading more…';alertBox();lockBox();impact();accum();volume();supply();draw();trades();myBox();
 }
 async function chart(){
   const l=(await get(GT+'/ohlcv/day?limit=1000&currency=usd&token=base')).data.attributes.ohlcv_list.slice().reverse();
@@ -594,6 +610,17 @@ seg('range',[[1,'24h'],[7,'7d'],[14,'14d'],[30,'30d']],range,v=>{range=+v;store.
 seg('metric',[['price','Price'],['cap','Market cap']],metric,v=>metric=v);
 const al=store.get('alert',{b:.0001687,p:10});$('base').value=al.b;$('pct').value=al.p;
 $('base').oninput=$('pct').oninput=alertBox;$('rebase').onclick=()=>{if(S.price){$('base').value=S.price;alertBox()}};
+
+// Whole tokens only: dots and commas are separators, and decimals in a pasted number are dropped.
+$('myN').value=mine?nf(mine):'';
+$('myN').oninput=e=>{
+  const i=e.target,left=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length;
+  let t=i.value;if(/Paste|Drop/.test(e.inputType||''))t=t.trim().replace(/[.,](\d{1,2}|\d{4,})$/,'');
+  mine=+t.replace(/\D/g,'').slice(0,12);i.value=mine?nf(mine):'';
+  let p=0;for(let n=0;p<i.value.length&&n<left;p++)if(/\d/.test(i.value[p]))n++;i.setSelectionRange(p,p);
+  store.set('mine',mine);myBox(true);
+};
+addEventListener('storage',e=>{if(e.key==='pack.mine'){mine=+store.get('mine',0)||0;$('myN').value=mine?nf(mine):'';myBox()}});
 
 $('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await run(Object.keys(jobs));b.disabled=false};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
