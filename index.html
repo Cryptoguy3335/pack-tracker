@@ -88,7 +88,10 @@ tbody tr:nth-child(odd){background:var(--row)}
 .stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-bottom:12px;color:var(--mute);font-size:14px}.stats b{display:block;color:var(--ink);font:500 21px var(--num)}
 details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;padding:10px 0}
 /* My PACK and the lock: one line each, the rest opens on tap */
-.strips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.strips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.blk{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:var(--ink)}#bigB{margin-top:0}.blk h4{margin:0 0 6px;font:500 16px var(--num)}.blk label{display:block;margin-top:10px;color:var(--mute)}.blk label[hidden]{display:none}.blk label input{width:130px;margin-left:8px}
+.r3{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:6px 0;font-size:15px}.r3>:nth-child(n+2){text-align:right}.r3 b{font:500 17px var(--num)}.r3.hd{color:var(--mute);font-size:13px}.r3 .down{color:var(--down)}
+#lineK{flex-wrap:wrap;gap:2px 16px;font-size:13px;margin-top:4px}#lineK[hidden]{display:none}#lineK i{width:18px;height:0;border-radius:0;border-top:2px dashed var(--lime);vertical-align:4px}#lineK .b{color:var(--blue)}#lineK .s{color:var(--amber)}
 .strip{margin:0;padding-block:0!important}.strip[open]{padding-bottom:16px!important}.strip>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:12px 0;min-height:64px}.strip>summary::-webkit-details-marker{display:none}
 .strip>summary h3{font-size:17px;color:var(--ink)}.strip>summary>div{flex:1}.strip>summary .sub{margin-top:3px}.strip .num{font:500 22px var(--num);color:var(--ink)}.strip .big{color:var(--ink)}#volF:empty{display:none}.strip .sub.up{color:var(--up)}.strip .sub.down{color:var(--down)}
 .strip>summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.strip[open]>summary::after{transform:translateY(2px) rotate(225deg)}
@@ -173,15 +176,19 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
         <div class="unit" id="myU"><input id="myN" inputmode="numeric" autocomplete="off" placeholder="0"><span>PACK</span></div>
         <div class="lab" style="margin-top:14px">Value now</div><div class="big" id="myV" style="margin-bottom:4px"></div>
         <div class="lab" style="flex-wrap:wrap"><span class="pill plain" id="myD">Enter how many PACK you hold</span><span id="myP"></span></div>
-        <div id="myR"></div><div id="myL" tabindex="-1"></div>
+        <div id="myR"></div>
+        <div class="blk" id="mySell" hidden></div>
+        <div class="blk" id="myGoal" hidden><h4>What if PACK reaches a market cap of</h4><div class="seg" id="goal"></div><label id="goalL" hidden>Market cap $<input id="goalN" inputmode="decimal" autocomplete="off" placeholder="2M"></label><div id="goalR"></div></div>
+        <div id="myL" tabindex="-1"></div>
         <details id="myWD"><summary>Fill in from my wallet, with profit and loss</summary><p class="sub">Paste your wallet address, or several with a space in between. They stay on this device and are not sent anywhere.</p>
           <form class="row" id="myF"><input id="myW" aria-label="Your wallet address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…"><button class="go">Save</button><button type="button" id="myX">Remove</button></form><p class="sub" id="myE" role="status"></p></details><p class="sub">Saved on this device only.</p></details>
       <details class="card strip" id="lock"><summary><div><h3 id="lockT"></h3><p class="sub" id="lockS"></p></div></summary>
         <div id="lockB"></div><div class="scroll"><table class="cards" style="margin-top:12px"><thead><tr><th>Date<th>What<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="lockH"></tbody></table></div></details>
+      <details class="card strip" id="bigW"><summary><div><h3>Big wallets, last 7 days</h3><p class="sub" id="bigS">Loading all PACK transactions…</p></div></summary><div class="blk" id="bigB"></div></details>
     </div>
     <div class="card c7">
       <div class="top" style="margin-bottom:6px"><div><div class="lab" id="lineT">Price</div><div class="big" id="price"></div><span class="pill" id="priceD"></span></div></div>
-      <div class="plot" id="lineP"></div>
+      <div class="plot" id="lineP"></div><div class="key" id="lineK" hidden></div>
       <div class="seg fit" id="range" aria-label="Candle size" style="margin-top:8px"></div>
       <div class="foot" style="align-items:center"><div class="foot in" id="lineF"></div><div class="seg" id="metric" style="margin-left:auto"></div></div>
     </div>
@@ -337,6 +344,7 @@ function count(id,k,v,day){
 let range=store.get('candle',1),metric='price';if(![1,7,14,30].includes(range))range=1;
 
 // Value of the visitor's own tokens. The number stays in this browser and is never sent anywhere.
+let goal=store.get('goal',1e6),goalX=store.get('goalX',0);
 let mine=+store.get('mine',0)||0,myw=store.get('myw',[]),mynot=store.get('mynot',[]),myAll=false;if(myw.length)mine=0;
 function myBox(typed){
   const v=S.price,c=S.dex?.priceChange?.h24,w=mine*v,e=$('myD');
@@ -367,7 +375,7 @@ function myCalc(){
   if(!myw.length||!led?.W)return;
   myLinks();const own=new Set(myw),r={...cost(myw.flatMap(a=>led.W.get(a)?.ev||[]).sort((x,y)=>x.t-y.t).filter(e=>!e.o||!own.has(e.o))),bal:0,miss:myw.filter(a=>!led.W.has(a))};
   for(const a of myw)r.bal+=Math.max(0,led.W.get(a)?.bal||0);
-  S.my=r;mine=Math.floor(r.bal);$('myN').value=nf(mine);myBox();
+  S.my=r;mine=Math.floor(r.bal);$('myN').value=nf(mine);myBox();draw();
   $('myE').textContent=r.miss.length?`${r.miss.map(sh).join(', ')} never held PACK. Is this the right address? In an app like FOMO your wallet can have another address than the one you sign in with.`:'';
 }
 // Wallets that sent PACK to or got PACK from the visitor's own wallets. They only count after the visitor adds them.
@@ -381,7 +389,16 @@ function myLinks(){
     +few.map(x=>{const w=led.W.get(x.a),n=w.ev.filter(e=>e.k==='sell').reduce((s,e)=>s+e.v,0);return `<div class="lk">${wal(x.a)}<div class="sub">${[x.out>=1?`Got ${mil(x.out)} PACK from you`:'',x.in>=1?`${x.out>=1?'sent':'Sent'} you ${mil(x.in)} PACK`:''].filter(Boolean).join(', ')} · ${w.bal>=1?'holds '+mil(w.bal):'holds nothing now'}${n>=1?' · sold '+mil(n):''}</div><div class="row"><button type="button" class="go" data-add="${x.a}" aria-label="Add ${sh(x.a)}, this wallet is mine"${full?' disabled':''}>Mine, add it</button><button type="button" data-not="${x.a}" aria-label="${sh(x.a)} is not mine">Not mine</button></div></div>`}).join('')
     +(l.length>few.length||hid?`<div class="row">${l.length>few.length?`<button type="button" data-all>Show ${l.length-few.length} more</button>`:''}${hid?`<button type="button" data-back>Show ${hid} marked not mine</button>`:''}</div>`:'');
 }
+// What selling brings in after the pool fee and the price drop it causes, and the value at another market cap.
+function myWhat(){
+  const v=S.price,d=S.dex,on=mine>0&&!!v;$('mySell').hidden=!on||!S.pool;$('myGoal').hidden=!on;if(!on)return;
+  if(S.pool){const eth=d.priceUsd/d.priceNative;
+    $('mySell').innerHTML=`<h4>If you sell now</h4><div class="r3 hd"><span>You sell</span><span>You get about</span><span>PACK price</span></div>${[[.25,'25%'],[.5,'50%'],[1,'All']].map(([f,t])=>{const q=quote(false,mine*f);return `<div class="r3"><span>${t}</span><b>${usd(q.out*eth,mine*v<100?2:0)}</b><span class="down">−${nf(Math.abs(q.move)*100,1)}%</span></div>`}).join('')}<p class="sub">On paper your PACK is worth ${usd(mine*v,mine*v<100?2:0)}, but selling pushes the price down. This includes the ${nf(S.pool.f*100,1)}% pool fee, not the fees of your app and the network.</p>`}
+  const g=goal||goalX,x=g/d.marketCap;
+  $('goalR').innerHTML=g>0?`<div class="foot" style="border:0;margin-top:4px"><div>Your PACK is worth<b>${usd(mine*v*x,mine*v*x<100?2:0)}</b></div><div>That is<b>${nf(x,x<10?1:0)}×</b></div></div><p class="sub">The market cap is ${comp(d.marketCap)} now. On paper: selling a lot at once brings in less.</p>`:'<p class="sub">Type an amount, like 750k or 2M.</p>';
+}
 function myStrip(){
+  myWhat();
   const m=S.my,e=$('myQS'),v=S.price,un=m&&m.v>=1&&m.c?m.v*v-m.c:null;e.className='sub';$('myQ').textContent=mine&&v?usd(mine*v):'';
   if(!mine||!v){e.textContent=mine?'Loading the price…':!myw.length?'Tap to add your wallet or number of PACK':m?'No PACK in your wallet right now':'Loading your wallet…';return}
   if(un==null){e.textContent=mil(mine)+' PACK';return}
@@ -435,9 +452,9 @@ function alertBox(){
   $('alertS').textContent=ok?`Now ${px(c)}, ${d>=0?'+':'−'}${nf(Math.abs(d),2)}% from the ${px(b)} baseline. Triggers at ±${p}%.`:'Enter a baseline and a percentage above zero.';
   if(ok)store.set('alert',{b,p});digest();
 }
-function plot(el,data,val,fmt,type){
+function plot(el,data,val,fmt,type,own){
   const W=Math.max(280,el.clientWidth),cnt=type==='count',Ht=cnt?150:W<600?180:type==='candle'?360:240,L=type==='candle'?(metric==='cap'?52:78):52,R=12,Tp=24,B=28,h=Ht-Tp-B,n=data.length,bw=(W-L-R)/n;
-  const cd=type==='candle',vs=data.map(val),K=cd&&data.map(d=>['o','h','l','c'].map(k=>val({c:d[k]}))),mx=Math.max(...(cd?K.map(k=>k[1]):vs)),mn=Math.min(...(cd?K.map(k=>k[2]):vs)),pad=cnt?Math.max(2,Math.ceil((mx-mn)*.12)):0,lo=cnt?mn-pad:Math.max(0,mn-(mx-mn||mx)*.12),hi=(cnt?mx+pad+(mx-mn)%2:mx+(mx-mn||mx)*.1)||1;
+  const cd=type==='candle',vs=data.map(val),K=cd&&data.map(d=>['o','h','l','c'].map(k=>val({c:d[k]}))),av=own?.avg?[own.avg]:[],mx=Math.max(...av,...(cd?K.map(k=>k[1]):vs)),mn=Math.min(...av,...(cd?K.map(k=>k[2]):vs)),pad=cnt?Math.max(2,Math.ceil((mx-mn)*.12)):0,lo=cnt?mn-pad:Math.max(0,mn-(mx-mn||mx)*.12),hi=(cnt?mx+pad+(mx-mn)%2:mx+(mx-mn||mx)*.1)||1;
   const X=i=>L+bw*(i+.5),Y=v=>Tp+h*(1-(v-lo)/(hi-lo));let s='';
   for(const f of [0,.5,1]){const v=lo+(hi-lo)*f,y=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,1)}</text>`}
   const step=Math.ceil(n/Math.max(2,Math.floor((W-L-R)/80)));
@@ -445,13 +462,15 @@ function plot(el,data,val,fmt,type){
   if(cd){const w=Math.max(1,Math.min(16,bw*.7)),f=n=>n.toFixed(1);
     K.forEach(([o,h,l,c],i)=>{const x=X(i),y=Y(Math.max(o,c));
       s+=`<g fill="var(--${c<o?'down':'up'})"><rect x="${f(x-.5)}" y="${f(Y(h))}" width="1" height="${f(Math.max(1,Y(l)-Y(h)))}"/><rect x="${f(x-w/2)}" y="${f(y)}" width="${f(w)}" height="${f(Math.max(1.5,Y(Math.min(o,c))-y))}" rx="${w>5?1:0}"/></g>`});
+    if(own?.avg)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(own.avg)}" y2="${Y(own.avg)}" stroke="var(--lime)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    own?.at.forEach((m,i)=>{for(const [k,g,c] of [['buy',1,'blue'],['sell',-1,'amber']])if(m[k]){const y=Math.max(Tp-6,Math.min(Tp+h-5,Y(K[i][g>0?2:1])+g*10));s+=`<path d="M${X(i)-5} ${y+g*4}h10l-5 ${-g*8.5}z" fill="var(--${c})" stroke="var(--card)" stroke-width="2" paint-order="stroke"/>`}});
   }else{const pts=vs.map((v,i)=>X(i)+' '+Y(v)).join('L');
     s+=`<path d="M${X(0)} ${Tp+h}L${pts}L${X(n-1)} ${Tp+h}z" fill="var(--blue)" opacity=".1"/><path d="M${pts}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(n-1)}" cy="${Y(vs[n-1])}" r="4.5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/>`}
   el.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" height="${Ht}" role="img" aria-label="${cd?range+'-day':'Daily'} ${cnt?'count':metric+' candle'} chart"><style>text{fill:var(--mute);font:12px Inter,"Segoe UI",sans-serif}</style>${s}<line class="x" y1="${Tp}" y2="${Tp+h}" stroke="#8a938c" visibility="hidden"/></svg><div class="tip"></div>`;
   const tip=el.querySelector('.tip'),x=el.querySelector('.x');
   el.onpointermove=e=>{const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-el.getBoundingClientRect().left-L)/bw)));
     x.setAttribute('x1',X(i));x.setAttribute('x2',X(i));x.setAttribute('visibility','visible');
-    tip.textContent=dU(data[i].t)+(data[i].e>data[i].t?' to '+dU(data[i].e):'')+(data[i].live?' (so far)':data[i].gap?' (no reading, last known)':'')+(cd?`\nOpen ${fmt(K[i][0])}\nHigh ${fmt(K[i][1])}\nLow ${fmt(K[i][2])}\nClose ${fmt(K[i][3])}`:': '+fmt(vs[i]));tip.style.whiteSpace=cd?'pre':'';tip.style.display='block';tip.style.left=(cd?(X(i)>L+(W-L)/2?L:W-tip.offsetWidth):Math.max(0,Math.min(W-tip.offsetWidth,X(i)-tip.offsetWidth/2)))+'px'};
+    tip.textContent=dU(data[i].t)+(data[i].e>data[i].t?' to '+dU(data[i].e):'')+(data[i].live?' (so far)':data[i].gap?' (no reading, last known)':'')+(cd?`\nOpen ${fmt(K[i][0])}\nHigh ${fmt(K[i][1])}\nLow ${fmt(K[i][2])}\nClose ${fmt(K[i][3])}${own?.at[i].buy?'\nYou bought '+mil(own.at[i].buy):''}${own?.at[i].sell?'\nYou sold '+mil(own.at[i].sell):''}`:': '+fmt(vs[i]));tip.style.whiteSpace=cd?'pre':'';tip.style.display='block';tip.style.left=(cd?(X(i)>L+(W-L)/2?L:W-tip.offsetWidth):Math.max(0,Math.min(W-tip.offsetWidth,X(i)-tip.offsetWidth/2)))+'px'};
   el.onpointerleave=()=>{tip.style.display='none';x.setAttribute('visibility','hidden')};
 }
 // Bought and sold per day. Needs all transactions, so it only loads once the chart comes into view.
@@ -479,6 +498,14 @@ function pressDraw(){
   $('prsF').hidden=false;$('prsF').innerHTML=cell('Difference, last 7 full days',f.slice(-7))+cell('Prior 7 days',f.slice(-14,-7));
   daysDraw();
 }
+// The visitor's own buys and sells per candle, and the average cost of what is left. The line is left out when it is far off the chart.
+function ownMarks(line,f){
+  const k=$('lineK'),m=S.my;k.hidden=true;if(!myw.length||!m||!line.length)return;
+  const at=line.map(()=>({buy:0,sell:0})),avg=m.v>=1&&m.c?m.c/m.v:0,hi=Math.max(...line.map(r=>r.h)),lo=Math.min(...line.map(r=>r.l)),show=avg&&avg<hi*1.5&&avg>lo*.5;let b=0,s=0;
+  for(const a of myw)for(const e of led.W.get(a)?.ev||[]){if(e.k!=='buy'&&e.k!=='sell')continue;const i=line.findLastIndex(r=>r.t<=e.t);if(i<0)continue;at[i][e.k]+=e.v;e.k==='buy'?b++:s++}
+  k.innerHTML=(avg?`<span>${show?'<i></i>':''}Your average ${f===1?px(avg):usd(avg*f)}${show?'':' (off the chart)'}</span>`:'')+(b?'<span><b class="b">▲</b> You bought</span>':'')+(s?'<span><b class="s">▼</b> You sold</span>':'');k.hidden=!k.innerHTML;
+  return{at,avg:show?avg*f:0};
+}
 function daysDraw(){
   if(!S.days)return;const sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0;
   $('days').innerHTML=S.days.slice(-30).reverse().map(r=>{const q=led?.day&&{b:0,s:0,...led.day[r.t]},n=q&&q.b-q.s;return `<tr><td class="m">${dU(r.t)}${r.live?' (so far)':''}<td class="n v">${px(r.c)}<td class="n" data-l="Market cap">${sup?usd(r.c*sup):'–'}<td class="n" data-l="Bought">${q?usd(q.b):'–'}<td class="n" data-l="Sold">${q?usd(q.s):'–'}<td class="n" data-l="Difference">${q?(n<0?'−':'+')+usd(Math.abs(n)):'–'}<td class="n" data-l="Volume">${usd(r.v)}</tr>`}).join('');
@@ -486,7 +513,7 @@ function daysDraw(){
 function draw(){
   histDraw();pressDraw();if(!S.days)return;const fit=Math.floor((Math.max(280,$('lineP').clientWidth)-90)/5),line=candles(range).slice(-fit),sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0,cap=metric==='cap'&&sup;
   $('lineT').textContent=`Price · ${range===1?'24-hour':range+'-day'} ${cap?'market cap ':''}candles`;
-  plot($('lineP'),line,r=>cap?r.c*sup:r.c,(v,a)=>cap?(a?comp(v):usd(v)):px(a?+v.toPrecision(3):v),'candle');
+  plot($('lineP'),line,r=>cap?r.c*sup:r.c,(v,a)=>cap?(a?comp(v):usd(v)):px(a?+v.toPrecision(3):v),'candle',ownMarks(line,cap?sup:1));
   const full=S.days.filter(r=>!r.live),avg=a=>a.reduce((s,r)=>s+r.v,0)/(a.length||1),a=full.slice(-7),b=full.slice(-14,-7);
   const cell=(t,v)=>`<div>${t}<b>${v}</b></div>`,rg=r=>dU(r[0].t)+' to '+dU(r.at(-1).t);
   if(b.length)$('volF').innerHTML=cell('Volume per day, '+rg(a),usd(avg(a)))+cell('Before, '+rg(b),usd(avg(b)));
@@ -678,7 +705,7 @@ function quote(buy,x){
 }
 let side='buy',unlock=false;
 function impact(){
-  const d=S.dex,p=S.pool;if(!d||!p)return;
+  const d=S.dex,p=S.pool;if(!d||!p)return;myWhat();
   const eth=d.priceUsd/d.priceNative,spot=eth/p.s**2,l=S.locks?.[0],raw=+$('amt').value.replace(/,/g,'');
   if(!(raw>0)&&!unlock){$('impB').textContent='Enter an amount above zero.';$('impS').textContent='';return}
   const buy=side==='buy',pack=unlock&&l?l.v:raw/spot,q=quote(buy,buy?raw/eth:pack),paid=buy?raw:pack*spot,avg=buy?raw/q.out:q.out*eth/pack,cell=(t,v)=>`<div>${t}<b>${v}</b></div>`;
@@ -710,7 +737,7 @@ function lockBox(){
   $('lockB').innerHTML=a.map(l=>{const r=(S.top||[]).findIndex(x=>x.address.hash.toLowerCase()===l.owner);
     return `<div class="foot"><div>Unlock date<b>${esc(new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b></div><div>Share of supply<b>${nf(l.v/1e7,1)}%</b></div><div>Value now<b>${S.price?'≈ '+usd(l.v*S.price):'–'}</b></div><div>Pool liquidity<b>${S.dex?usd(S.dex.liquidity?.usd||0):'–'}</b></div><div>Label<b>${esc(l.name||'none')}</b></div><div>Owner${r>=0?', holder #'+(r+1):''}<b>${wal(l.owner)}</b></div></div>${l.steps?'<p class="sub">Released in steps, starting on this date.</p>':''}`}).join('')+'<p class="sub" style="margin-top:10px">The owner has to withdraw it: unlocking does not mean selling. The owner can also extend the lock.</p>';
 }
-const jobs={DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
+const jobs={DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Big wallets':big,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
 async function run(names){
   await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0;state()}));
 }
@@ -731,6 +758,10 @@ for(const p of document.querySelectorAll('.info')){
 const seg=(id,opts,cur,fn)=>{const e=$(id);e.innerHTML=opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
   e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;for(const o of e.children)o.setAttribute('aria-pressed',o===b);fn(b.dataset.v);draw()}};
 seg('range',[[1,'24h'],[7,'7d'],[14,'14d'],[30,'30d']],range,v=>{range=+v;store.set('candle',range)});
+seg('goal',[[25e4,'$250k'],[5e5,'$500k'],[1e6,'$1M'],[0,'Other']],goal,v=>{goal=+v;store.set('goal',goal);$('goalL').hidden=!!goal;myWhat();if(!goal)$('goalN').focus()});
+$('goalL').hidden=!!goal;$('goalN').value=goalX?nf(goalX):'';
+$('goalN').oninput=e=>{const m=e.target.value.trim().toLowerCase().match(/^\$?([\d.,]+)\s*([km]?)$/);let n=0;
+  if(m)n=m[2]?parseFloat(m[1].replace(',','.'))*{k:1e3,m:1e6}[m[2]]:+m[1].replace(/\D/g,'');goalX=n>0&&n<1e12?n:0;store.set('goalX',goalX);myWhat()};
 seg('metric',[['price','Price'],['cap','Market cap']],metric,v=>metric=v);
 const al=store.get('alert',{b:.0001687,p:10});$('base').value=al.b;$('pct').value=al.p;
 $('base').oninput=$('pct').oninput=alertBox;$('rebase').onclick=()=>{if(S.price){$('base').value=S.price;alertBox()}};
@@ -749,7 +780,7 @@ $('myL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.d
   else if('back' in d){mynot=[];store.set('mynot',mynot)}
   else if('all' in d)myAll=true;else return;
   myCalc();$('myL').focus({preventScroll:true})};
-$('myX').onclick=()=>{myw=[];mynot=[];myAll=false;$('myL').innerHTML='';store.set('mynot',mynot);store.set('myw',myw);S.my=null;mine=+store.get('mine',0)||0;$('myW').value=$('myE').textContent='';$('myN').value=mine?nf(mine):'';myBox();myPnl();$('myW').focus()};
+$('myX').onclick=()=>{myw=[];mynot=[];myAll=false;$('myL').innerHTML='';store.set('mynot',mynot);store.set('myw',myw);S.my=null;mine=+store.get('mine',0)||0;$('myW').value=$('myE').textContent='';$('myN').value=mine?nf(mine):'';myBox();myPnl();draw();$('myW').focus()};
 $('myN').oninput=e=>{
   if(myw.length)return;
   const i=e.target,left=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length;
@@ -781,7 +812,7 @@ function go(t,focus){
   if(!TABS.includes(t))t='overview';document.body.dataset.tab=t;
   for(const k of TABS){const on=k===t,b=$('t-'+k);$('p-'+k).hidden=!on;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()}
   try{window.history.replaceState(null,'','#tab-'+t)}catch{}
-  scrollTo(0,0);draw();if(t==='holders')show(l||list);
+  scrollTo(0,0);draw();if(t==='holders')show(l||list);if(t==='overview'&&!$('bigB').firstChild)run(['Big wallets']);
 }
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.id.slice(2))};
 $('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)go(TABS[(TABS.indexOf(document.body.dataset.tab)+d+TABS.length)%TABS.length],true)};
@@ -825,7 +856,7 @@ const ledger=say=>ledRun??=ledLoad(say).finally(()=>ledRun=null);
 async function ledLoad(say){
   const m=await import('./ledger.mjs');
   if(!led){say('Loading all PACK transactions…');const d=await once('ledger.json');led={block:d.block,eth:d.eth,tx:m.unpack(d),rpc:m.rpc};
-    m.ethPrices(1).then(e=>{Object.assign(led.eth,e);index();if(tr)traceDraw();myCalc();soldDraw();profitDraw();pressDraw()}).catch(()=>{})}
+    m.ethPrices(1).then(e=>{Object.assign(led.eth,e);index();if(tr)traceDraw();myCalc();soldDraw();profitDraw();bigDraw();pressDraw()}).catch(()=>{})}
   if(Date.now()-(led.at||0)>6e4){
     const to=await m.latest();if(to>led.block){const seen=new Set(led.tx.slice(-3000).map(g=>g.h));led.tx.push(...(await m.read(led.block+1,to,p=>p<1&&say(`Reading the newest blocks… ${nf(p*100)}%`))).filter(g=>!seen.has(g.h)));led.block=to}
     led.at=Date.now();index();
@@ -917,13 +948,33 @@ async function profit(){
   try{await ledger(()=>{})}catch(e){if(!led?.W)$('prfS').textContent='The transactions could not be loaded yet. Trying again shortly.';throw e}
   profitDraw();
 }
-function profitDraw(){
-  if(!led?.W||!S.price||list!=='profit')return;
+function winners(){
   const l=[];for(const [a,w] of led.W){if(w.bal<5e5||SKIP.has(a)||isHub(a))continue;const r=cost(w.ev);if(r.bought<=r.got)continue;const open=r.v*S.price-r.c;if(r.real+open>=1)l.push({a,...r,open,tot:r.real+open,bal:w.bal,last:w.ev.filter(e=>e.k==='buy'||e.k==='sell').at(-1)})}
   l.sort((x,y)=>y.tot-x.tot);l.splice(5);
+  return l;
+}
+function profitDraw(){
+  if(!led?.W||!S.price||list!=='profit')return;
+  const l=winners();
   const wk=l.flatMap(x=>led.W.get(x.a).ev).filter(e=>e.t>=Date.now()-7*DAY),sum=k=>wk.filter(e=>e.k===k).reduce((s,e)=>s+e.v,0),b=sum('buy'),z=sum('sell'),sg=n=>`<span class="${n<0?'down':'up'}">${n<0?'−':'+'}${usd(Math.abs(n))}</span>`;
   $('prfS').textContent=l.length?`These ${l.length} made the most on PACK and still hold some. Last 7 days: ${b>=1?mil(b)+' bought':'nothing bought'}, ${z>=1?mil(z)+' sold':'nothing sold'}.`:'No wallet with a profit right now.';$('prfT').hidden=!l.length;
   $('prfB').innerHTML=l.map((x,i)=>`<tr><td class="r">${i+1}<td class="m">${wal(x.a)}<td class="n v">${sg(x.tot)}<td class="n" data-l="On sales">${sg(x.real)}<td class="n" data-l="On what it holds">${sg(x.open)}<td class="n" data-l="Holds">${nf(x.bal)}<td class="w" data-l="Last trade">${x.last.k==='buy'?'Bought':'Sold'} ${mil(x.last.v)} for ${usd(x.last.u)}, ${when(x.last.t)}</tr>`).join('');
+}
+// Top 10, FOMO list and Profit list together. Sales count through other wallets too, like in Activity.
+async function big(){
+  if(document.body.dataset.tab!=='overview')return;
+  try{await ledger(()=>{})}catch(e){if(!led?.W)$('bigS').textContent='Not loaded yet. Trying again shortly.';throw e}
+  bigDraw();
+}
+function bigDraw(){
+  if(!led?.W||!S.price)return;
+  const from=Date.now()-7*DAY,own=(a,k)=>(led.W.get(a)?.ev||[]).reduce((s,e)=>e.k===k&&e.t>=from?s+e.v:s,0),sl=new Map(sales(from).map(h=>[h.a,h]));
+  const top=[...led.W].filter(([a,w])=>w.bal>=1e6&&!SKIP.has(a)&&!isHub(a)).sort((x,y)=>y[1].bal-x[1].bal).slice(0,10).map(x=>x[0]),fo=fomo.map(w=>w.a),G=[['Top 10',top],['FOMO',fo],['Profit',winners().map(x=>x.a)]].filter(g=>g[1].length),all=new Set(G.flatMap(g=>g[1])),lead=new Set([...top,...fo]);
+  // What a Profit wallet sold for a top holder is already counted with that holder.
+  const out=a=>lead.has(a)?sl.get(a)?.v||0:Math.max(0,own(a,'sell')-[...sl.values()].reduce((s,h)=>h.a!==a&&lead.has(h.a)?s+(h.by.get(a)?.v||0):s,0)),sum=(l,f)=>[...l].reduce((s,a)=>s+f(a),0),b=sum(all,a=>own(a,'buy')),z=sum(all,out),n=b-z,e=$('bigS');
+  e.className='sub'+(Math.abs(n)<1e4?'':n<0?' down':' up');e.textContent=b+z<1?'Nothing bought or sold':Math.abs(n)<1e4?'As much bought as sold':`${n<0?'▼':'▲'} ${mil(Math.abs(n))} more ${n<0?'sold than bought':'bought than sold'}`;
+  const row=(t,x,y)=>`<div class="r3"><span>${t}</span><span>${mil(x)}</span><span>${mil(y)}</span></div>`;
+  $('bigB').innerHTML=`<div class="r3 hd"><span>Group</span><span>Bought</span><span>Sold</span></div>${G.map(([t,l])=>row(t,sum(l,a=>own(a,'buy')),sum(l,out))).join('')}${row('<b>Together</b>',b,z)}<p class="sub">${all.size} wallets. One that is in two groups counts once in the total. Sales through another wallet count too, buys only from their own wallet.${fo.length?'':' Add your FOMO list under Holders to include it.'}</p>`;
 }
 async function trace(raw){
   const q=raw.trim().toLowerCase(),hash=q.match(/0x[0-9a-f]{64}(?![0-9a-f])/)?.[0];let a=q.match(/0x[0-9a-f]{40}(?![0-9a-f])/)?.[0],note='';const say=(t,bad)=>{$('trMsg').textContent=t;$('trMsg').classList.toggle('bad',!!bad)};
