@@ -50,9 +50,16 @@ const found = Object.assign({}, ...await Promise.all([
     if (top.length < 10 || !(share > 0 && share <= 100)) throw Error('unexpected value');
     return { top10: Number(share.toFixed(2)) };
   }),
-  attempt('x', async () => ({
-    x: count((await (await load('https://api.fxtwitter.com/NoWolfAlone')).json()).user.followers)
-  })),
+  attempt('x', async () => {
+    const api = 'https://api.fxtwitter.com/';
+    try {
+      return { x: count((await (await load(api + 'NoWolfAlone')).json()).user.followers) };
+    } catch {
+      // The posts carry the follower count too, for when the profile itself is not found.
+      const { results } = await (await load(api + '2/profile/NoWolfAlone/statuses?with_replies=true')).json();
+      return { x: count(results.find(p => p.author?.screen_name === 'NoWolfAlone')?.author.followers) };
+    }
+  }),
   attempt('telegram', async () => {
     const html = await (await load('https://t.me/thebrotherhoodrobin')).text();
     const m = html.match(/([\d\s]+) members(?:, ([\d\s]+) online)?/);

@@ -580,27 +580,30 @@ function trades(){
   }
   digest();
 }
+function xFol(n){if(!(n>0))throw Error('no count returned');count('x','x',n);store.set('xf',{v:n,at:Date.now()})}
 async function xdata(){
   let bad;const fc=store.get('xf'),pc=store.get('xp');
   if(fc&&!$('x').firstChild){$('x').textContent=nf(fc.v);$('xD').textContent='Last read '+when(fc.at)}
   if(pc&&!$('posts').firstChild)showPosts(pc);
-  try{const u=(await get(FX+XU)).user;count('x','x',u.followers);store.set('xf',{v:u.followers,at:Date.now()})}
-  catch(e){bad=e;const c=store.get('xf');if(c){put('x',nf(c.v));$('xD').classList.remove('up','down');$('xD').textContent='Last read '+when(c.at)}}
-  try{await xposts()}catch(e){bad=e;const c=store.get('xp');if(c)showPosts(c)}
-  if(bad)throw bad;
+  try{xFol((await get(FX+XU)).user?.followers)}
+  catch(e){bad='followers: '+e.message;const c=store.get('xf');if(c){put('x',nf(c.v));$('xD').classList.remove('up','down');$('xD').textContent='Last read '+when(c.at)}}
+  // The posts carry the follower count too, for when the profile itself is not found.
+  try{const n=await xposts();if(bad&&n){xFol(n);bad=''}}catch(e){bad=(bad?bad+', ':'')+'posts: '+e.message;const c=store.get('xp');if(c)showPosts(c)}
+  if(bad)throw Error(bad);
 }
 async function xposts(){
-  const cut=Date.now()-7*DAY,m=new Map;let cur='',old=false;
+  const cut=Date.now()-7*DAY,m=new Map;let cur='',old=false,fol=0;
   for(let i=0;i<8&&!old;i++){
-    const r=await get(`${FX}2/profile/${XU}/statuses?with_replies=true${cur?'&cursor='+encodeURIComponent(cur):''}`);
+    // When an older page fails, the posts already read still count.
+    let r;try{r=await get(`${FX}2/profile/${XU}/statuses?with_replies=true${cur?'&cursor='+encodeURIComponent(cur):''}`)}catch(e){if(m.size)break;throw e}
     if(!r.results?.length)break;
-    for(const s of r.results){const own=s.author?.screen_name===XU,rp=s.reposted_by?.screen_name===XU;if(!own&&!rp)continue;
+    for(const s of r.results){const own=s.author?.screen_name===XU,rp=s.reposted_by?.screen_name===XU;if(!own&&!rp)continue;if(own)fol||=s.author.followers;
       m.set(s.id+(rp?'r':''),{s:{id:s.id,text:s.text,likes:s.likes,reposts:s.reposts,replies:s.replies,views:s.views},t:s.created_timestamp*1000,k:rp?'repost':s.replying_to?'reply':s.quote?'quote':'original'})}
     const o=[...m.values()].filter(p=>p.k==='original').map(p=>p.t);old=o.length&&Math.min(...o)<cut;
     if(!r.cursor?.bottom||r.cursor.bottom===cur)break;cur=r.cursor.bottom;if(!old)await pause(300);
   }
   if(!m.size)throw Error('no posts returned');
-  const c={P:[...m.values()],old:!!old,at:Date.now()};store.set('xp',c);showPosts(c,true);
+  const c={P:[...m.values()],old:!!old,at:Date.now()};store.set('xp',c);showPosts(c,true);return fol;
 }
 function showPosts({P,old,at},fresh){
   const n=at,cut=n-7*DAY,a=P.filter(p=>p.t>=n-DAY),b=P.filter(p=>p.t<n-DAY&&p.t>=n-2*DAY),w=P.filter(p=>p.t>=cut),c=k=>a.filter(p=>p.k===k).length;
