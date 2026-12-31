@@ -33,7 +33,7 @@ h1{font-size:22px}h2{font-size:26px;margin-bottom:16px}h3{font-size:19px}
 [data-tab=overview] .hp{visibility:hidden}
 button,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
 button{cursor:pointer;font-size:14px}button:hover{border-color:var(--lime)}
-button[aria-pressed=true],.go{background:var(--lime);color:#10140a;border-color:var(--lime)}
+button[aria-pressed=true]{background:#303832;border-color:#6d786f}.go{background:var(--lime);color:#10140a;border-color:var(--lime)}
 .ico{width:44px;padding:0;display:grid;place-items:center;flex:none}.ico svg,nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ico[disabled] svg{animation:spin 1s linear infinite}
 :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
@@ -87,6 +87,16 @@ tbody tr:nth-child(odd){background:var(--row)}
 .post{font-size:18px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 16px;max-width:66ch}
 .stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-bottom:12px;color:var(--mute);font-size:14px}.stats b{display:block;color:var(--ink);font:500 21px var(--num)}
 details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;padding:10px 0}
+/* My PACK and the lock: one line each, the rest opens on tap */
+.strips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.strip{margin:0;padding-block:0!important}.strip[open]{padding-bottom:16px!important}.strip>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:12px 0;min-height:64px}.strip>summary::-webkit-details-marker{display:none}
+.strip>summary h3{font-size:17px;color:var(--ink)}.strip>summary>div{flex:1}.strip>summary .sub{margin-top:3px}.strip .num{font:500 22px var(--num);color:var(--ink)}.strip .big{color:var(--ink)}#volF:empty{display:none}.strip .sub.up{color:var(--up)}.strip .sub.down{color:var(--down)}
+.strip>summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.strip[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+/* the same small picture for the same wallet, everywhere */
+.idn{width:18px;height:18px;border-radius:5px;margin-right:7px;vertical-align:-4px}.minis .idn{width:15px;height:15px;margin-right:5px;vertical-align:-3px}.minis .tr{width:22px;padding-inline:2px;margin-left:1px}@media(max-width:360px){.minis .idn{display:none}}
+/* i: shows the explanation of a card */
+.ib{min-height:0;width:20px;height:20px;padding:0;margin-left:8px;border-radius:50%;background:none;color:var(--mute);font:600 12px/1 Inter,"Segoe UI",sans-serif;vertical-align:3px;position:relative}.ib::after{content:"";position:absolute;inset:-12px}.ib[aria-expanded=true]{color:var(--ink);border-color:var(--mute)}
+.info{border-left:2px solid var(--line);padding-left:12px;margin:10px 0}
 #src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}#src p{margin:0 0 8px}.bad{color:var(--down)}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
 dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--mute);font-size:15px}dialog input{width:150px}
@@ -107,9 +117,10 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 .tape .val{text-align:right;font:500 15px var(--num);white-space:nowrap}.tape .val small{display:block;font:12px Inter,"Segoe UI",sans-serif;color:var(--mute)}
 .tape .val.buy,.tape .val.sell,.tape .val.move{background:none}.tape .val.buy{color:var(--up)}.tape .val.sell{color:var(--down)}
 .first{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 0}.first b{font:500 17px var(--num)}
-#lock table{font-size:13px}#lock td,#lock th{padding-inline:4px}#p-trades .c6 td,#p-trades .c6 th{padding-inline:6px}@media(max-width:1200px){#p-trades .c6{grid-column:span 12}} until the first figures arrive */
+#lock table{font-size:13px}#lock td,#lock th{padding-inline:4px}#p-trades .c6 td,#p-trades .c6 th{padding-inline:6px}@media(max-width:1200px){#p-trades .c6{grid-column:span 12}}
+/* grey bars until the first figures arrive */
 .big:empty::before,.pill:empty::before,#dig:empty::before,#best:empty::before,#impB:empty::before,.plot:empty::before,tbody:empty::before,#lockT:empty::before{content:"";display:block;height:1em;width:6em;max-width:100%;border-radius:8px;background:#262c28;animation:pulse 1.3s ease-in-out infinite alternate}
-.pill:empty{background:none;padding:0}.pill:empty::before{height:20px;width:8em}#dig:empty::before,#best:empty::before,.plot:empty::before{height:170px;width:100%}#impB:empty::before{height:48px;width:100%}#dig:empty{margin-inline:0}tbody:empty::before{height:120px;width:min(560px,75vw);margin-top:12px}
+.pill:empty{background:none;padding:0}.pill:empty::before{height:20px;width:8em}#dig:empty::before,#best:empty::before,.plot:empty::before{height:170px;width:100%}#impB:empty::before{height:48px;width:100%}#dig:empty{margin-inline:0}tbody:empty::before,#dig:empty::before{background:repeating-linear-gradient(#262c28 0 16px,transparent 16px 34px);border-radius:0}tbody:empty::before{height:118px;width:min(560px,70vw);margin-top:12px}#dig:empty::before{height:118px}
 .flash{animation:flash 1.4s ease-out}
 @keyframes pulse{to{opacity:.45}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes flash{0%,25%{background:#3a4620}100%{background:transparent}}
 @media(max-width:1000px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
@@ -133,7 +144,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
   .cards td.w{min-width:0;flex:1 1 100%;white-space:normal}.cards td.skip{display:none}.cards td .nm{display:inline;margin-left:6px}.cards td.m .nm{display:block;margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-@media print{@page{size:A3 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.ico,.seg,details{display:none!important}header{position:static}.card{break-inside:avoid}h2{break-after:avoid}}
+@media print{@page{size:A3 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.ico,.ib,.seg,details:not(.strip){display:none!important}header{position:static}.card{break-inside:avoid}h2{break-after:avoid}}
 </style>
 </head>
 <body data-tab="overview">
@@ -156,6 +167,18 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 <main>
 <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
   <div class="grid">
+    <div class="c12 strips">
+      <details class="card strip" id="mine"><summary><div><h3>My PACK</h3><p class="sub" id="myQS"></p></div><b class="num" id="myQ"></b></summary>
+        <label for="myN" class="sub" id="myNL" style="display:block;margin:10px 0 6px">Number of tokens</label>
+        <div class="unit" id="myU"><input id="myN" inputmode="numeric" autocomplete="off" placeholder="0"><span>PACK</span></div>
+        <div class="lab" style="margin-top:14px">Value now</div><div class="big" id="myV" style="margin-bottom:4px"></div>
+        <div class="lab" style="flex-wrap:wrap"><span class="pill plain" id="myD">Enter how many PACK you hold</span><span id="myP"></span></div>
+        <div id="myR"></div><div id="myL" tabindex="-1"></div>
+        <details id="myWD"><summary>Fill in from my wallet, with profit and loss</summary><p class="sub">Paste your wallet address, or several with a space in between. They stay on this device and are not sent anywhere.</p>
+          <form class="row" id="myF"><input id="myW" aria-label="Your wallet address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…"><button class="go">Save</button><button type="button" id="myX">Remove</button></form><p class="sub" id="myE" role="status"></p></details><p class="sub">Saved on this device only.</p></details>
+      <details class="card strip" id="lock"><summary><div><h3 id="lockT"></h3><p class="sub" id="lockS"></p></div></summary>
+        <div id="lockB"></div><div class="scroll"><table class="cards" style="margin-top:12px"><thead><tr><th>Date<th>What<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="lockH"></tbody></table></div></details>
+    </div>
     <div class="card c7">
       <div class="top" style="margin-bottom:6px"><div><div class="lab" id="lineT">Price</div><div class="big" id="price"></div><span class="pill" id="priceD"></span></div></div>
       <div class="plot" id="lineP"></div>
@@ -169,22 +192,10 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
         <div class="tile"><div class="lab">Liquidity</div><div class="big" id="liq"></div><span class="pill plain">in the pool</span></div>
         <div class="tile"><div class="lab">Holders</div><div class="big" id="holders2"></div><span class="pill plain" id="holders2D"></span></div>
       </div>
-      <div class="card" id="mine"><div class="lab" style="align-items:baseline"><h3 style="color:var(--ink)">My PACK</h3><span>Saved on this device</span></div>
-        <label for="myN" class="sub" id="myNL" style="display:block;margin:10px 0 6px">Number of tokens</label>
-        <div class="unit"><input id="myN" inputmode="numeric" autocomplete="off" placeholder="0"><span>PACK</span></div>
-        <div class="lab" style="margin-top:14px">Value now</div><div class="big" id="myV" style="margin-bottom:4px"></div>
-        <div class="lab" style="flex-wrap:wrap"><span class="pill plain" id="myD">Enter how many PACK you hold</span><span id="myP"></span></div>
-        <div id="myR"></div><div id="myL" tabindex="-1"></div>
-        <details id="myWD"><summary>Fill in from my wallet, with profit and loss</summary><p class="sub">Paste your wallet address, or several with a space in between. They stay on this device and are not sent anywhere.</p>
-          <form class="row" id="myF"><input id="myW" aria-label="Your wallet address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…"><button class="go">Save</button><button type="button" id="myX">Remove</button></form><p class="sub" id="myE" role="status"></p></details></div>
-      <div class="card" id="lock"><h3 id="lockT"></h3><p class="sub" id="lockS"></p>
-        <details><summary>Lock details and history</summary><div id="lockB"></div><div class="scroll"><table class="cards" style="margin-top:12px"><thead><tr><th>Date<th>What<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="lockH"></tbody></table></div></details></div>
       <div class="card"><h3>What changed</h3><div id="dig"></div></div>
     </div>
-    <div class="card c12"><h3>Daily volume (USD)</h3><p class="sub">Last 30 days, per UTC day · the lighter bar is today, still in progress</p><div class="plot" id="volP"></div><div class="foot" id="volF"></div>
-      <details><summary>Show daily figures</summary><table class="cards"><thead><tr><th>Day (UTC)<th class="n">Close<th class="n">Market cap<th class="n">Volume</tr></thead><tbody id="days"></tbody></table></details></div>
-    <div class="card c12"><div class="top" style="margin-bottom:4px"><h3>Buying and selling per day (USD)</h3><div class="key"><span><i style="background:var(--buy)"></i>Bought</span><span><i style="background:var(--sell)"></i>Sold</span></div></div><p class="sub" id="prsS">Last 30 days, per UTC day</p><div class="plot" id="prsP"></div><div class="foot" id="prsF" hidden></div>
-      <details id="prsD" hidden><summary>Show daily figures</summary><table class="cards"><thead><tr><th>Day (UTC)<th class="n">Bought minus sold<th class="n">Bought<th class="n">Sold</tr></thead><tbody id="prsB"></tbody></table></details></div>
+    <div class="card c12"><div class="top" style="margin-bottom:4px"><h3>Bought and sold per day</h3><div class="key"><span><i style="background:var(--buy)"></i>Bought</span><span><i style="background:var(--sell)"></i>Sold</span></div></div><p class="sub" id="prsS">Last 30 days</p><p class="sub info">Per UTC day. Green is what was bought, red what was sold; together they are the volume of that day. The lighter bar is today, still in progress. The volume figures below come from GeckoTerminal and can differ slightly.</p><div class="plot" id="prsP"></div><div class="foot" id="prsF" hidden></div><div class="foot" id="volF"></div>
+      <details><summary>Show daily figures</summary><table class="cards"><thead><tr><th>Day (UTC)<th class="n">Close<th class="n">Market cap<th class="n">Bought<th class="n">Sold<th class="n">Difference<th class="n">Volume</tr></thead><tbody id="days"></tbody></table></details></div>
   </div>
 </section>
 
@@ -194,26 +205,26 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="card c12"><div class="seg fit" id="lists" role="group" aria-label="Choose a list" style="margin-bottom:18px"></div>
       <div class="pane" id="l-top"><div class="top"><div><h3>Top 10 holders</h3><p class="sub" id="topS"></p><div class="seg" id="topP" style="margin-top:10px"></div></div><div class="t10b" style="text-align:right"><span class="sub">Together they own</span><div class="big" id="t10" style="margin:2px 0 4px"></div><span class="pill plain" id="t10D"></span></div></div>
       <table class="cards"><thead><tr><th>#<th>Holder<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>PACK moved in 24h</tr></thead><tbody id="top"></tbody></table><div id="watch"></div>
-      <p class="sub" style="margin-top:12px">A trade is PACK that came from or went to the Uniswap pool in the same transaction, including through a router. Transfers between wallets are not counted as buys or sells.</p></div>
+      <p class="sub info">A trade is PACK that came from or went to the Uniswap pool in the same transaction, including through a router. Transfers between wallets are not counted as buys or sells.</p></div>
       <div class="pane" id="l-fomo" hidden><h3>FOMO top holders</h3><p class="sub" id="fS"></p>
       <div class="scroll"><table class="cards" id="fTb" style="margin-top:8px"><thead><tr><th>#<th>Holder<th class="n">Balance (PACK)<th class="n">≈ USD<th class="n">Supply<th>With linked<th>Last 24h<th>Last 7 days</tr></thead><tbody id="fT"></tbody></table></div>
-      <p class="sub ph">No line for 24h or 7 days means: nothing bought, sold or moved.</p>
+      <p class="sub info">With linked wallets means PACK moved between those wallets, which is no proof of one owner. No line for 24h or 7 days means: nothing bought, sold or moved. Names are saved on this device only and also appear on the other tabs.</p>
       <details id="fD"><summary>Add or replace the list</summary><p class="sub">One holder per line: name, then wallet address. Saved on this device only.</p>
         <form id="fForm"><textarea id="fIn" rows="6" aria-label="FOMO holders, one per line" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Name 0x…"></textarea><div class="row"><button class="go">Save list</button></div></form><p class="sub" id="fErr" role="status"></p></details></div>
       <div class="pane" id="l-sold" hidden><div class="top" style="margin-bottom:0"><h3>Top holders who sold</h3><div class="seg" id="soldD"></div></div><p class="sub" id="soldS"></p>
       <div class="scroll"><table class="cards" id="soldT" style="margin-top:8px"><thead><tr><th>Holder<th class="n">Sold (PACK)<th class="n">≈ USD<th class="n">Still holds<th>Last sale<th>Sold from</tr></thead><tbody id="soldB"></tbody></table></div>
-      <p class="sub" style="margin-top:12px">Covers the 10 biggest wallets, your FOMO list and your watchlist. PACK that a holder first sent to another wallet and that was sold there counts too. That other wallet can belong to someone else.</p></div>
+      <p class="sub info">Covers the 10 biggest wallets, your FOMO list and your watchlist. PACK that a holder first sent to another wallet and that was sold there counts too. That other wallet can belong to someone else.</p></div>
       <div class="pane" id="l-profit" hidden><h3>Most profitable wallets</h3><p class="sub" id="prfS"></p>
       <div class="scroll"><table class="cards" id="prfT" style="margin-top:8px"><thead><tr><th>#<th>Wallet<th class="n">Total profit<th class="n">On sales<th class="n">On what it holds<th class="n">Holds (PACK)<th>Last trade</tr></thead><tbody id="prfB"></tbody></table></div>
-      <p class="sub" style="margin-top:12px">Only wallets that bought most of their PACK themselves and still hold at least 500k. Wallets that sold nearly everything drop out. Estimate, with the ETH price of each day and without network fees. Profit in the past says little about the next trade.</p></div>
-      <div class="pane" id="l-watch" hidden><h3>Watchlist</h3><p class="sub">Saved on this device only. Names also appear on the other tabs.</p>
+      <p class="sub info">Only wallets that bought most of their PACK themselves and still hold at least 500k. Wallets that sold nearly everything drop out. Estimate, with the ETH price of each day and without network fees. Profit in the past says little about the next trade.</p></div>
+      <div class="pane" id="l-watch" hidden><h3>Watchlist</h3><p class="sub info">Saved on this device only. Names also appear on the other tabs.</p>
       <table class="cards" style="margin-top:8px"><thead><tr><th>Wallet<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>Last 7 days<th></tr></thead><tbody id="wT"></tbody></table>
       <form class="row" id="wForm"><label>Address<input id="wAddr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" style="width:340px"></label><label>Name<input id="wName" maxlength="30" autocomplete="off" style="width:170px"></label><button>Add wallet</button></form>
       <p class="sub bad" id="wErr" role="alert"></p></div>
     </div>
-    <div class="card c8" id="accC"><h3>Who is accumulating, last 7 days</h3><p class="sub" id="accS"></p>
+    <div class="card c8" id="accC"><h3>Who is accumulating (7 days)</h3><p class="sub" id="accS"></p>
       <div class="minis" style="margin-top:16px"><div><b>Biggest net buyers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD</tr></thead><tbody id="accB"></tbody></table></div></div><div><b>Biggest net sellers</b><div class="scroll"><table><thead><tr><th>Wallet<th class="n">Net PACK<th class="n">≈ USD</tr></thead><tbody id="accZ"></tbody></table></div></div></div>
-      <p class="sub" style="margin-top:12px">Net is bought minus sold through the pool. Transfers between wallets are not counted, and one person can use several wallets.</p></div>
+      <p class="sub info">Net is bought minus sold through the pool. Transfers between wallets are not counted, and one person can use several wallets.</p></div>
     <div class="card c4"><div class="lab"><span>Holders</span><span>Blockscout</span></div><div class="big" id="holders"></div><span class="pill plain" id="holdersD"></span><div class="plot" id="hhP"></div><p class="sub" data-hist></p></div>
   </div>
 </section>
@@ -221,7 +232,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 <section class="panel" id="p-trace" role="tabpanel" aria-labelledby="t-trace" hidden>
   <h2>Trace a wallet</h2>
   <div class="grid">
-    <div class="card c12"><p class="sub">See every buy and sell of a wallet, and of the wallets it exchanged PACK with. So also when someone buys with one wallet and sells with another. You can also paste a transaction to find who made that trade.</p>
+    <div class="card c12"><p class="sub">See every buy and sell of a wallet and of the wallets linked to it.</p><p class="sub info">Linked means they exchanged PACK. So you also see it when someone buys with one wallet and sells with another. You can also paste a transaction to find who made that trade.</p>
       <form class="row" id="trForm"><div><input id="trIn" aria-label="Wallet address or transaction to trace" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wallet or transaction, 0x…"><button type="button" id="trX" aria-label="Clear the search field" title="Clear"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button class="go">Trace wallet</button></form>
       <p class="sub" id="trMsg" role="status" style="margin-top:10px"></p><div id="trOut"></div></div>
   </div>
@@ -235,7 +246,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="card c12"><h3>Large transfers between wallets, last 24h</h3><p class="sub">500,000 PACK or more, not through the pool</p><table class="cards"><thead><tr><th>Time<th>From<th>To<th class="n">PACK<th class="n">≈ USD now<th>Tx</tr></thead><tbody id="moves"></tbody></table></div>
     <div class="card c12"><h3>Price impact</h3><p class="sub">What a trade of this size would do to the PACK price right now</p>
       <div class="row"><div class="seg" id="side"></div><label>Amount $<input id="amt" inputmode="decimal" style="width:130px"></label><div class="seg" id="amts"></div></div>
-      <div class="foot" id="impB"></div><p class="sub" id="impS" style="margin-top:12px"></p></div>
+      <div class="foot" id="impB"></div><p class="sub" id="impS" style="margin-top:12px"></p><p class="sub info">Calculated from the pool after its last trade, including its <span id="impF"></span>fee. App and network fees come on top.</p></div>
   </div>
 </section>
 
@@ -284,7 +295,11 @@ const when=t=>new Date(t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'sho
 const dU=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'});
 const today=()=>new Date().toLocaleDateString('sv-SE',TZ);
 const sh=a=>a.slice(0,6)+'…'+a.slice(-4), key=a=>sh(a).toLowerCase();
-const wal=a=>`<a href="${BS}/address/${encodeURIComponent(a)}" target="_blank" rel="noopener">${esc(sh(a))}</a><button type="button" class="tr" data-w="${esc(a.toLowerCase())}" aria-label="Trace ${esc(sh(a))}" title="Trace this wallet"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button>${named(a)}`;
+// A small picture made from the address: 5 by 5 blocks, mirrored, in two colours.
+const pics=new Map,pic=a=>{a=a.toLowerCase();let v=pics.get(a);if(v)return v;const n=i=>parseInt(a.slice(i,i+4),16)||0,h=n(2)%360,b=n(6)|n(10)<<16;let d='';
+  for(let y=0;y<5;y++)for(let x=0;x<3;x++)if(b>>>(y*3+x)&1)for(const c of x<2?[x,4-x]:[2])d+=`M${c} ${y}h1v1h-1z`;
+  pics.set(a,v=`<svg class="idn" viewBox="-.5 -.5 6 6" aria-hidden="true" shape-rendering="crispEdges"><path fill="hsl(${(h+150+n(14)%60)%360} 45% 24%)" d="M-1-1h7v7h-7z"/><path fill="hsl(${h} 72% 66%)" d="${d||'M1 1h3v3h-3z'}"/></svg>`);return v};
+const wal=a=>`<a href="${BS}/address/${encodeURIComponent(a)}" target="_blank" rel="noopener">${pic(a)}${esc(sh(a))}</a><button type="button" class="tr" data-w="${esc(a.toLowerCase())}" aria-label="Trace ${esc(sh(a))}" title="Trace this wallet"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button>${named(a)}`;
 const known=a=>watchl.find(w=>w.a===a)||fomo.find(w=>w.a===a);
 const named=a=>{const w=known(a.toLowerCase());return w?`<span class="nm">${esc(w.n)}</span>`:''};
 const txl=h=>`<a href="${BS}/tx/${encodeURIComponent(h)}" target="_blank" rel="noopener">${esc(sh(h))}</a>`;
@@ -366,8 +381,14 @@ function myLinks(){
     +few.map(x=>{const w=led.W.get(x.a),n=w.ev.filter(e=>e.k==='sell').reduce((s,e)=>s+e.v,0);return `<div class="lk">${wal(x.a)}<div class="sub">${[x.out>=1?`Got ${mil(x.out)} PACK from you`:'',x.in>=1?`${x.out>=1?'sent':'Sent'} you ${mil(x.in)} PACK`:''].filter(Boolean).join(', ')} · ${w.bal>=1?'holds '+mil(w.bal):'holds nothing now'}${n>=1?' · sold '+mil(n):''}</div><div class="row"><button type="button" class="go" data-add="${x.a}" aria-label="Add ${sh(x.a)}, this wallet is mine"${full?' disabled':''}>Mine, add it</button><button type="button" data-not="${x.a}" aria-label="${sh(x.a)} is not mine">Not mine</button></div></div>`}).join('')
     +(l.length>few.length||hid?`<div class="row">${l.length>few.length?`<button type="button" data-all>Show ${l.length-few.length} more</button>`:''}${hid?`<button type="button" data-back>Show ${hid} marked not mine</button>`:''}</div>`:'');
 }
+function myStrip(){
+  const m=S.my,e=$('myQS'),v=S.price,un=m&&m.v>=1&&m.c?m.v*v-m.c:null;e.className='sub';$('myQ').textContent=mine&&v?usd(mine*v):'';
+  if(!mine||!v){e.textContent=mine?'Loading the price…':!myw.length?'Tap to add your wallet or number of PACK':m?'No PACK in your wallet right now':'Loading your wallet…';return}
+  if(un==null){e.textContent=mil(mine)+' PACK';return}
+  e.classList.add(un<0?'down':'up');e.textContent=`${un<0?'▼ −':'▲ +'}${usd(Math.abs(un))} (${un<0?'−':'+'}${nf(Math.abs(un/m.c)*100,1)}%) ${un<0?'loss':'profit'}`;
+}
 function myPnl(){
-  const m=S.my,on=!!myw.length;$('myN').readOnly=on;$('myNL').textContent=on?`Number of tokens, read from your wallet${myw.length>1?'s':''}`:'Number of tokens';$('myX').hidden=!on;
+  const m=S.my,on=!!myw.length;$('myN').readOnly=on;$('myU').hidden=on;$('myNL').textContent=on?(m?`${nf(mine)} PACK in your wallet${myw.length>1?'s':''}`:'Loading your wallet…'):'Number of tokens';myStrip();$('myX').hidden=!on;
   if(!on||!m||!S.price){$('myR').innerHTML='';return}
   const sg=n=>(n<0?'−':'+')+usd(Math.abs(n),2),cl=n=>n<0?'down':'up',avg=m.v>=1?m.c/m.v:0,un=m.v*S.price-m.c;
   $('myR').innerHTML=m.v<1&&!m.sold?'':`<div class="foot" style="margin-top:14px">${avg?`<div>Average cost<b>${px(avg)}</b></div><div>Result on what you hold<b class="${cl(un)}">${sg(un)}</b>${m.c?(un<0?'−':'+')+nf(Math.abs(un/m.c)*100,1)+'%':''}</div>`:''}${m.sold?`<div>Result on sales<b class="${cl(m.real)}">${sg(m.real)}</b>${mil(m.sold)} PACK sold</div>`:''}</div><p class="sub" style="margin-top:10px">Estimate, with the ETH price of each day and without network fees.${m.got>=1?` ${mil(m.got)} PACK came in by transfer and counts at the price of that moment.`:''}</p>`;
@@ -416,21 +437,17 @@ function alertBox(){
 }
 function plot(el,data,val,fmt,type){
   const W=Math.max(280,el.clientWidth),cnt=type==='count',Ht=cnt?150:W<600?180:type==='candle'?360:240,L=type==='candle'?(metric==='cap'?52:78):52,R=12,Tp=24,B=28,h=Ht-Tp-B,n=data.length,bw=(W-L-R)/n;
-  const cd=type==='candle',vs=data.map(val),K=cd&&data.map(d=>['o','h','l','c'].map(k=>val({c:d[k]}))),mx=Math.max(...(cd?K.map(k=>k[1]):vs)),mn=Math.min(...(cd?K.map(k=>k[2]):vs)),pad=cnt?Math.max(2,Math.ceil((mx-mn)*.12)):0,lo=type==='bar'?0:cnt?mn-pad:Math.max(0,mn-(mx-mn||mx)*.12),hi=(type==='bar'?mx*1.08:cnt?mx+pad+(mx-mn)%2:mx+(mx-mn||mx)*.1)||1;
+  const cd=type==='candle',vs=data.map(val),K=cd&&data.map(d=>['o','h','l','c'].map(k=>val({c:d[k]}))),mx=Math.max(...(cd?K.map(k=>k[1]):vs)),mn=Math.min(...(cd?K.map(k=>k[2]):vs)),pad=cnt?Math.max(2,Math.ceil((mx-mn)*.12)):0,lo=cnt?mn-pad:Math.max(0,mn-(mx-mn||mx)*.12),hi=(cnt?mx+pad+(mx-mn)%2:mx+(mx-mn||mx)*.1)||1;
   const X=i=>L+bw*(i+.5),Y=v=>Tp+h*(1-(v-lo)/(hi-lo));let s='';
   for(const f of [0,.5,1]){const v=lo+(hi-lo)*f,y=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end">${fmt(v,1)}</text>`}
   const step=Math.ceil(n/Math.max(2,Math.floor((W-L-R)/80)));
   for(let i=n-1;i>=0;i-=step)s+=`<text x="${Math.min(X(i),W-24)}" y="${Ht-6}" text-anchor="middle">${dU(data[i].t)}</text>`;
-  if(type==='bar'){const w=Math.max(1,Math.min(26,bw-2));
-    data.forEach((d,i)=>{const y=Y(vs[i]),k=Math.max(vs[i]?1.5:0,Tp+h-y),r=Math.min(4,w/2,k);
-      s+=`<path d="M${X(i)-w/2} ${Tp+h}v${-(k-r)}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}v${k-r}z" fill="var(--blue)" opacity="${d.live?.45:.85}"/>`;
-      if(n<=14&&bw>=36)s+=`<text x="${X(i)}" y="${Tp+h-k-6}" text-anchor="middle" style="fill:var(--ink)">${nf(vs[i])}</text>`});
-  }else if(cd){const w=Math.max(1,Math.min(16,bw*.7)),f=n=>n.toFixed(1);
+  if(cd){const w=Math.max(1,Math.min(16,bw*.7)),f=n=>n.toFixed(1);
     K.forEach(([o,h,l,c],i)=>{const x=X(i),y=Y(Math.max(o,c));
       s+=`<g fill="var(--${c<o?'down':'up'})"><rect x="${f(x-.5)}" y="${f(Y(h))}" width="1" height="${f(Math.max(1,Y(l)-Y(h)))}"/><rect x="${f(x-w/2)}" y="${f(y)}" width="${f(w)}" height="${f(Math.max(1.5,Y(Math.min(o,c))-y))}" rx="${w>5?1:0}"/></g>`});
   }else{const pts=vs.map((v,i)=>X(i)+' '+Y(v)).join('L');
     s+=`<path d="M${X(0)} ${Tp+h}L${pts}L${X(n-1)} ${Tp+h}z" fill="var(--blue)" opacity=".1"/><path d="M${pts}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(n-1)}" cy="${Y(vs[n-1])}" r="4.5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/>`}
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" height="${Ht}" role="img" aria-label="${cd?range+'-day':'Daily'} ${type==='bar'?'volume':cnt?'count':metric+' candle'} chart"><style>text{fill:var(--mute);font:12px Inter,"Segoe UI",sans-serif}</style>${s}<line class="x" y1="${Tp}" y2="${Tp+h}" stroke="#8a938c" visibility="hidden"/></svg><div class="tip"></div>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" height="${Ht}" role="img" aria-label="${cd?range+'-day':'Daily'} ${cnt?'count':metric+' candle'} chart"><style>text{fill:var(--mute);font:12px Inter,"Segoe UI",sans-serif}</style>${s}<line class="x" y1="${Tp}" y2="${Tp+h}" stroke="#8a938c" visibility="hidden"/></svg><div class="tip"></div>`;
   const tip=el.querySelector('.tip'),x=el.querySelector('.x');
   el.onpointermove=e=>{const i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-el.getBoundingClientRect().left-L)/bw)));
     x.setAttribute('x1',X(i));x.setAttribute('x2',X(i));x.setAttribute('visibility','visible');
@@ -458,21 +475,24 @@ function pressDraw(){
     tip.textContent=`${dU(r.t)}${r.live?' (so far)':''}\nBought ${usd(r.b)}\nSold ${usd(r.s)}\nDifference ${net(r)}`;tip.style.display='block';tip.style.left=(X(i)>L+(W-L)/2?L:W-tip.offsetWidth)+'px'};
   el.onpointerleave=()=>{tip.style.display='none';x.setAttribute('visibility','hidden')};
   const f=d.filter(r=>!r.live),sum=a=>a.reduce((q,r)=>({b:q.b+r.b,s:q.s+r.s}),{b:0,s:0}),cell=(t,a)=>{const q=sum(a);return `<div>${t}<b class="${q.b<q.s?'down':'up'}">${net(q)}</b>${usd(q.b)} bought, ${usd(q.s)} sold</div>`},up=f.slice(-7).filter(r=>r.b>r.s).length;
-  $('prsS').textContent=`Last 30 days, per UTC day · the lighter bar is today · more bought than sold on ${up} of the last 7 full days`;
-  $('prsF').hidden=$('prsD').hidden=false;$('prsF').innerHTML=cell('Difference, last 7 full days',f.slice(-7))+cell('Prior 7 days',f.slice(-14,-7));
-  $('prsB').innerHTML=d.slice().reverse().map(r=>`<tr><td class="m">${dU(r.t)}${r.live?' (so far)':''}<td class="n v">${net(r)}<td class="n" data-l="Bought">${usd(r.b)}<td class="n" data-l="Sold">${usd(r.s)}</tr>`).join('');
+  $('prsS').textContent=`Last 30 days · more bought than sold on ${up} of the last 7 full days`;
+  $('prsF').hidden=false;$('prsF').innerHTML=cell('Difference, last 7 full days',f.slice(-7))+cell('Prior 7 days',f.slice(-14,-7));
+  daysDraw();
+}
+function daysDraw(){
+  if(!S.days)return;const sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0;
+  $('days').innerHTML=S.days.slice(-30).reverse().map(r=>{const q=led?.day&&{b:0,s:0,...led.day[r.t]},n=q&&q.b-q.s;return `<tr><td class="m">${dU(r.t)}${r.live?' (so far)':''}<td class="n v">${px(r.c)}<td class="n" data-l="Market cap">${sup?usd(r.c*sup):'–'}<td class="n" data-l="Bought">${q?usd(q.b):'–'}<td class="n" data-l="Sold">${q?usd(q.s):'–'}<td class="n" data-l="Difference">${q?(n<0?'−':'+')+usd(Math.abs(n)):'–'}<td class="n" data-l="Volume">${usd(r.v)}</tr>`}).join('');
 }
 function draw(){
-  histDraw();pressDraw();if(!S.days)return;const d=S.days.slice(-30),fit=Math.floor((Math.max(280,$('lineP').clientWidth)-90)/5),line=candles(range).slice(-fit),sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0,cap=metric==='cap'&&sup;
-  plot($('volP'),d,r=>r.v,(v,a)=>a?comp(v):usd(v,2),'bar');
+  histDraw();pressDraw();if(!S.days)return;const fit=Math.floor((Math.max(280,$('lineP').clientWidth)-90)/5),line=candles(range).slice(-fit),sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0,cap=metric==='cap'&&sup;
   $('lineT').textContent=`Price · ${range===1?'24-hour':range+'-day'} ${cap?'market cap ':''}candles`;
   plot($('lineP'),line,r=>cap?r.c*sup:r.c,(v,a)=>cap?(a?comp(v):usd(v)):px(a?+v.toPrecision(3):v),'candle');
   const full=S.days.filter(r=>!r.live),avg=a=>a.reduce((s,r)=>s+r.v,0)/(a.length||1),a=full.slice(-7),b=full.slice(-14,-7);
   const cell=(t,v)=>`<div>${t}<b>${v}</b></div>`,rg=r=>dU(r[0].t)+' to '+dU(r.at(-1).t);
-  if(b.length)$('volF').innerHTML=cell('Daily average, '+rg(a),usd(avg(a),2))+cell('Prior 7 days, '+rg(b),usd(avg(b),2));
+  if(b.length)$('volF').innerHTML=cell('Volume per day, '+rg(a),usd(avg(a)))+cell('Before, '+rg(b),usd(avg(b)));
   const h6=S.dex?.priceChange?.h6;
   if(S.dex)$('lineF').innerHTML=cell('6h change',h6==null?'–':(h6>=0?'+':'−')+nf(Math.abs(h6),2)+'%')+cell('FDV',usd(S.dex.fdv));
-  $('days').innerHTML=d.slice().reverse().map(r=>`<tr><td class="m">${dU(r.t)}${r.live?' (so far)':''}<td class="n v">${px(r.c)}<td class="n" data-l="Market cap">${sup?usd(r.c*sup):'–'}<td class="n" data-l="Volume">${usd(r.v,2)}</tr>`).join('');
+  daysDraw();
 }
 async function chain(){
   const [tok,h]=await Promise.all([get(API),get(API+'/holders')]);S.tok=tok;count('holders','holders',+tok.holders_count);supply();
@@ -619,7 +639,7 @@ function watchDraw(){
   // FOMO holders, biggest first.
   $('fTb').hidden=!fomo.length;const f=fomo.map(w=>({...w,b:S.bal?.[w.a]})).sort((x,y)=>(y.b??-1)-(x.b??-1)),tot=f.reduce((s,w)=>s+(w.b||0),0),lk=S.linked;
   const more=w=>{const x=lk?.by?.[w.a];return !x?(lk?.wait?'Loading…':'–'):!x.n?'None found':`${mil((w.b||0)+x.v)} · ${nf(((w.b||0)+x.v)/1e7,2)}% <span class="tag">+${mil(x.v)} in ${x.n} wallet${x.n>1?'s':''}</span>`};
-  $('fS').textContent=fomo.length?(tot?`${f.length} holders from the FOMO app own ${nf(tot/1e7,1)}% of the supply${S.price?', ≈ '+usd(tot*S.price):''}. `+(lk?.by?`With linked wallets: ${nf((tot+lk.extra)/1e7,1)}%, ${mil(tot+lk.extra)} PACK. A link means PACK moved between the wallets, which is no proof of one owner. `:lk?.fail?'Linked wallets could not be loaded yet. ':''):'')+'Names are saved on this device only and also appear on the other tabs.':'No list on this device yet. Open the part below to add one.';
+  $('fS').textContent=fomo.length?(tot?`${f.length} holders from the FOMO app own ${nf(tot/1e7,1)}% of the supply${S.price?', ≈ '+usd(tot*S.price):''}. `+(lk?.by?`With linked wallets: ${nf((tot+lk.extra)/1e7,1)}%, ${mil(tot+lk.extra)} PACK. `:lk?.fail?'Linked wallets could not be loaded yet. ':''):'')||'Loading balances…':'No list on this device yet. Open the part below to add one.';
   $('fT').innerHTML=f.map((w,i)=>`<tr><td class="r">${i+1}<td class="m"><b>${esc(w.n)}</b><br>${wal(w.a).replace(named(w.a),'')}<td class="n v">${w.b==null?'–':nf(w.b)}<td class="n" data-l="≈">${w.b==null||!S.price?'–':usd(w.b*S.price)}<td class="n" data-l="Supply">${w.b==null?'–':nf(w.b/1e7,2)+'%'}<td class="w${lk?.by&&!lk.by[w.a]?.n?' skip':''}" data-l="With linked">${more(w)}${acts(w.a)}</tr>`).join('');
 }
 function watchSave(){store.set('watch',watchl);watchDraw();accum();trades();if(S.tx&&S.top)holders()}
@@ -664,7 +684,7 @@ function impact(){
   const buy=side==='buy',pack=unlock&&l?l.v:raw/spot,q=quote(buy,buy?raw/eth:pack),paid=buy?raw:pack*spot,avg=buy?raw/q.out:q.out*eth/pack,cell=(t,v)=>`<div>${t}<b>${v}</b></div>`;
   $('impB').innerHTML=(buy?cell('You pay',usd(raw,2))+cell('You get about',nf(q.out)+' PACK'):cell('PACK sold',nf(pack))+cell('You get about',usd(q.out*eth,2)))+cell('PACK price moves',(q.move>=0?'+':'−')+nf(Math.abs(q.move)*100,1)+'%')+cell('Price after',px(q.end*eth))+cell('Average price',px(avg))+cell('Lost to fee and price move',nf(Math.max(0,buy?1-q.out*spot/raw:1-q.out*eth/paid)*100,1)+'%');
   const out=q.end<p.lo*.98||q.end>p.hi*1.02;
-  $('impS').textContent=`Calculated from the pool after its last trade, including its ${nf(p.f*100,2)}% fee. App and network fees come on top.${out?' This goes beyond the prices seen in the last 9 days, so treat it as a rough estimate.':''}`;
+  $('impF').textContent=nf(p.f*100,2)+'% ';$('impS').textContent=out?'This goes beyond the prices seen in the last 9 days, so treat it as a rough estimate.':'';
 }
 async function lock(){
   const pad=v=>v.toString(16).padStart(64,'0'),data='0x332f26d7'+T.slice(2).toLowerCase().padStart(64,'0')+pad(0)+pad(50);
@@ -686,7 +706,7 @@ function lockBox(){
   const m=Math.floor((l.t-Date.now())/6e4),left=m>=1440?`${Math.floor(m/1440)}d ${Math.floor(m%1440/60)}h`:m>=60?`${Math.floor(m/60)}h ${m%60}m`:m+'m';
   $('lock').classList.toggle('hit',m<7*1440);
   $('lockT').textContent=m>0?`${mil(l.v)} PACK can unlock in ${left}`:`${mil(l.v)} PACK can be withdrawn now`;
-  $('lockS').textContent=`${new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})} · ${nf(l.v/1e7,1)}% of supply${S.price?' · ≈ '+usd(l.v*S.price):''}`;
+  $('lockS').textContent=`${new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})} · ${nf(l.v/1e7,1)}% of supply`;
   $('lockB').innerHTML=a.map(l=>{const r=(S.top||[]).findIndex(x=>x.address.hash.toLowerCase()===l.owner);
     return `<div class="foot"><div>Unlock date<b>${esc(new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b></div><div>Share of supply<b>${nf(l.v/1e7,1)}%</b></div><div>Value now<b>${S.price?'≈ '+usd(l.v*S.price):'–'}</b></div><div>Pool liquidity<b>${S.dex?usd(S.dex.liquidity?.usd||0):'–'}</b></div><div>Label<b>${esc(l.name||'none')}</b></div><div>Owner${r>=0?', holder #'+(r+1):''}<b>${wal(l.owner)}</b></div></div>${l.steps?'<p class="sub">Released in steps, starting on this date.</p>':''}`}).join('')+'<p class="sub" style="margin-top:10px">The owner has to withdraw it: unlocking does not mean selling. The owner can also extend the lock.</p>';
 }
@@ -700,8 +720,13 @@ function state(){
   clearTimeout(xt);if(bad.length)xt=setTimeout(()=>run(Object.keys(err)),45000);$('status').className=bad.length?'bad':'';
   $('status').textContent=bad.length?'Not updated: '+bad.map(([k,m])=>`${k} (${m})`).join(', ')+'. Any figures shown from there are the last ones loaded.':wait.length?'Still loading: '+wait.join(', ')+'.':'All live sources loaded.';
   if(!wait.length||!/^Loading/.test($('stamp').textContent))$('stamp').textContent='Checked '+new Date().toLocaleTimeString('en-GB',{...TZ,hour:'2-digit',minute:'2-digit'})+(bad.length?` · ${bad.length} failed`:'');
-  if(err['GeckoTerminal charts'])for(const i of ['lineP','volP'])if(!$(i).firstChild)$(i).innerHTML='<p class="sub">Chart not loaded yet. Trying again shortly.</p>';
+  if(err['GeckoTerminal charts'])for(const i of ['lineP'])if(!$(i).firstChild)$(i).innerHTML='<p class="sub">Chart not loaded yet. Trying again shortly.</p>';
   if(!wait.length){for(const e of document.querySelectorAll('.big:empty,.pill:empty'))e.textContent='–';for(const e of document.querySelectorAll('tbody:empty'))e.innerHTML='<tr><td>Not loaded yet</tr>';for(const i of ['best','dig','impB','lockT'])if(!$(i).firstChild)$(i).textContent='Not loaded yet'}
+}
+for(const p of document.querySelectorAll('.info')){
+  const h=(p.closest('.pane')||p.closest('.card')).querySelector('h3')||p.closest('.panel').querySelector('h2'),b=document.createElement('button');
+  b.type='button';b.className='ib';b.textContent='i';b.setAttribute('aria-label','Explanation');b.setAttribute('aria-expanded',false);p.hidden=true;
+  h.append(b);(h.closest('.top')||(h.tagName==='H2'?p:h)).after(p);if(h.tagName==='H2')h.after(p);b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)};
 }
 const seg=(id,opts,cur,fn)=>{const e=$(id);e.innerHTML=opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
   e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;for(const o of e.children)o.setAttribute('aria-pressed',o===b);fn(b.dataset.v);draw()}};
