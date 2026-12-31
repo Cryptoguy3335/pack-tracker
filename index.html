@@ -95,7 +95,7 @@ details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;
 .r3{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:6px 0;font-size:15px}.r3>:nth-child(n+2){text-align:right}.r3 b{font:500 17px var(--num)}.r3.hd{color:var(--mute);font-size:13px}.r3 .down{color:var(--down)}.r3 small{display:block;color:var(--mute);font-size:13px}
 #lineK{flex-wrap:wrap;gap:2px 16px;font-size:13px;margin-top:4px}#lineK[hidden]{display:none}#lineK i{width:18px;height:0;border-radius:0;border-top:2px dashed var(--lime);vertical-align:4px}#lineK .b{color:var(--blue)}#lineK .s{color:var(--amber)}
 .strip{margin:0;padding-block:0!important}.strip[open]{padding-bottom:16px!important}.strip>summary{display:flex;align-items:center;gap:12px;list-style:none;padding:12px 0;min-height:64px}.strip>summary::-webkit-details-marker{display:none}
-.strip>summary h3{font-size:17px;color:var(--ink)}.strip>summary>div{flex:1}.strip>summary .sub{margin-top:3px}.strip .num{font:500 22px var(--num);color:var(--ink)}.strip .big{color:var(--ink)}#volF:empty{display:none}.strip .sub.up{color:var(--up)}.strip .sub.down{color:var(--down)}
+.strip>summary h3{font-size:17px;color:var(--ink)}.strip>summary>div{flex:1}.strip>summary .sub{margin-top:3px}.strip .num{font:500 22px var(--num);color:var(--ink)}.strip .big{color:var(--ink)}#volF:empty,#mcF:empty{display:none}#mcF{margin-top:4px}.strip .sub.up{color:var(--up)}.strip .sub.down{color:var(--down)}
 .strip>summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.strip[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 /* the same small picture for the same wallet, everywhere */
 .idn{width:18px;height:18px;border-radius:5px;margin-right:7px;vertical-align:-4px}.minis .idn{width:15px;height:15px;margin-right:5px;vertical-align:-3px}.minis .tr{width:22px;padding-inline:2px;margin-left:1px}@media(max-width:360px){.minis .idn{display:none}}
@@ -201,7 +201,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     </div>
     <div class="c5 stack">
       <div class="tiles">
-        <div class="tile"><div class="lab">Market cap</div><div class="big" id="mc"></div><span class="pill plain" id="mcD"></span></div>
+        <div class="tile"><div class="lab">Market cap</div><div class="big" id="mc"></div><span class="pill plain" id="mcD"></span><p class="sub" id="mcF" title="Market cap if all PACK were in circulation"></p></div>
         <div class="tile"><div class="lab">24h volume</div><div class="big" id="vol"></div><span class="pill plain" id="volD"></span></div>
         <div class="tile"><div class="lab">Liquidity</div><div class="big" id="liq"></div><span class="pill plain">in the pool</span></div>
         <div class="tile"><div class="lab">Holders</div><div class="big" id="holders2"></div><span class="pill plain" id="holders2D"></span></div>
@@ -489,7 +489,7 @@ async function market(){
   const j=await get('https://api.dexscreener.com/latest/dex/tokens/'+T);
   const p=(j.pairs||[]).find(p=>p.pairAddress.toLowerCase()===POOL);if(!p)throw Error('pair not found');
   S.dex=p;const v=+p.priceUsd,c=p.priceChange?.h24;S.price=v;
-  put('price',px(v));put('mc',usd(p.marketCap));put('liq',usd(p.liquidity?.usd||0));
+  put('price',px(v));put('mc',usd(p.marketCap));$('mcF').textContent=p.fdv?'FDV '+usd(p.fdv):'';put('liq',usd(p.liquidity?.usd||0));
   $('hp').innerHTML=`${px(v)}<small class="${c>0?'u':c<0?'d':''}">${c==null?'':(c>0?'+':c<0?'−':'')+nf(Math.abs(c),2)+'% 24h'}</small>`;
   for(const [id,n,f] of [['priceD',v,px],['mcD',p.marketCap,usd]])
     c==null?$(id).textContent='No 24h change reported':pill(id,n-n/(1+c/100),c,f);
@@ -593,7 +593,7 @@ function draw(){
   const cell=(t,v)=>`<div>${t}<b>${v}</b></div>`,rg=r=>dU(r[0].t)+' to '+dU(r.at(-1).t);
   if(b.length)$('volF').innerHTML=cell('Volume per day, '+rg(a),usd(avg(a)))+cell('Before, '+rg(b),usd(avg(b)));
   const h6=S.dex?.priceChange?.h6;
-  if(S.dex)$('lineF').innerHTML=cell('6h change',h6==null?'–':(h6>=0?'+':'−')+nf(Math.abs(h6),2)+'%')+cell('FDV',usd(S.dex.fdv));
+  if(S.dex)$('lineF').innerHTML=cell('6h change',h6==null?'–':(h6>=0?'+':'−')+nf(Math.abs(h6),2)+'%');
   daysDraw();
 }
 async function chain(){
