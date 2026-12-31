@@ -89,7 +89,7 @@ tbody tr:nth-child(odd){background:var(--row)}
 details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;padding:10px 0}
 /* My PACK and the lock: one line each, the rest opens on tap */
 .strips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
-.coh{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}.coh h3{margin:0;font-size:17px;color:var(--ink)}.coh .up{color:var(--up)}.coh .down{color:var(--down)}#coins{margin:0}#coins[hidden]{display:none}.coh>b{font:500 22px var(--num)}#coF input{flex:1 1 180px;margin:0;min-width:0}#coE:empty{display:none}.co{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--line);padding:12px 0;color:var(--ink)}.co>:nth-child(2){text-align:right}.co small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.co small.up{color:var(--up)}.co small.down{color:var(--down)}.co b{font:500 18px var(--num)}.co .ed{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.co .ed input{flex:1;min-width:0;margin:0}
+.tot{flex:none;max-width:55%;text-align:right}.tot b,.tot small{display:block}.tot small:empty{display:none}.coh{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}.coh h3{margin:0;font-size:17px;color:var(--ink)}.coh .up{color:var(--up)}.coh .down{color:var(--down)}#coins{margin:0}#coins[hidden]{display:none}.coh>b{font:500 22px var(--num)}#coF input{flex:1 1 180px;margin:0;min-width:0}#coE:empty{display:none}.co{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--line);padding:12px 0;color:var(--ink)}.co>:nth-child(2){text-align:right}.co small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.co small.up{color:var(--up)}.co small.down{color:var(--down)}.co b{font:500 18px var(--num)}.co .ed{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.co .ed input{flex:1;min-width:0;margin:0}
 #coR button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;margin:8px 0 0;height:auto;padding:10px 14px}#coR button span:nth-child(2){text-align:right}#coR small{display:block;color:var(--mute);font-size:13px;font-weight:400;overflow-wrap:anywhere}
 .blk{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:var(--ink)}#bigB{margin-top:0}.blk h4{margin:0 0 6px;font:500 16px var(--num)}.blk label{display:block;margin-top:10px;color:var(--mute)}.blk label[hidden]{display:none}.blk label input{width:130px;margin-left:8px}
 .r3{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:6px 0;font-size:15px}.r3>:nth-child(n+2){text-align:right}.r3 b{font:500 17px var(--num)}.r3.hd{color:var(--mute);font-size:13px}.r3 .down{color:var(--down)}.r3 small{display:block;color:var(--mute);font-size:13px}
@@ -173,7 +173,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
   <div class="grid">
     <div class="c12 strips">
-      <details class="card strip" id="mine"><summary><div><h3>My PACK</h3><p class="sub" id="myQS"></p></div><b class="num" id="myQ"></b></summary>
+      <details class="card strip" id="mine"><summary><div><h3>My PACK</h3><p class="sub" id="myQS"></p></div><span class="tot"><b class="num" id="myQ"></b><small class="sub" id="myQA"></small></span></summary>
         <label for="myN" class="sub" id="myNL" style="display:block;margin:10px 0 6px">Number of tokens</label>
         <div class="unit" id="myU"><input id="myN" inputmode="numeric" autocomplete="off" placeholder="0"><span>PACK</span></div>
         <div class="lab" style="margin-top:14px">Value now</div><div class="big" id="myV" style="margin-bottom:4px"></div>
@@ -450,6 +450,8 @@ function coVals(){
   coinl.forEach((c,i)=>{const w=(c.v||0)*(c.p||0),e=$('coL').children[i];t+=w;was+=c.ch==null?w:w/(1+c.ch/100);
     if(e){e.querySelector('.pr').textContent=c.no?`No price now, last ${px(c.p)}`:px(c.p)+(c.q?' · no trades in 24h':'');e.querySelector('.va').innerHTML=(c.v?`<b>${val2(w)}</b>`:'<small>No amount yet</small>')+chg(c.ch)}});
   const d=t-was,e=$('coS');e.className='sub';$('coQ').textContent=t?val2(t):'';
+  // Small total next to PACK, only when there are other coins with an amount.
+  $('myQA').textContent=t&&coinl.some(c=>c.v&&c.p)&&(v||!mine)?'All coins '+val2(t):'';
   if(!t)e.textContent=coinl.length?'Fill in how many you have':'Add the coins you own';
   else{e.classList.add(d<0?'down':'up');e.textContent=Math.abs(d)<.005?'No change in 24h':`${d<0?'▼ −':'▲ +'}${val2(Math.abs(d))} (${d<0?'−':'+'}${nf(Math.abs(d/was)*100,1)}%) in 24h`}
 }
