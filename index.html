@@ -129,7 +129,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 .flash{animation:flash 1.4s ease-out}
 @keyframes pulse{to{opacity:.45}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes flash{0%,25%{background:#3a4620}100%{background:transparent}}
 #pjF{margin:12px 0}#pjE{margin-bottom:12px}#pjF input{flex-basis:140px}#pjR:not(:empty){margin-bottom:14px}#pjB[hidden]{display:none}#pjL{margin:12px 0}
-.pj{border-top:1px solid var(--line);padding:4px 0 14px;color:var(--ink)}.pj:last-child{border-bottom:1px solid var(--line)}.pj .ph{display:grid;grid-template-columns:1fr auto 20px;gap:4px 12px;align-items:center;width:100%;height:auto;padding:10px 0 4px;background:none;border:0;border-radius:6px;text-align:left;color:inherit}.pj .ph:hover b{color:var(--lime)}.pj .ph svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2}.pj .ph[aria-expanded=true] svg{transform:rotate(180deg)}.pj .ph b{font:500 18px var(--num)}.pj .ph small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.pj .pr{text-align:right}.pj .up{color:var(--up)}.pj .down{color:var(--down)}.pj .nt{margin:2px 0 0;color:var(--mute);font-size:14px;font-style:italic;overflow-wrap:anywhere}
+.pj{border-top:1px solid var(--line);padding:4px 0 14px;color:var(--ink)}.pj:last-child{border-bottom:1px solid var(--line)}.pj .ph{display:grid;grid-template-columns:1fr auto 20px;gap:4px 12px;align-items:center;width:100%;height:auto;padding:10px 0 4px;background:none;border:0;border-radius:6px;text-align:left;color:inherit}.pj .ph:hover b{color:var(--lime)}.pj .ph svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2}.pj .ph[aria-expanded=true] svg{transform:rotate(180deg)}.pj .ph b{font:500 18px var(--num)}.pj .ph small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.pj .cp{display:inline-flex;align-items:center;gap:8px;min-height:40px;height:auto;margin:0 0 -6px;padding:0 12px 0 0;background:none;border:0;color:var(--mute);font-size:13px;text-align:left;overflow-wrap:anywhere}.pj .cp:hover{color:var(--lime)}.pj .cp svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.pj .cp span{user-select:text;-webkit-user-select:text}.pj .pr{text-align:right}.pj .up{color:var(--up)}.pj .down{color:var(--down)}.pj .nt{margin:2px 0 0;color:var(--mute);font-size:14px;font-style:italic;overflow-wrap:anywhere}
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin-top:10px;color:var(--mute);font-size:13px}.pg b{display:block;color:var(--ink);font-weight:400;font-size:15px}.p2>.pg{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}.p2 .sub{margin-top:10px}.pl,.pt{margin-top:14px;color:var(--mute);font-size:13px}.pl svg{display:block;width:100%;height:64px;margin:6px 0}.pl .lh{display:flex;justify-content:space-between;gap:8px}.pt div{display:flex;gap:2px;height:8px;margin-top:6px}.pt i{background:var(--buy);border-radius:4px}.pt i+i{background:var(--sell)}.rk h4{margin:16px 0 4px;font:500 16px var(--num)}.rk ul{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.rk li{padding:3px 0;color:var(--amber)}.rk li.bad{color:var(--down)}.rk .sub{margin-top:6px}.lks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lks a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}.lks a:hover{border-color:var(--lime)}.pj label{display:block;margin:14px 0 10px;color:var(--mute);font-size:14px}.pj .ni{display:block;box-sizing:border-box;width:100%;margin:6px 0 0}
 @media(max-width:350px){nav button{font-size:11px!important}.hp{font-size:13px;white-space:nowrap}.hp *{font-size:12px!important}.bar{gap:8px!important}#pjB button{padding:0 2px;font-size:13px}}
 @media(max-width:1000px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
@@ -167,11 +167,11 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
   <nav role="tablist" aria-label="Sections" id="tabs">
     <button role="tab" id="t-overview" aria-controls="p-overview"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>Overview</button>
-    <button role="tab" id="t-projects" aria-controls="p-projects"><svg viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.700.7-4.200 3.900 1.100 5.600L12 16.600l-5.100 2.800 1.100-5.600L3.800 9.900l5.700-.7z"/></svg>Projects</button>
     <button role="tab" id="t-holders" aria-controls="p-holders"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 5.2a3 3 0 0 1 0 5.6M18 14c2 .7 3 2.500 3 5"/></svg>Holders</button>
     <button role="tab" id="t-trace" aria-controls="p-trace"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500"/></svg>Trace</button>
     <button role="tab" id="t-trades" aria-controls="p-trades"><svg viewBox="0 0 24 24"><path d="M7 4v15M3.500 15.500 7 19l3.500-3.500M17 20V5M13.500 8.500 17 5l3.500 3.500"/></svg>Trades</button>
     <button role="tab" id="t-community" aria-controls="p-community"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.500 4v-4H4z"/></svg>Social</button>
+    <button role="tab" id="t-projects" aria-controls="p-projects"><svg viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.700.7-4.200 3.900 1.100 5.600L12 16.600l-5.100 2.800 1.100-5.600L3.800 9.900l5.700-.7z"/></svg>Projects</button>
   </nav>
 </header>
 <main>
@@ -579,9 +579,10 @@ function pjVals(){
       +`<div class="lks">${[[`https://dexscreener.com/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`,'DexScreener'],[d.site,'Website'],[d.x,'X']].filter(x=>x[0]).map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`).join('')}</div>`;
   }
 }
+const CPI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></svg>';
 function pjDraw(){
   const v=c=>{const d=pjD.get(pjK(c));return(pjs==='mc'?isBasic(c)?null:d?.mc||d?.fdv:pjs==='vol'?isBasic(c)?null:d?.vol:d?.ch)??-Infinity},l=[...projl].sort((a,b)=>v(b)-v(a)||0);
-  $('pjL').innerHTML=l.map((c,i)=>{const k=pjK(c),o=k===pjO;return`<div class="pj" data-k="${esc(k)}"><button type="button" class="ph" aria-expanded="${o}" aria-controls="pj${i}"><span><b>${esc(c.s)}</b><small>${esc(c.n)}${coNet(c)}</small></span><span class="pr"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><p class="nt"${c.note?'':' hidden'}>${esc(c.note||'')}</p><div class="p1"></div><div id="pj${i}"${o?'':' hidden'}><div class="p2"></div><label>My note<input class="ni" maxlength="200" autocomplete="off" placeholder="Why do you follow it?" value="${esc(c.note||'')}"></label><button type="button" class="rm">Remove</button></div></div>`}).join('');pjVals();
+  $('pjL').innerHTML=l.map((c,i)=>{const k=pjK(c),o=k===pjO;return`<div class="pj" data-k="${esc(k)}"><button type="button" class="ph" aria-expanded="${o}" aria-controls="pj${i}"><span><b>${esc(c.s)}</b><small>${esc(c.n)}${coNet(c)}</small></span><span class="pr"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${isBasic(c)?'':`<button type="button" class="cp" aria-label="Copy contract address of ${esc(c.s)}" title="Copy contract address"><span role="status">${esc(sh(c.a))}</span>${CPI}</button>`}<p class="nt"${c.note?'':' hidden'}>${esc(c.note||'')}</p><div class="p1"></div><div id="pj${i}"${o?'':' hidden'}><div class="p2"></div><label>My note<input class="ni" maxlength="200" autocomplete="off" placeholder="Why do you follow it?" value="${esc(c.note||'')}"></label><button type="button" class="rm">Remove</button></div></div>`}).join('');pjVals();
 }
 const FS={co:{n:0,l:[]},pj:{n:0,l:[]}};
 // One search for both lists: u is co (coins owned) or pj (projects followed).
@@ -978,6 +979,9 @@ $('pjR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {s,n,
 // A coin added while a round is still running waits for that round and then gets its own.
 async function pjNew(k){while(busy.Projects)await new Promise(r=>setTimeout(r,300));if(!pjD.has(k))await run(['Projects']);if(pjO===k)pjMore(k)}
 $('pjL').onclick=e=>{const b=e.target.closest('button'),r=b?.closest('.pj');if(!r)return;const k=r.dataset.k;
+  if(b.className==='cp'){const c=projl.find(c=>pjK(c)===k),t=b.firstChild;
+    navigator.clipboard.writeText(c.a).then(()=>{t.textContent='Copied ✓'},()=>{t.textContent=c.a;getSelection().selectAllChildren(t)});
+    clearTimeout(b.tm);b.tm=setTimeout(()=>{if(t.textContent==='Copied ✓')t.textContent=sh(c.a)},2500);return}
   if(b.className==='rm'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove'}},4000);return}
     projl=projl.filter(c=>pjK(c)!==k);pjD.delete(k);pjO='';store.set('proj',projl);$('pjE').textContent='Removed.';pjDraw();$('pjN').focus({preventScroll:true});return}
   pjO=pjO===k?'':k;for(const x of $('pjL').children){const o=x.dataset.k===pjO;x.querySelector('.ph').setAttribute('aria-expanded',o);x.querySelector('.p2').parentElement.hidden=!o}
@@ -1023,7 +1027,7 @@ addEventListener('storage',e=>{if(e.key==='pack.mine'&&!myw.length){mine=+store.
 $('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await run(Object.keys(jobs));b.disabled=false};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
 addEventListener('beforeprint',()=>{document.body.classList.add('all');draw()});addEventListener('afterprint',()=>{document.body.classList.remove('all');draw()});
-const TABS=['overview','projects','holders','trace','trades','community'],OLD={wallets:'holders',x:'community'};  // OLD: names in earlier links
+const TABS=['overview','holders','trace','trades','community','projects'],OLD={wallets:'holders',x:'community'};  // OLD: names in earlier links
 const LISTS=['top','fomo','watch','sold','profit'];let list=store.get('list','top');
 let soldD=store.get('soldD',7);if(![1,7,30].includes(soldD))soldD=7;
 function show(k){
