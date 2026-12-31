@@ -64,7 +64,7 @@ main{padding-block:24px 40px}
 .tip{position:absolute;pointer-events:none;background:#262c28;border:1px solid #49514b;border-radius:8px;padding:7px 10px;font-size:13px;white-space:nowrap;display:none;top:0}
 .foot{display:flex;flex-wrap:wrap;gap:8px 32px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mute)}
 .foot b{display:block;color:var(--ink);font:500 19px var(--num)}
-.key{display:flex;gap:16px;color:var(--mute);font-size:14px}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}#lists button{padding-inline:8px}@media(max-width:360px){#lists{gap:4px!important}#lists button{padding-inline:2px!important;font-size:12.5px}}
+.key{display:flex;gap:16px;color:var(--mute);font-size:14px}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}#lists button{padding-inline:8px;white-space:nowrap}@media(max-width:430px){#lists{gap:6px!important}#lists button{padding-inline:2px!important}}@media(max-width:360px){#lists{gap:4px!important}#lists button{font-size:12.5px}}
 .foot.in{border:0;margin:0;padding:0;gap:8px 22px}
 #dig{margin:10px -10px -8px;display:grid}
 #dig button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px;font-size:15px;line-height:1.4}
@@ -91,7 +91,7 @@ details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#000a}
 dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--mute);font-size:15px}dialog input{width:150px}
 .unit{position:relative}.unit input{width:100%;height:48px;font-size:18px;background:var(--bg);padding-right:66px}.unit span{position:absolute;right:14px;top:12px;color:var(--mute);pointer-events:none}
-#myF input{flex:1 1 180px;margin:0}#myL{outline:0}.lk{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.lk .row{margin:8px 0 0;gap:8px}#myR .up,#prsF .up{color:var(--up)}#myR .down,#prsF .down{color:var(--down)}#myN[readonly]{color:var(--mute)}@media(min-width:921px){.ph{display:none}}
+#myF input{flex:1 1 180px;margin:0}#myL{outline:0}.lk{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.lk .row{margin:8px 0 0;gap:8px}#myR .up,#prsF .up,#prfB .up{color:var(--up)}#myR .down,#prsF .down,#prfB .down{color:var(--down)}#myN[readonly]{color:var(--mute)}@media(min-width:921px){.ph{display:none}}
 /* wallet trace */
 #fTb td.w{min-width:100px}#fTb .tag{margin-left:0;display:block}@media(max-width:920px){#fTb td.w{min-width:0}#fTb .tag{display:inline;margin-left:6px}}
 #fIn{box-sizing:border-box;width:100%;margin-top:10px;padding:10px 14px;font:16px/1.5 inherit;font-family:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
@@ -203,6 +203,9 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="pane" id="l-sold" hidden><div class="top" style="margin-bottom:0"><h3>Top holders who sold</h3><div class="seg" id="soldD"></div></div><p class="sub" id="soldS"></p>
       <div class="scroll"><table class="cards" id="soldT" style="margin-top:8px"><thead><tr><th>Holder<th class="n">Sold (PACK)<th class="n">≈ USD<th class="n">Still holds<th>Last sale<th>Sold from</tr></thead><tbody id="soldB"></tbody></table></div>
       <p class="sub" style="margin-top:12px">Covers the 10 biggest wallets, your FOMO list and your watchlist. PACK that a holder first sent to another wallet and that was sold there counts too. That other wallet can belong to someone else.</p></div>
+      <div class="pane" id="l-profit" hidden><h3>Most profitable wallets</h3><p class="sub" id="prfS"></p>
+      <div class="scroll"><table class="cards" id="prfT" style="margin-top:8px"><thead><tr><th>#<th>Wallet<th class="n">Total profit<th class="n">On sales<th class="n">On what it holds<th class="n">Holds (PACK)<th>Last trade</tr></thead><tbody id="prfB"></tbody></table></div>
+      <p class="sub" style="margin-top:12px">Only wallets that bought most of their PACK themselves and still hold at least 500k. Wallets that sold nearly everything drop out. Estimate, with the ETH price of each day and without network fees. Profit in the past says little about the next trade.</p></div>
       <div class="pane" id="l-watch" hidden><h3>Watchlist</h3><p class="sub">Saved on this device only. Names also appear on the other tabs.</p>
       <table class="cards" style="margin-top:8px"><thead><tr><th>Wallet<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>Last 7 days<th></tr></thead><tbody id="wT"></tbody></table>
       <form class="row" id="wForm"><label>Address<input id="wAddr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" style="width:340px"></label><label>Name<input id="wName" maxlength="30" autocomplete="off" style="width:170px"></label><button>Add wallet</button></form>
@@ -336,14 +339,18 @@ async function myWallet(){
   try{await ledger(()=>{})}catch(e){if(!S.my)$('myE').textContent='The transactions could not be loaded yet. Trying again shortly.';throw e}
   myCalc();
 }
-function myCalc(){
-  if(!myw.length||!led?.W)return;
-  myLinks();const own=new Set(myw),r={v:0,c:0,real:0,sold:0,got:0,bal:0,miss:myw.filter(a=>!led.W.has(a))};
-  for(const e of myw.flatMap(a=>led.W.get(a)?.ev||[]).sort((x,y)=>x.t-y.t)){
-    if(e.o&&own.has(e.o))continue;
-    if(e.k==='buy'||e.k==='in'){r.v+=e.v;r.c+=e.u;if(e.k==='in')r.got+=e.v;continue}
+// v and c: PACK left and what it cost. real: result on sales. got: PACK that came in by transfer.
+function cost(ev){
+  const r={v:0,c:0,real:0,sold:0,got:0,bought:0};
+  for(const e of ev){
+    if(e.k==='buy'||e.k==='in'){r.v+=e.v;r.c+=e.u;r[e.k==='in'?'got':'bought']+=e.v;continue}
     const q=Math.min(e.v,r.v),c=r.v?r.c*q/r.v:0;r.v-=q;r.c-=c;if(e.k==='sell'){r.real+=e.u-c;r.sold+=e.v}
   }
+  return r;
+}
+function myCalc(){
+  if(!myw.length||!led?.W)return;
+  myLinks();const own=new Set(myw),r={...cost(myw.flatMap(a=>led.W.get(a)?.ev||[]).sort((x,y)=>x.t-y.t).filter(e=>!e.o||!own.has(e.o))),bal:0,miss:myw.filter(a=>!led.W.has(a))};
   for(const a of myw)r.bal+=Math.max(0,led.W.get(a)?.bal||0);
   S.my=r;mine=Math.floor(r.bal);$('myN').value=nf(mine);myBox();
   $('myE').textContent=r.miss.length?`${r.miss.map(sh).join(', ')} never held PACK. Is this the right address? In an app like FOMO your wallet can have another address than the one you sign in with.`:'';
@@ -683,7 +690,7 @@ function lockBox(){
   $('lockB').innerHTML=a.map(l=>{const r=(S.top||[]).findIndex(x=>x.address.hash.toLowerCase()===l.owner);
     return `<div class="foot"><div>Unlock date<b>${esc(new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b></div><div>Share of supply<b>${nf(l.v/1e7,1)}%</b></div><div>Value now<b>${S.price?'≈ '+usd(l.v*S.price):'–'}</b></div><div>Pool liquidity<b>${S.dex?usd(S.dex.liquidity?.usd||0):'–'}</b></div><div>Label<b>${esc(l.name||'none')}</b></div><div>Owner${r>=0?', holder #'+(r+1):''}<b>${wal(l.owner)}</b></div></div>${l.steps?'<p class="sub">Released in steps, starting on this date.</p>':''}`}).join('')+'<p class="sub" style="margin-top:10px">The owner has to withdraw it: unlocking does not mean selling. The owner can also extend the lock.</p>';
 }
-const jobs={DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
+const jobs={DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
 async function run(names){
   await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0;state()}));
 }
@@ -732,7 +739,7 @@ $('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await run
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
 addEventListener('beforeprint',()=>{document.body.classList.add('all');draw()});addEventListener('afterprint',()=>{document.body.classList.remove('all');draw()});
 const TABS=['overview','holders','trace','trades','community'],OLD={wallets:'holders',x:'community'};  // OLD: names in earlier links
-const LISTS=['top','fomo','watch','sold'];let list=store.get('list','top');
+const LISTS=['top','fomo','watch','sold','profit'];let list=store.get('list','top');
 let soldD=store.get('soldD',7);if(![1,7,30].includes(soldD))soldD=7;
 function show(k){
   list=LISTS.includes(k)?k:'top';store.set('list',list);
@@ -740,8 +747,9 @@ function show(k){
   for(const b of $('lists').children)b.setAttribute('aria-pressed',b.dataset.v===list);
   if(list==='fomo'&&document.body.dataset.tab==='holders'&&!S.linked?.by)run(['Linked wallets']);
   if(list==='sold'&&document.body.dataset.tab==='holders')run(['Holder sales']);
+  if(list==='profit'&&document.body.dataset.tab==='holders')run(['Top profit']);
 }
-seg('lists',[['top','Top 10'],['fomo','FOMO'],['watch','Watchlist'],['sold','Sold']],list,show);
+seg('lists',[['top','Top 10'],['fomo','FOMO'],['watch','Watch'],['sold','Sold'],['profit','Profit']],list,show);
 seg('soldD',[[1,'24h'],[7,'7 days'],[30,'30 days']],soldD,v=>{soldD=+v;store.set('soldD',soldD);soldDraw()});
 function go(t,focus){
   let l;[t,l]=t.split(':');t=OLD[t]||t;
@@ -792,7 +800,7 @@ const ledger=say=>ledRun??=ledLoad(say).finally(()=>ledRun=null);
 async function ledLoad(say){
   const m=await import('./ledger.mjs');
   if(!led){say('Loading all PACK transactions…');const d=await once('ledger.json');led={block:d.block,eth:d.eth,tx:m.unpack(d),rpc:m.rpc};
-    m.ethPrices(1).then(e=>{Object.assign(led.eth,e);index();if(tr)traceDraw();myCalc();soldDraw();pressDraw()}).catch(()=>{})}
+    m.ethPrices(1).then(e=>{Object.assign(led.eth,e);index();if(tr)traceDraw();myCalc();soldDraw();profitDraw();pressDraw()}).catch(()=>{})}
   if(Date.now()-(led.at||0)>6e4){
     const to=await m.latest();if(to>led.block){const seen=new Set(led.tx.slice(-3000).map(g=>g.h));led.tx.push(...(await m.read(led.block+1,to,p=>p<1&&say(`Reading the newest blocks… ${nf(p*100)}%`))).filter(g=>!seen.has(g.h)));led.block=to}
     led.at=Date.now();index();
@@ -876,6 +884,21 @@ function soldDraw(){
   const l=sales(Date.now()-soldD*DAY),v=l.reduce((s,h)=>s+h.v,0),u=l.reduce((s,h)=>s+h.u,0),per=soldD===1?'24 hours':soldD+' days';
   $('soldS').textContent=l.length?`${l.length} top holder${l.length>1?'s':''} sold ${mil(v)} PACK in the last ${per}, for about ${usd(u)}.`:`No top holder sold in the last ${per}.`;$('soldT').hidden=!l.length;
   $('soldB').innerHTML=l.map(h=>`<tr><td class="m">${wal(h.a)}<span class="tag"${known(h.a)?' style="margin:0"':''}>${[fomo.some(w=>w.a===h.a)&&'FOMO',h.top?'top 10':!known(h.a)&&'was top 10'].filter(Boolean).join(', ')}</span><td class="n v">${nf(h.v)}<td class="n" data-l="≈">${usd(h.u)}<td class="n" data-l="Still holds">${nf(Math.max(0,led.W.get(h.a).bal))}<td data-l="Last sale">${when(h.t)}<td class="w">${[...h.by].map(([a,b])=>(a===h.a?'Own wallet':`Via ${wal(a)}`)+(h.by.size>1?` ${mil(b.v)}`:'')+` · ${b.n} sale${b.n>1?'s':''}`).join('<br>')}</tr>`).join('');
+}
+// The five wallets with the most profit on PACK that still hold some. pack-alerts uses the same rules.
+async function profit(){
+  if(document.body.dataset.tab!=='holders'||list!=='profit')return;
+  if(!led?.W){$('prfT').hidden=true;$('prfS').textContent='Loading all PACK transactions…'}
+  try{await ledger(()=>{})}catch(e){if(!led?.W)$('prfS').textContent='The transactions could not be loaded yet. Trying again shortly.';throw e}
+  profitDraw();
+}
+function profitDraw(){
+  if(!led?.W||!S.price||list!=='profit')return;
+  const l=[];for(const [a,w] of led.W){if(w.bal<5e5||SKIP.has(a)||isHub(a))continue;const r=cost(w.ev);if(r.bought<=r.got)continue;const open=r.v*S.price-r.c;if(r.real+open>=1)l.push({a,...r,open,tot:r.real+open,bal:w.bal,last:w.ev.filter(e=>e.k==='buy'||e.k==='sell').at(-1)})}
+  l.sort((x,y)=>y.tot-x.tot);l.splice(5);
+  const wk=l.flatMap(x=>led.W.get(x.a).ev).filter(e=>e.t>=Date.now()-7*DAY),sum=k=>wk.filter(e=>e.k===k).reduce((s,e)=>s+e.v,0),b=sum('buy'),z=sum('sell'),sg=n=>`<span class="${n<0?'down':'up'}">${n<0?'−':'+'}${usd(Math.abs(n))}</span>`;
+  $('prfS').textContent=l.length?`These ${l.length} made the most on PACK and still hold some. Last 7 days: ${b>=1?mil(b)+' bought':'nothing bought'}, ${z>=1?mil(z)+' sold':'nothing sold'}.`:'No wallet with a profit right now.';$('prfT').hidden=!l.length;
+  $('prfB').innerHTML=l.map((x,i)=>`<tr><td class="r">${i+1}<td class="m">${wal(x.a)}<td class="n v">${sg(x.tot)}<td class="n" data-l="On sales">${sg(x.real)}<td class="n" data-l="On what it holds">${sg(x.open)}<td class="n" data-l="Holds">${nf(x.bal)}<td class="w" data-l="Last trade">${x.last.k==='buy'?'Bought':'Sold'} ${mil(x.last.v)} for ${usd(x.last.u)}, ${when(x.last.t)}</tr>`).join('');
 }
 async function trace(raw){
   const q=raw.trim().toLowerCase(),hash=q.match(/0x[0-9a-f]{64}(?![0-9a-f])/)?.[0];let a=q.match(/0x[0-9a-f]{40}(?![0-9a-f])/)?.[0],note='';const say=(t,bad)=>{$('trMsg').textContent=t;$('trMsg').classList.toggle('bad',!!bad)};
