@@ -89,8 +89,8 @@ tbody tr:nth-child(odd){background:var(--row)}
 details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;padding:10px 0}
 /* My PACK and the lock: one line each, the rest opens on tap */
 .strips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
-.tot{flex:none;max-width:55%;text-align:right}.tot b,.tot small{display:block}.tot small:empty{display:none}.coh{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}.coh h3{margin:0;font-size:17px;color:var(--ink)}.coh .up{color:var(--up)}.coh .down{color:var(--down)}#coins{margin:0}#coins[hidden]{display:none}.coh>b{font:500 22px var(--num)}#coF input{flex:1 1 180px;margin:0;min-width:0}#coE:empty{display:none}.co{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--line);padding:12px 0;color:var(--ink)}.co>:nth-child(2){text-align:right}.co small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.co small.up{color:var(--up)}.co small.down{color:var(--down)}.co b{font:500 18px var(--num)}.co .ed{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.co .ed input{flex:1;min-width:0;margin:0}
-#coR button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;margin:8px 0 0;height:auto;padding:10px 14px}#coR button span:nth-child(2){text-align:right}#coR small{display:block;color:var(--mute);font-size:13px;font-weight:400;overflow-wrap:anywhere}
+.tot{flex:none;max-width:55%;text-align:right}.tot b,.tot small{display:block}.tot small:empty{display:none}.coh{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}.coh h3{margin:0;font-size:17px;color:var(--ink)}.coh .up{color:var(--up)}.coh .down{color:var(--down)}#coins{margin:0}#coins[hidden]{display:none}.coh>b{font:500 22px var(--num)}#coF input,#pjF input{flex:1 1 180px;margin:0;min-width:0}#coE:empty,#pjE:empty{display:none}.co{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--line);padding:12px 0;color:var(--ink)}.co>:nth-child(2){text-align:right}.co small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.co small.up{color:var(--up)}.co small.down{color:var(--down)}.co b{font:500 18px var(--num)}.co .ed{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.co .ed input{flex:1;min-width:0;margin:0}
+#coR button,#pjR button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;margin:8px 0 0;height:auto;padding:10px 14px}#coR button span:nth-child(2),#pjR button span:nth-child(2){text-align:right}#coR small,#pjR small{display:block;color:var(--mute);font-size:13px;font-weight:400;overflow-wrap:anywhere}
 .blk{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:var(--ink)}#bigB{margin-top:0}.blk h4{margin:0 0 6px;font:500 16px var(--num)}.blk label{display:block;margin-top:10px;color:var(--mute)}.blk label[hidden]{display:none}.blk label input{width:130px;margin-left:8px}
 .r3{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:6px 0;font-size:15px}.r3>:nth-child(n+2){text-align:right}.r3 b{font:500 17px var(--num)}.r3.hd{color:var(--mute);font-size:13px}.r3 .down{color:var(--down)}.r3 small{display:block;color:var(--mute);font-size:13px}
 #lineK{flex-wrap:wrap;gap:2px 16px;font-size:13px;margin-top:4px}#lineK[hidden]{display:none}#lineK i{width:18px;height:0;border-radius:0;border-top:2px dashed var(--lime);vertical-align:4px}#lineK .b{color:var(--blue)}#lineK .s{color:var(--amber)}
@@ -128,6 +128,10 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 .pill:empty{background:none;padding:0}.pill:empty::before{height:20px;width:8em}#dig:empty::before,#best:empty::before,.plot:empty::before{height:170px;width:100%}#impB:empty::before{height:48px;width:100%}#dig:empty{margin-inline:0}tbody:empty::before,#dig:empty::before{background:repeating-linear-gradient(#262c28 0 16px,transparent 16px 34px);border-radius:0}tbody:empty::before{height:118px;width:min(560px,70vw);margin-top:12px}#dig:empty::before{height:118px}
 .flash{animation:flash 1.4s ease-out}
 @keyframes pulse{to{opacity:.45}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes flash{0%,25%{background:#3a4620}100%{background:transparent}}
+#pjF{margin:12px 0}#pjE{margin-bottom:12px}#pjF input{flex-basis:140px}#pjR:not(:empty){margin-bottom:14px}#pjB[hidden]{display:none}#pjL{margin:12px 0}
+.pj{border-top:1px solid var(--line);padding:4px 0 14px;color:var(--ink)}.pj:last-child{border-bottom:1px solid var(--line)}.pj .ph{display:grid;grid-template-columns:1fr auto 20px;gap:4px 12px;align-items:center;width:100%;height:auto;padding:10px 0 4px;background:none;border:0;border-radius:6px;text-align:left;color:inherit}.pj .ph:hover b{color:var(--lime)}.pj .ph svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2}.pj .ph[aria-expanded=true] svg{transform:rotate(180deg)}.pj .ph b{font:500 18px var(--num)}.pj .ph small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.pj .pr{text-align:right}.pj .up{color:var(--up)}.pj .down{color:var(--down)}.pj .nt{margin:2px 0 0;color:var(--mute);font-size:14px;font-style:italic;overflow-wrap:anywhere}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;margin-top:10px;color:var(--mute);font-size:13px}.pg b{display:block;color:var(--ink);font-weight:400;font-size:15px}.p2>.pg{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}.p2 .sub{margin-top:10px}.pl,.pt{margin-top:14px;color:var(--mute);font-size:13px}.pl svg{display:block;width:100%;height:64px;margin:6px 0}.pl .lh{display:flex;justify-content:space-between;gap:8px}.pt div{display:flex;gap:2px;height:8px;margin-top:6px}.pt i{background:var(--buy);border-radius:4px}.pt i+i{background:var(--sell)}.rk h4{margin:16px 0 4px;font:500 16px var(--num)}.rk ul{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.rk li{padding:3px 0;color:var(--amber)}.rk li.bad{color:var(--down)}.rk .sub{margin-top:6px}.lks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.lks a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px}.lks a:hover{border-color:var(--lime)}.pj label{display:block;margin:14px 0 10px;color:var(--mute);font-size:14px}.pj .ni{display:block;box-sizing:border-box;width:100%;margin:6px 0 0}
+@media(max-width:350px){nav button{font-size:11px!important}.hp{font-size:13px;white-space:nowrap}.hp *{font-size:12px!important}.bar{gap:8px!important}#pjB button{padding:0 2px;font-size:13px}}
 @media(max-width:1000px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
 @media(max-width:920px){
   main{padding-block:14px calc(96px + env(safe-area-inset-bottom,0px))}
@@ -163,10 +167,11 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
   <nav role="tablist" aria-label="Sections" id="tabs">
     <button role="tab" id="t-overview" aria-controls="p-overview"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>Overview</button>
+    <button role="tab" id="t-projects" aria-controls="p-projects"><svg viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.700.7-4.200 3.900 1.100 5.600L12 16.600l-5.100 2.800 1.100-5.600L3.800 9.900l5.700-.7z"/></svg>Projects</button>
     <button role="tab" id="t-holders" aria-controls="p-holders"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 5.2a3 3 0 0 1 0 5.6M18 14c2 .7 3 2.500 3 5"/></svg>Holders</button>
     <button role="tab" id="t-trace" aria-controls="p-trace"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500"/></svg>Trace</button>
     <button role="tab" id="t-trades" aria-controls="p-trades"><svg viewBox="0 0 24 24"><path d="M7 4v15M3.500 15.500 7 19l3.500-3.500M17 20V5M13.500 8.500 17 5l3.500 3.500"/></svg>Trades</button>
-    <button role="tab" id="t-community" aria-controls="p-community"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.500 4v-4H4z"/></svg>Community</button>
+    <button role="tab" id="t-community" aria-controls="p-community"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.500 4v-4H4z"/></svg>Social</button>
   </nav>
 </header>
 <main>
@@ -211,6 +216,16 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="card c12"><div class="top" style="margin-bottom:4px"><h3>Bought and sold per day</h3><div class="key"><span><i style="background:var(--buy)"></i>Bought</span><span><i style="background:var(--sell)"></i>Sold</span></div></div><p class="sub" id="prsS">Last 30 days</p><p class="sub info">Per UTC day. Green is what was bought, red what was sold; together they are the volume of that day. The lighter bar is today, still in progress. The volume figures below come from GeckoTerminal and can differ slightly.</p><div class="plot" id="prsP"></div><div class="foot" id="prsF" hidden></div><div class="foot" id="volF"></div>
       <details><summary>Show daily figures</summary><table class="cards"><thead><tr><th>Day (UTC)<th class="n">Close<th class="n">Market cap<th class="n">Bought<th class="n">Sold<th class="n">Difference<th class="n">Volume</tr></thead><tbody id="days"></tbody></table></details></div>
   </div>
+</section>
+
+<section class="panel" id="p-projects" role="tabpanel" aria-labelledby="t-projects" hidden>
+  <h2>Projects</h2>
+  <div class="card" id="pjC"><h3>Projects I follow</h3><p class="sub" id="pjS"></p>
+    <form class="row" id="pjF"><input id="pjN" aria-label="Coin name or contract address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Add coin or address"><button class="go">Search</button></form>
+    <p class="sub" id="pjE" role="status"></p><div id="pjR"></div>
+    <div class="seg fit" id="pjB" role="group" aria-label="Sort by" hidden></div>
+    <div id="pjL"></div>
+    <p class="sub">Figures from DexScreener and GeckoTerminal, risk check from RugCheck and GoPlus. Your list and notes stay on this device; only the coin itself is looked up there.</p></div>
 </section>
 
 <section class="panel" id="p-holders" role="tabpanel" aria-labelledby="t-holders" hidden>
@@ -265,7 +280,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 </section>
 
 <section class="panel" id="p-community" role="tabpanel" aria-labelledby="t-community" hidden>
-  <h2>Community</h2>
+  <h2>Social</h2>
   <div class="grid">
     <div class="card c4"><div class="lab">Posts on X in the last 24h</div><div class="big" id="posts" style="font-size:52px"></div><span class="pill" id="postsD"></span><p class="sub" id="postsS" style="font-size:15px;margin-top:12px;white-space:pre-line"></p></div>
     <div class="card c8" id="best"></div>
@@ -463,18 +478,124 @@ function coVals(){
 function coDraw(){
   $('coL').innerHTML=coinl.map((c,i)=>`<div class="co"><div><b>${esc(c.s)}</b><small>${esc(c.n)}${coNet(c)}</small><small class="pr"></small></div><div class="va"></div><div class="ed"><input data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="Number of ${esc(c.s)}" placeholder="How many do you have?" value="${amt(c.v)}"><button type="button" data-x="${i}" aria-label="Remove ${esc(c.s)}">Remove</button></div></div>`).join('');coVals();
 }
-let coHits=[],coT=0;
-async function coFind(q){
-  const n=++coT,addr=/^(0x[0-9a-f]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/i.test(q),e=$('coE');$('coR').innerHTML='';e.textContent='Searching…';coHits=[];
+// Projects the visitor follows, apart from PACK and apart from the coins they own.
+// projl keeps the coin, a note and the price when it was added; the figures live in pjD and are read again each visit.
+let projl=store.get('proj',[]),pjs=store.get('pjs','ch'),pjO='';const pjD=new Map,pjK=c=>coKey(c.c,c.a),PJMAX=30;
+if(!['ch','mc','vol'].includes(pjs))pjs='ch';
+const isBasic=c=>BASIC.some(b=>b[3]===c.a),fin=v=>v==null||v===''||!Number.isFinite(+v)?null:+v,big$=v=>v==null?'–':v>=1e12?'$'+nf(v/1e12,1)+'T':v>=1e9?'$'+nf(v/1e9,1)+'B':v>=1e6?'$'+nf(v/1e6,1)+'M':v>=1e3?'$'+nf(v/1e3)+'k':'$'+nf(v),many$=(n,w)=>`${nf(n)} ${w}${n===1?'':'s'}`;
+const web=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch{return''}};
+// All pools of one coin: the largest gives the price, volume and trades are added up.
+async function pjRead(c){
+  const l=(await get(`${DS}token-pairs/v1/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`)||[]).filter(p=>p.priceUsd>0&&coKey(p.chainId,p.baseToken.address)===pjK(c)).sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0)),p=l[0];if(!p)return null;
+  const sum=f=>l.reduce((s,x)=>s+(+f(x)||0),0),i=l.find(x=>x.info)?.info||{},st=l.map(x=>x.pairCreatedAt).filter(Boolean);
+  return{p:+p.priceUsd,ch:fin(p.priceChange?.h24),h1:fin(p.priceChange?.h1),h6:fin(p.priceChange?.h6),mc:fin(p.marketCap),fdv:fin(p.fdv),vol:sum(x=>x.volume?.h24),liq:sum(x=>x.liquidity?.usd),b:sum(x=>x.txns?.h24?.buys),s:sum(x=>x.txns?.h24?.sells),t0:st.length?Math.min(...st):null,pool:p.pairAddress,pools:l.map(x=>x.pairAddress.toLowerCase()),site:web(i.websites?.[0]?.url),x:web(i.socials?.find(s=>s.type==='twitter')?.url)};
+}
+// Quiet coins that DexScreener leaves out.
+async function pjGecko(c){
+  const r=await get(`${GN}networks/${encodeURIComponent(NET[c.c]||c.c)}/tokens/${encodeURIComponent(c.a)}?include=top_pools`),t=r.data?.attributes,l=(r.included||[]).map(x=>x.attributes),p=l[0];if(!(t?.price_usd>0))return null;
+  const st=l.map(x=>Date.parse(x.pool_created_at)).filter(Boolean),pc=p?.price_change_percentage||{},tx=p?.transactions?.h24;
+  return{p:+t.price_usd,ch:fin(pc.h24),h1:fin(pc.h1),h6:fin(pc.h6),mc:fin(t.market_cap_usd),fdv:fin(t.fdv_usd),vol:fin(t.volume_usd?.h24),liq:fin(t.total_reserve_in_usd),b:fin(tx?.buys),s:fin(tx?.sells),t0:st.length?Math.min(...st):null,pool:p?.address,pools:l.map(x=>x.address.toLowerCase()),site:'',x:''};
+}
+let pjAt=0;
+async function projects(){
+  if(document.body.dataset.tab!=='projects'||!projl.length)return;
+  const first=!pjD.size,todo=[...projl],miss=[];let bad=null;
+  const put=(c,d)=>{const k=pjK(c),o=pjD.get(k);pjD.set(k,d?{...d,risk:o?.risk,line:o?.line}:{...o,no:true});if(d&&!(c.p0>0)){c.p0=d.p;c.at=Date.now()}};
+  await Promise.all(Array.from({length:6},async()=>{for(let c;c=todo.shift();)try{const d=await pjRead(c);if(d)put(c,d);else miss.push(c)}catch(e){bad=e}}));
+  for(const c of miss)try{put(c,await pjGecko(c))}catch(e){if(/404/.test(e.message))put(c,null);else bad=e}
+  store.set('proj',projl);pjAt=Date.now();if(first&&!$('pjL').contains(document.activeElement))pjDraw();else pjVals();
+  if(pjO)pjMore(pjO);if(bad)throw bad;
+}
+// Risk check of an opened coin. Same sources and limits as the check in Altcoin Radar.
+const GP={ethereum:1,robinhood:4663,base:8453,bsc:56,arbitrum:42161,polygon:137,avalanche:43114,optimism:10,unichain:130,linea:59144,sonic:146,berachain:80094,monad:143};
+async function pjRisk(c,d){
+  const flag=v=>v==='1'?1:v==='0'?0:null;let s;
+  if(c.c==='solana'){
+    const r=await get(`https://api.rugcheck.xyz/v1/tokens/${encodeURIComponent(c.a)}/report`);if(!r.token)throw Error('no report');
+    const kn=r.knownAccounts||{},skip=o=>/AMM|LOCKER|CLOB/i.test(kn[o]?.type||''),top=(r.topHolders||[]).filter(h=>!skip(h.owner)&&!skip(h.address)).slice(0,10),sup=fin(r.token.supply),cr=r.creator&&sup?(fin(r.creatorBalance)||0)/sup*100:null;
+    s={mint:+!!r.token.mintAuthority,block:+!!r.token.freezeAuthority,lock:fin((r.markets||[]).find(m=>m.pubkey===d.pool)?.lp?.lpLockedPct),top:top.length?top.reduce((t,h)=>t+h.pct,0):null,cr:cr>100?null:cr,rug:!!r.rugged,n:r.totalHolders>0?r.totalHolders:null,tax:fin(r.transferFee?.pct)};
+  }else{
+    const g=await get(`https://api.gopluslabs.io/api/v1/token_security/${GP[c.c]}?contract_addresses=${encodeURIComponent(c.a)}`),r=Object.values(g.result||{})[0];if(!r||!Object.keys(r).length)throw Error('no result');
+    const none=/^0x0*(dead)?$/i,top=(r.holders||[]).filter(x=>!x.is_contract&&!x.is_locked&&!none.test(x.address)&&!d.pools.includes(x.address.toLowerCase())).slice(0,10),tax=fin(r.sell_tax),lock=(r.lp_holders||[]).filter(x=>x.is_locked===1).reduce((t,x)=>t+x.percent*100,0);
+    // Without an owner nobody can use these switches any more.
+    const free=none.test(r.owner_address||'')&&r.hidden_owner!=='1'&&r.can_take_back_ownership!=='1',own=v=>free?0:flag(v);
+    s={mint:flag(r.is_mintable),block:[r.is_honeypot,r.cannot_sell_all].includes('1')||tax>.3?1:flag(r.is_honeypot),pause:own(r.transfer_pausable),lock:lock||null,top:top.length?top.reduce((t,x)=>t+x.percent*100,0):null,cr:fin(r.creator_percent)==null?null:r.creator_percent*100,n:fin(r.holder_count)||null,tax:tax==null?null:tax*100,open:flag(r.is_open_source),hidden:flag(r.hidden_owner),mod:own(r.slippage_modifiable),black:own(r.is_blacklisted)};
+  }
+  const l=[],add=(k,t)=>l.push([k,t]);
+  if(s.rug)add('bad','Marked as a scam by RugCheck');
+  add(...(s.block===1?['bad',c.c==='solana'?'Wallets can be frozen':'Selling can be blocked']:s.block===0?['ok','selling is not blocked']:['unk','whether selling can be blocked']));
+  if(s.open===0)add('bad','The code of this coin is not public');
+  if(s.pause===1)add('warn','The owner can pause trading');
+  if(s.tax>=1)add(s.tax>10?'bad':'warn',`Selling costs ${nf(s.tax,1).replace('.0','')}% extra`);else if(s.tax!=null)add('ok','no selling fee');
+  if(s.mod===1)add('warn','The owner can change the selling fee');
+  if(s.black===1)add('warn','The owner can block single wallets');
+  if(s.hidden===1)add('warn','The contract has a hidden owner');
+  add(...(s.mint===1?['warn','New tokens can still be created']:s.mint===0?['ok','no new tokens can be created']:['unk','whether new tokens can be created']));
+  add(...(s.lock==null?['unk','locked liquidity']:s.lock>=80?['ok',`${nf(s.lock)}% of the liquidity is locked`]:['warn',s.lock<1?'Almost none of the liquidity is locked':`Only ${nf(s.lock)}% of the liquidity is locked`]));
+  add(...(s.top==null?['unk','largest wallets']:s.top>80?['bad',`The 10 largest wallets own ${nf(s.top)}%`]:s.top>30?['warn',`The 10 largest wallets own ${nf(s.top)}%`]:['ok',`the 10 largest wallets own ${nf(s.top)}%`]));
+  add(...(s.cr==null?['unk','creator’s share']:s.cr>=10?['warn',`The creator owns ${nf(s.cr)}%`]:['ok',`the creator owns ${s.cr<.1?'almost nothing':nf(s.cr,1)+'%'}`]));
+  if(s.n!=null)add(s.n<200?'warn':'ok',s.n<200?`Only ${many$(s.n,'holder')}`:`${nf(s.n)} holders`);
+  return l;
+}
+async function pjLine(c,d){
+  const r=await get(`${GN}networks/${encodeURIComponent(NET[c.c]||c.c)}/pools/${encodeURIComponent(d.pool)}/ohlcv/hour?aggregate=4&limit=43&currency=usd&token=${encodeURIComponent(c.a)}`),from=Date.now()-7*864e5;
+  return(r.data?.attributes?.ohlcv_list||[]).filter(x=>x[0]*1000>=from-144e5&&x[4]>0).map(x=>[x[0]*1000,x[4]]).reverse();
+}
+// Line and risk check only load for the coin that is open: the source of the line refuses many requests at once.
+function pjMore(k){
+  const c=projl.find(c=>pjK(c)===k),d=pjD.get(k);if(!c||!d?.p)return;
+  const load=(n,f,ms)=>{const o=d[n];if(o&&(o.busy||Date.now()-o.at<(o.err?20e3:ms)))return;const w=d[n]={...o,busy:1,at:Date.now()};
+    f(c,d).then(v=>({v,at:Date.now()}),()=>({v:w.v,err:1,at:Date.now()})).then(v=>{const e=pjD.get(k);if(e){e[n]=v;pjVals()}})};
+  if(d.pool)load('line',pjLine,18e5);if(!isBasic(c)&&(c.c==='solana'||GP[c.c]))load('risk',pjRisk,36e5);pjVals();
+}
+const chT=(v,d=1)=>v==null?'–':!+v?'0%':`<span class="${v<0?'down':'up'}">${v<0?'▼ −':'▲ +'}${nf(Math.abs(v),Math.abs(v)>=100?0:d)}%</span>`,pjG=l=>`<div class="pg">${l.map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>`;
+function pjSpark(d){
+  const L=d.line;if(!d.pool)return'';if(!L?.v)return`<p class="sub">${L?.err?'The price line could not be loaded now. Refresh in a minute to try again.':'Loading the price line…'}</p>`;
+  const l=[...L.v,[Date.now(),d.p]];if(l.length<4)return'<p class="sub">Too few trades in the last 7 days for a price line.</p>';
+  const v=l.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),a=l[0][0],z=l.at(-1)[0],X=t=>3+294*(t-a)/(z-a||1),Y=p=>hi===lo?32:58-52*(p-lo)/(hi-lo),c=(v.at(-1)/v[0]-1)*100,n=Math.max(1,Math.round((z-a)/864e5));
+  return`<div class="pl"><div>Price, last ${n===1?'day':n+' days'} ${chT(c)}</div><svg viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Price line of the last ${n} days, from ${px(v[0])} to ${px(v.at(-1))}"><path d="M${l.map(x=>X(x[0]).toFixed(1)+' '+Y(x[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--${c<0?'down':'up'})" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="lh"><span>Low ${px(lo)}</span><span>High ${px(hi)}</span></div></div>`;
+}
+function pjRiskT(c,d){
+  if(isBasic(c))return'';const R=d.risk,h='<h4>Risk check</h4>';if(c.c!=='solana'&&!GP[c.c])return h+'<p class="sub">Not available for this network.</p>';
+  if(!R?.v)return h+`<p class="sub">${R?.err?'The risk check could not be loaded now. Refresh in a minute to try again.':'Checking…'}</p>`;
+  const l=[...R.v],sm=d.liq!=null&&d.liq<75e3;if(d.liq!=null)l.push(d.liq<1e4?['bad',`Almost no money in the pools: ${big$(d.liq)}`]:sm?['warn',`Little money in the pools: ${big$(d.liq)}`]:['ok',`${big$(d.liq)} in the pools`]);
+  const g=k=>l.filter(x=>x[0]===k).map(x=>x[1]),w=[...g('bad').map(t=>`<li class="bad">✕ ${t}</li>`),...g('warn').map(t=>`<li>⚠ ${t}</li>`)];
+  return h+(w.length?`<ul>${w.join('')}</ul>`:'<p class="sub">No known dangers found. That is no guarantee.</p>')+(g('ok').length?`<p class="sub">Fine: ${g('ok').join(', ')}.</p>`:'')+(g('unk').length?`<p class="sub">Unknown: ${g('unk').join(', ')}.</p>`:'');
+}
+// Figures only, so a note being typed stays put when prices refresh.
+function pjVals(){
+  const D=projl.map(c=>pjD.get(pjK(c))),up=D.filter(d=>d?.ch>0).length,dn=D.filter(d=>d?.ch<0).length;
+  $('pjS').textContent=projl.length?`${many$(projl.length,'coin')}${D.some(d=>d?.p)?` · ${up} up, ${dn} down in 24h`:''}`:'Add coins you want to keep an eye on. They do not count as yours.';$('pjB').hidden=projl.length<2;
+  for(const e of $('pjL').children){
+    const c=projl.find(c=>pjK(c)===e.dataset.k),d=pjD.get(e.dataset.k),b=isBasic(c),q=s=>e.querySelector(s);if(!c)continue;
+    q('.pr').innerHTML=d?.p?`<b>${px(d.p)}</b><small>${d.no?'last known price':chT(d.ch,2)}</small>`:`<small>${d?.no?'No price found':err.Projects?'Not loaded':'Loading…'}</small>`;
+    if(!d?.p){q('.p1').innerHTML=q('.p2').innerHTML='';continue}
+    q('.p1').innerHTML=b?'':pjG([d.mc||!d.fdv?['Market cap',big$(d.mc||null)]:['FDV',big$(d.fdv)],['24h volume',big$(d.vol)],['In pools',big$(d.liq)]]);
+    if(pjO!==e.dataset.k)continue;
+    const cap=d.mc||d.fdv,age=d.t0?(Date.now()-d.t0)/864e5:null,n=(d.b||0)+(d.s||0),since=c.p0>0?(d.p/c.p0-1)*100:null;
+    q('.p2').innerHTML=pjG([['1 hour',chT(d.h1)],['6 hours',chT(d.h6)],['Since added',since!=null&&Math.abs(since)<.05?'0%':chT(since)],...(b?[]:[d.mc||!d.fdv?['FDV',big$(d.fdv)]:['Market cap','unknown'],['Age',age==null?'–':age<1?'today':age<60?many$(Math.floor(age),'day'):age<730?many$(Math.floor(age/30.4),'month'):many$(Math.floor(age/365.25),'year')],['Pools / cap',cap&&d.liq!=null?(d.liq/cap*100<1?'< 1':nf(d.liq/cap*100))+'%':'–']])])
+      +(c.at?`<p class="sub">Added ${when(c.at)} at ${px(c.p0)}.${b?` The price comes from ${esc(c.s)} on another network, so market cap and risks are left out.`:''}</p>`:'')+pjSpark(d)
+      +(b?'':n?`<div class="pt">Trades in 24h: ${many$(d.b,'buy')}, ${many$(d.s,'sell')}<div><i style="flex:${d.b}"></i><i style="flex:${d.s}"></i></div></div>`:'<p class="sub">No trades in the last 24 hours.</p>')+`<div class="rk">${pjRiskT(c,d)}</div>`
+      +`<div class="lks">${[[`https://dexscreener.com/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`,'DexScreener'],[d.site,'Website'],[d.x,'X']].filter(x=>x[0]).map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`).join('')}</div>`;
+  }
+}
+function pjDraw(){
+  const v=c=>{const d=pjD.get(pjK(c));return(pjs==='mc'?isBasic(c)?null:d?.mc||d?.fdv:pjs==='vol'?isBasic(c)?null:d?.vol:d?.ch)??-Infinity},l=[...projl].sort((a,b)=>v(b)-v(a)||0);
+  $('pjL').innerHTML=l.map((c,i)=>{const k=pjK(c),o=k===pjO;return`<div class="pj" data-k="${esc(k)}"><button type="button" class="ph" aria-expanded="${o}" aria-controls="pj${i}"><span><b>${esc(c.s)}</b><small>${esc(c.n)}${coNet(c)}</small></span><span class="pr"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><p class="nt"${c.note?'':' hidden'}>${esc(c.note||'')}</p><div class="p1"></div><div id="pj${i}"${o?'':' hidden'}><div class="p2"></div><label>My note<input class="ni" maxlength="200" autocomplete="off" placeholder="Why do you follow it?" value="${esc(c.note||'')}"></label><button type="button" class="rm">Remove</button></div></div>`}).join('');pjVals();
+}
+const FS={co:{n:0,l:[]},pj:{n:0,l:[]}};
+// One search for both lists: u is co (coins owned) or pj (projects followed).
+async function coFind(q,u='co'){
+  const F=FS[u],n=++F.n,addr=/^(0x[0-9a-f]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/i.test(q),e=$(u+'E');$(u+'R').innerHTML='';e.textContent='Searching…';F.l=[];
   try{
-    const l=q.toLowerCase(),bs=BASIC.filter(b=>b[0].toLowerCase()===l||b[1].toLowerCase()===l),[r,...bp]=await Promise.all([get(DS+'latest/dex/search?q='+encodeURIComponent(q)),...bs.map(b=>get(DS+`tokens/v1/${b[2]}/${b[3]}`))]);if(n!==coT)return;
-    const bm=pools(bp.flat());coHits=bs.flatMap(([s,name,c,a])=>{const p=bm.get(coKey(c,a));return p?[{s,n:name,c,a,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0}]:[]});
-    const pk=coKey('robinhood',T),rest=[...pools(r.pairs)].filter(([k,p])=>k!==pk&&!coHits.some(h=>coKey(h.c,h.a)===k)&&(addr?p.baseToken.address.toLowerCase()===l:(p.liquidity?.usd||0)>=1000)).map(([,p])=>({s:p.baseToken.symbol,n:p.baseToken.name,c:p.chainId,a:p.baseToken.address,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0})).sort((x,y)=>y.l-x.l);
-    coHits=[...coHits,...rest].slice(0,6);
-    if(!coHits.length&&l!==T.toLowerCase()){const g=await gtFind(q);if(n!==coT)return;coHits=g.filter(h=>coKey(h.c,h.a)!==pk&&(addr?h.a.toLowerCase()===l:h.l>=1000)).sort((x,y)=>y.l-x.l).slice(0,6)}
-    e.textContent=coHits.length?'Tap your coin. Many coins share a name, so check the network and the money in the pool, or search by contract address.':l===T.toLowerCase()?'PACK is already in this list once you fill in your number or wallet under My PACK.':'Not found. Try the contract address. Coins that are only on exchanges cannot be found here.';
-    $('coR').innerHTML=coHits.map((h,i)=>`<button type="button" data-i="${i}"><span>${esc(h.s)}<small>${esc(h.n)}${coNet(h)}</small></span><span>${px(h.p)}<small>${usd(h.l)} in pool</small></span></button>`).join('');
-  }catch(x){if(n===coT)e.textContent='The search did not work ('+x.message+'). Try again.'}
+    const l=q.toLowerCase(),bs=BASIC.filter(b=>b[0].toLowerCase()===l||b[1].toLowerCase()===l),[r,...bp]=await Promise.all([get(DS+'latest/dex/search?q='+encodeURIComponent(q)),...bs.map(b=>get(DS+`tokens/v1/${b[2]}/${b[3]}`))]);if(n!==F.n)return;
+    const bm=pools(bp.flat());F.l=bs.flatMap(([s,name,c,a])=>{const p=bm.get(coKey(c,a));return p?[{s,n:name,c,a,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0}]:[]});
+    const pk=coKey('robinhood',T),rest=[...pools(r.pairs)].filter(([k,p])=>k!==pk&&!F.l.some(h=>coKey(h.c,h.a)===k)&&(addr?p.baseToken.address.toLowerCase()===l:(p.liquidity?.usd||0)>=1000)).map(([,p])=>({s:p.baseToken.symbol,n:p.baseToken.name,c:p.chainId,a:p.baseToken.address,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0})).sort((x,y)=>y.l-x.l);
+    F.l=[...F.l,...rest].slice(0,6);
+    if(!F.l.length&&l!==T.toLowerCase()){const g=await gtFind(q);if(n!==F.n)return;F.l=g.filter(h=>coKey(h.c,h.a)!==pk&&(addr?h.a.toLowerCase()===l:h.l>=1000)).sort((x,y)=>y.l-x.l).slice(0,6)}
+    e.textContent=F.l.length?'Tap your coin. Many coins share a name, so check the network and the money in the pool, or search by contract address.':l===T.toLowerCase()?u==='pj'?'PACK already has the rest of this app.':'PACK is already in this list once you fill in your number or wallet under My PACK.':'Not found. Try the contract address. Coins that are only on exchanges cannot be found here.';
+    $(u+'R').innerHTML=F.l.map((h,i)=>`<button type="button" data-i="${i}"><span>${esc(h.s)}<small>${esc(h.n)}${coNet(h)}</small></span><span>${px(h.p)}<small>${usd(h.l)} in pool</small></span></button>`).join('');
+  }catch(x){if(n===F.n)e.textContent='The search did not work ('+x.message+'). Try again.'}
 }
 function myStrip(){
   coVals();
@@ -820,7 +941,7 @@ function lockBox(){
   $('lockB').innerHTML=a.map(l=>{const r=(S.top||[]).findIndex(x=>x.address.hash.toLowerCase()===l.owner);
     return `<div class="foot"><div>Unlock date<b>${esc(new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b></div><div>Share of supply<b>${nf(l.v/1e7,1)}%</b></div><div>Value now<b>${S.price?'≈ '+usd(l.v*S.price):'–'}</b></div><div>Pool liquidity<b>${S.dex?usd(S.dex.liquidity?.usd||0):'–'}</b></div><div>Label<b>${esc(l.name||'none')}</b></div><div>Owner${r>=0?', holder #'+(r+1):''}<b>${wal(l.owner)}</b></div></div>${l.steps?'<p class="sub">Released in steps, starting on this date.</p>':''}`}).join('')+'<p class="sub" style="margin-top:10px">The owner has to withdraw it: unlocking does not mean selling. The owner can also extend the lock.</p>';
 }
-const jobs={DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Big wallets':big,'Coin prices':coins,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
+const jobs={DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Big wallets':big,'Coin prices':coins,Projects:projects,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
 async function run(names){
   await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0;state()}));
 }
@@ -847,9 +968,25 @@ $('goalN').oninput=e=>{const m=e.target.value.trim().toLowerCase().match(/^\$?([
   if(m)n=m[2]?parseFloat(m[1].replace(',','.'))*{k:1e3,m:1e6}[m[2]]:+m[1].replace(/\D/g,'');goalX=n>0&&n<1e12?n:0;store.set('goalX',goalX);myWhat()};
 // The block with all coins only shows while My PACK is open.
 $('mine').ontoggle=()=>$('coins').hidden=!$('mine').open;
+seg('pjB',[['ch','24h change'],['mc','Market cap'],['vol','Volume']],pjs,v=>{pjs=v;store.set('pjs',v);pjDraw()});
+$('pjF').onsubmit=e=>{e.preventDefault();const q=$('pjN').value.trim();if(q)coFind(q,'pj')};
+$('pjR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {s,n,c,a}=FS.pj.l[b.dataset.i],k=coKey(c,a),had=projl.some(x=>pjK(x)===k);
+  if(!had&&projl.length>=PJMAX){$('pjE').textContent=`You can follow ${PJMAX} coins at most. Remove one first.`;return}
+  if(!had){projl.push({s:String(s||'?').slice(0,80),n:String(n||'').slice(0,200),c,a,note:''});store.set('proj',projl)}
+  FS.pj.n++;$('pjR').innerHTML='';$('pjE').textContent=had?`${s} is already in your list.`:`${s} added.`;$('pjN').value='';pjO=k;pjDraw();if(had)pjMore(k);else pjNew(k);
+  const r=[...$('pjL').children].find(x=>x.dataset.k===k);r.querySelector('.ph').focus({preventScroll:true});r.scrollIntoView({block:'nearest'})};
+// A coin added while a round is still running waits for that round and then gets its own.
+async function pjNew(k){while(busy.Projects)await new Promise(r=>setTimeout(r,300));if(!pjD.has(k))await run(['Projects']);if(pjO===k)pjMore(k)}
+$('pjL').onclick=e=>{const b=e.target.closest('button'),r=b?.closest('.pj');if(!r)return;const k=r.dataset.k;
+  if(b.className==='rm'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove'}},4000);return}
+    projl=projl.filter(c=>pjK(c)!==k);pjD.delete(k);pjO='';store.set('proj',projl);$('pjE').textContent='Removed.';pjDraw();$('pjN').focus({preventScroll:true});return}
+  pjO=pjO===k?'':k;for(const x of $('pjL').children){const o=x.dataset.k===pjO;x.querySelector('.ph').setAttribute('aria-expanded',o);x.querySelector('.p2').parentElement.hidden=!o}
+  pjVals();if(pjO)pjMore(k)};
+$('pjL').oninput=e=>{const r=e.target.closest('.pj'),c=projl.find(c=>pjK(c)===r?.dataset.k);if(!c)return;c.note=e.target.value;store.set('proj',projl);const n=r.querySelector('.nt');n.textContent=c.note;n.hidden=!c.note.trim()};
+pjDraw();
 $('coF').onsubmit=e=>{e.preventDefault();const q=$('coN').value.trim();if(q)coFind(q)};
-$('coR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {l,...h}=coHits[b.dataset.i];let i=coinl.findIndex(c=>coKey(c.c,c.a)===coKey(h.c,h.a));
-  if(i<0)i=coinl.push({...h,v:0})-1;store.set('coins',coinl);coT++;$('coR').innerHTML='';$('coE').textContent='';$('coN').value='';coDraw();$('coL').children[i].querySelector('input').focus()};
+$('coR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {l,...h}=FS.co.l[b.dataset.i];let i=coinl.findIndex(c=>coKey(c.c,c.a)===coKey(h.c,h.a));
+  if(i<0)i=coinl.push({...h,v:0})-1;store.set('coins',coinl);FS.co.n++;$('coR').innerHTML='';$('coE').textContent='';$('coN').value='';coDraw();$('coL').children[i].querySelector('input').focus()};
 $('coL').oninput=e=>{const c=coinl[e.target.dataset.i],n=e.target.value.trim()?amount(e.target.value):0,ok=n>=0&&n<1e18;e.target.setAttribute('aria-invalid',!ok);if(ok){c.v=n;store.set('coins',coinl);coVals()}};
 $('coL').onchange=e=>{const c=coinl[e.target.dataset.i];e.target.value=amt(c.v);e.target.setAttribute('aria-invalid',false)};
 $('coL').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const c=coinl[b.dataset.x];if(c.v&&!confirm(`Remove ${c.s} and its amount?`))return;coinl.splice(b.dataset.x,1);store.set('coins',coinl);coDraw()};
@@ -886,7 +1023,7 @@ addEventListener('storage',e=>{if(e.key==='pack.mine'&&!myw.length){mine=+store.
 $('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await run(Object.keys(jobs));b.disabled=false};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
 addEventListener('beforeprint',()=>{document.body.classList.add('all');draw()});addEventListener('afterprint',()=>{document.body.classList.remove('all');draw()});
-const TABS=['overview','holders','trace','trades','community'],OLD={wallets:'holders',x:'community'};  // OLD: names in earlier links
+const TABS=['overview','projects','holders','trace','trades','community'],OLD={wallets:'holders',x:'community'};  // OLD: names in earlier links
 const LISTS=['top','fomo','watch','sold','profit'];let list=store.get('list','top');
 let soldD=store.get('soldD',7);if(![1,7,30].includes(soldD))soldD=7;
 function show(k){
@@ -904,25 +1041,28 @@ function go(t,focus){
   if(!TABS.includes(t))t='overview';document.body.dataset.tab=t;
   for(const k of TABS){const on=k===t,b=$('t-'+k);$('p-'+k).hidden=!on;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()}
   try{window.history.replaceState(null,'','#tab-'+t)}catch{}
-  scrollTo(0,0);draw();if(t==='holders')show(l||list);if(t==='overview'&&!$('bigB').firstChild)run(['Big wallets']);
+  scrollTo(0,0);draw();if(t==='holders')show(l||list);if(t==='projects'&&Date.now()-pjAt>6e4)run(['Projects']);if(t==='overview'&&!$('bigB').firstChild)run(['Big wallets']);
 }
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.id.slice(2))};
 $('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)go(TABS[(TABS.indexOf(document.body.dataset.tab)+d+TABS.length)%TABS.length],true)};
 $('dig').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.go==='alert'?$('alert').showModal():go(b.dataset.go)};
 // Backup: what the visitor filled in, as one piece of text. Every part is checked again when it comes back.
 const BK='PACK-BACKUP-1:',bkAdr=a=>typeof a==='string'&&/^0x[0-9a-f]{40}$/.test(a),bkNum=(lo,hi)=>v=>Number.isFinite(v)&&v>=lo&&v<=hi,bkStr=(v,n)=>typeof v==='string'&&v.length<=n,bkMany=f=>v=>Array.isArray(v)&&v.length<=500&&v.every(f),bkNamed=bkMany(w=>bkAdr(w?.a)&&bkStr(w.n,80)),bkOne=(...l)=>v=>l.includes(v);
-const PARTS={myw:bkMany(bkAdr),mynot:bkMany(bkAdr),mine:bkNum(0,1e10),fomo:bkNamed,watch:bkNamed,alert:v=>bkNum(1e-18,1e9)(v?.b)&&bkNum(0,1e6)(v.p),amt:bkNum(0,1e12),goal:bkNum(0,1e12),goalX:bkNum(0,1e12),candle:bkOne(1,7,14,30),soldD:bkOne(1,7,30),list:v=>LISTS.includes(v),
+const PARTS={myw:bkMany(bkAdr),mynot:bkMany(bkAdr),mine:bkNum(0,1e10),fomo:bkNamed,watch:bkNamed,alert:v=>bkNum(1e-18,1e9)(v?.b)&&bkNum(0,1e6)(v.p),amt:bkNum(0,1e12),goal:bkNum(0,1e12),goalX:bkNum(0,1e12),candle:bkOne(1,7,14,30),soldD:bkOne(1,7,30),list:v=>LISTS.includes(v),pjs:bkOne('ch','mc','vol'),
+  proj:v=>bkMany(c=>bkStr(c?.s,80)&&bkStr(c.n,200)&&bkStr(c.note??'',200)&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&/^[A-Za-z0-9:_-]{3,120}$/.test(c.a)&&bkNum(0,1e12)(c.p0??0)&&bkNum(0,9e12)(c.at??0))(v)&&v.length<=PJMAX,
   coins:bkMany(c=>bkStr(c?.s,80)&&bkStr(c.n,200)&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&/^[A-Za-z0-9:_-]{3,120}$/.test(c.a)&&bkNum(0,1e18)(c.v)&&bkNum(0,1e12)(c.p??0)&&(c.ch==null||Number.isFinite(c.ch)))};
 let bkSkip=[];
 function bkMake(){
-  const d={};bkSkip=[];for(const k in PARTS){const v=store.get(k,null);if(v===null)continue;if(PARTS[k](v))d[k]=v;else bkSkip.push({myw:'wallets',fomo:'FOMO list',watch:'watchlist',coins:'coins'}[k]||'a setting')}
-  return BK+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({at:Date.now(),d}))));
+  const d={};bkSkip=[];for(const k in PARTS){const v=store.get(k,null);if(v===null)continue;if(PARTS[k](v))d[k]=v;else bkSkip.push({myw:'wallets',fomo:'FOMO list',watch:'watchlist',coins:'coins',proj:'projects'}[k]||'a setting')}
+  return BK+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({at:Date.now(),k:Object.keys(PARTS),d}))));
 }
 function bkRead(t){
   const m=t.replace(/\s+/g,'').match(/PACK-BACKUP-1:([A-Za-z0-9+/=]+)/);if(!m)throw Error('This is not a backup from this page.');
   let o;try{o=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0))))}catch{throw Error('This backup is not complete. Copy the whole text again.')}
   const d={};for(const k in PARTS)if(o?.d&&Object.hasOwn(o.d,k)){if(!PARTS[k](o.d[k]))throw Error('This backup is damaged, so nothing was changed.');d[k]=o.d[k]}
-  if(!Object.keys(d).length)throw Error('This backup is empty.');return{d,at:o.at};
+  if(!Object.keys(d).length)throw Error('This backup is empty.');
+  // A part that did not exist yet when the backup was made is left alone on this device.
+  return{d,at:o.at,k:Array.isArray(o.k)?o.k:Object.keys(PARTS).filter(k=>k!=='proj'&&k!=='pjs')};
 }
 let bkD=null;
 function bkForm(open){$('bkF').hidden=!open;$('bkP').setAttribute('aria-expanded',open);$('bkT').value=$('bkI').textContent=$('bkS').textContent='';$('bkT').readOnly=false;$('bkR').disabled=true;bkD=null;$('bkC').textContent='Copy my settings'}
@@ -931,10 +1071,10 @@ $('bkC').onclick=async()=>{bkForm(false);const t=bkMake(),w=(bkSkip.length?`Not 
   catch{bkForm(true);$('bkT').value=t;$('bkT').readOnly=true;$('bkT').select();$('bkS').textContent='Copying did not work by itself. Copy the text below. '+w}};
 $('bkP').onclick=()=>{const o=$('bkF').hidden||$('bkT').readOnly;bkForm(o);if(o)$('bkT').focus()};$('bkX').onclick=()=>bkForm(false);
 $('bkT').oninput=()=>{const e=$('bkI');bkD=null;e.textContent='';e.className='';$('bkR').disabled=true;if(!$('bkT').value.trim())return;
-  try{const {d,at}=bkRead($('bkT').value),n=(l,a,b)=>l?.length?[`${l.length} ${l.length===1?a:b}`]:[],f=[...n(d.myw,'wallet','wallets'),...n(d.fomo,'FOMO holder','FOMO holders'),...n(d.watch,'wallet on your watchlist','wallets on your watchlist'),...n(d.coins,'coin','coins')];
-    bkD=d;$('bkR').disabled=false;e.textContent=`Found: ${f.length?f.join(', '):'only settings'}.\n${bkNum(1e12,9e12)(at)?'Saved '+when(at)+'. ':''}This replaces what is on this device now.`}
+  try{const {d,at,k}=bkRead($('bkT').value),n=(l,a,b)=>l?.length?[`${l.length} ${l.length===1?a:b}`]:[],f=[...n(d.myw,'wallet','wallets'),...n(d.fomo,'FOMO holder','FOMO holders'),...n(d.watch,'wallet on your watchlist','wallets on your watchlist'),...n(d.coins,'coin','coins'),...n(d.proj,'project','projects')];
+    bkD={d,k};$('bkR').disabled=false;e.textContent=`Found: ${f.length?f.join(', '):'only settings'}.\n${bkNum(1e12,9e12)(at)?'Saved '+when(at)+'. ':''}This replaces what is on this device now.`}
   catch(x){e.textContent=x.message;e.className='down'}};
-$('bkR').onclick=()=>{if(!bkD)return;for(const k in PARTS){if(k in bkD)store.set(k,bkD[k]);else try{localStorage.removeItem('pack.'+k)}catch{}}location.reload()};
+$('bkR').onclick=()=>{if(!bkD)return;for(const k in PARTS){if(k in bkD.d)store.set(k,bkD.d[k]);else if(bkD.k.includes(k))try{localStorage.removeItem('pack.'+k)}catch{}}location.reload()};
 $('alert').addEventListener('close',()=>bkForm(false));
 $('gear').onclick=()=>$('alert').showModal();$('done').onclick=()=>$('alert').close();
 $('alert').onclick=e=>{if(e.target===$('alert'))$('alert').close()};
