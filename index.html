@@ -89,6 +89,8 @@ tbody tr:nth-child(odd){background:var(--row)}
 details{margin-top:12px;color:var(--mute);font-size:14px}summary{cursor:pointer;padding:10px 0}
 /* My PACK and the lock: one line each, the rest opens on tap */
 .strips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.coh{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}.coh h3{margin:0;font-size:17px;color:var(--ink)}.coh .up{color:var(--up)}.coh .down{color:var(--down)}#coins{margin:0}#coins[hidden]{display:none}.coh>b{font:500 22px var(--num)}#coF input{flex:1 1 180px;margin:0;min-width:0}#coE:empty{display:none}.co{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--line);padding:12px 0;color:var(--ink)}.co>:nth-child(2){text-align:right}.co small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.co small.up{color:var(--up)}.co small.down{color:var(--down)}.co b{font:500 18px var(--num)}.co .ed{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}.co .ed input{flex:1;min-width:0;margin:0}
+#coR button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;margin:8px 0 0;height:auto;padding:10px 14px}#coR button span:nth-child(2){text-align:right}#coR small{display:block;color:var(--mute);font-size:13px;font-weight:400;overflow-wrap:anywhere}
 .blk{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;color:var(--ink)}#bigB{margin-top:0}.blk h4{margin:0 0 6px;font:500 16px var(--num)}.blk label{display:block;margin-top:10px;color:var(--mute)}.blk label[hidden]{display:none}.blk label input{width:130px;margin-left:8px}
 .r3{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:6px 0;font-size:15px}.r3>:nth-child(n+2){text-align:right}.r3 b{font:500 17px var(--num)}.r3.hd{color:var(--mute);font-size:13px}.r3 .down{color:var(--down)}.r3 small{display:block;color:var(--mute);font-size:13px}
 #lineK{flex-wrap:wrap;gap:2px 16px;font-size:13px;margin-top:4px}#lineK[hidden]{display:none}#lineK i{width:18px;height:0;border-radius:0;border-top:2px dashed var(--lime);vertical-align:4px}#lineK .b{color:var(--blue)}#lineK .s{color:var(--amber)}
@@ -182,6 +184,11 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
         <div id="myL" tabindex="-1"></div>
         <details id="myWD"><summary>Fill in from my wallet, with profit and loss</summary><p class="sub">Paste your wallet address, or several with a space in between. They stay on this device and are not sent anywhere.</p>
           <form class="row" id="myF"><input id="myW" aria-label="Your wallet address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…"><button class="go">Save</button><button type="button" id="myX">Remove</button></form><p class="sub" id="myE" role="status"></p></details><p class="sub">Saved on this device only.</p></details>
+      <div class="card" id="coins" hidden><div class="coh"><div><h3>All my coins</h3><p class="sub" id="coS"></p></div><b id="coQ"></b></div>
+          <div id="coP"></div><div id="coL"></div>
+          <form class="row" id="coF"><input id="coN" aria-label="Coin name or contract address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Add coin or address"><button class="go">Search</button></form>
+          <p class="sub" id="coE" role="status"></p><div id="coR"></div>
+          <p class="sub">Prices come from DexScreener. Your coins and amounts stay on this device; only the coin itself is looked up there.</p></div>
       <details class="card strip" id="lock"><summary><div><h3 id="lockT"></h3><p class="sub" id="lockS"></p></div></summary>
         <div id="lockB"></div><div class="scroll"><table class="cards" style="margin-top:12px"><thead><tr><th>Date<th>What<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="lockH"></tbody></table></div></details>
       <details class="card strip" id="bigW"><summary><div><h3>Big wallets, last 7 days</h3><p class="sub" id="bigS">Loading all PACK transactions…</p></div></summary><div class="blk" id="bigB"></div></details>
@@ -397,7 +404,56 @@ function myWhat(){
   const g=goal||goalX,x=g/d.marketCap;
   $('goalR').innerHTML=g>0?`<div class="foot" style="border:0;margin-top:4px"><div>Your PACK is worth<b>${usd(mine*v*x,mine*v*x<100?2:0)}</b></div><div>That is<b>${nf(x,x<10?1:0)}×</b></div></div><p class="sub">The market cap is ${comp(d.marketCap)} now. On paper: selling a lot at once brings in less.</p>`:'<p class="sub">Type an amount, like 750k or 2M.</p>';
 }
+// All coins of the visitor, with PACK on top. The strip itself keeps showing PACK alone.
+let coinl=store.get('coins',[]);const DS='https://api.dexscreener.com/',BASIC=[['BTC','Bitcoin','ethereum','0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599'],['ETH','Ethereum','ethereum','0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2'],['SOL','Solana','solana','So11111111111111111111111111111111111111112'],['BNB','BNB','bsc','0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c']];
+const coKey=(c,a)=>c+':'+(/^0x/i.test(a)?a.toLowerCase():a),val2=n=>usd(n,n<100?2:0);
+// Reads 1,500,000 and 1.500.000 and 0.5 and 0,5 and 2.5M; a single comma before three digits is a thousands mark.
+function amount(t){
+  const m=t.trim().toLowerCase().replace(/\s/g,'').match(/^([\d.,]*\d)([km]?)$/);if(!m)return NaN;
+  let x=m[1];const c=x.split(',').length-1,d=x.split('.').length-1;
+  if(c&&d)x=x.lastIndexOf(',')>x.lastIndexOf('.')?x.replace(/\./g,'').replace(',','.'):x.replace(/,/g,'');
+  else if(d>1)x=x.replace(/\./g,'');else if(c>1||/^[1-9]\d{0,2},\d{3}$/.test(x)&&!m[2])x=x.replace(/,/g,'');else x=x.replace(',','.');
+  return x*({k:1e3,m:1e6}[m[2]]||1);
+}
+// Bitcoin and the like are priced through a coin on another network; naming that network would confuse.
+const coNet=c=>BASIC.some(b=>b[3]===c.a)?'':' · '+esc(c.c);
+const amt=n=>n?n.toLocaleString('en-US',{maximumFractionDigits:8}):'';
+// The most traded pool per coin gives the price.
+function pools(P){const m=new Map;for(const p of P||[]){if(!(p.priceUsd>0))continue;const k=coKey(p.chainId,p.baseToken.address),o=m.get(k);if(!o||(p.liquidity?.usd||0)>(o.liquidity?.usd||0))m.set(k,p)}return m}
+async function coins(){
+  if(!coinl.length)return;const by={};for(const c of coinl)(by[c.c]||=[]).push(c.a);
+  const got=(await Promise.all(Object.entries(by).flatMap(([c,l])=>{const q=[];for(let i=0;i<l.length;i+=30)q.push(get(`${DS}tokens/v1/${encodeURIComponent(c)}/${l.slice(i,i+30).join(',')}`));return q}))).flat(),m=pools(got);
+  for(const c of coinl){const p=m.get(coKey(c.c,c.a));c.no=!p;if(p){c.p=+p.priceUsd;c.ch=p.priceChange?.h24??null}}
+  store.set('coins',coinl);coVals();
+}
+const chg=c=>c==null?'':`<small class="${c<0?'down':'up'}">${c<0?'▼ −':'▲ +'}${nf(Math.abs(c),2)}%</small>`;
+// Figures only, so an amount being typed stays put when prices refresh.
+function coVals(){
+  const v=S.price,pc=S.dex?.priceChange?.h24??null;let t=mine*(v||0),was=pc==null?t:t/(1+pc/100);
+  $('coP').innerHTML=mine&&v?`<div class="co"><div><b>PACK</b><small>${nf(mine)} PACK</small><small>${px(v)}</small></div><div class="va"><b>${val2(t)}</b>${chg(pc)}</div></div>`:'';
+  coinl.forEach((c,i)=>{const w=(c.v||0)*(c.p||0),e=$('coL').children[i];t+=w;was+=c.ch==null?w:w/(1+c.ch/100);
+    if(e){e.querySelector('.pr').textContent=c.no?`No price now, last ${px(c.p)}`:px(c.p);e.querySelector('.va').innerHTML=(c.v?`<b>${val2(w)}</b>`:'<small>No amount yet</small>')+chg(c.ch)}});
+  const d=t-was,e=$('coS');e.className='sub';$('coQ').textContent=t?val2(t):'';
+  if(!t)e.textContent=coinl.length?'Fill in how many you have':'Add the coins you own';
+  else{e.classList.add(d<0?'down':'up');e.textContent=Math.abs(d)<.005?'No change in 24h':`${d<0?'▼ −':'▲ +'}${val2(Math.abs(d))} (${d<0?'−':'+'}${nf(Math.abs(d/was)*100,1)}%) in 24h`}
+}
+function coDraw(){
+  $('coL').innerHTML=coinl.map((c,i)=>`<div class="co"><div><b>${esc(c.s)}</b><small>${esc(c.n)}${coNet(c)}</small><small class="pr"></small></div><div class="va"></div><div class="ed"><input data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="Number of ${esc(c.s)}" placeholder="How many do you have?" value="${amt(c.v)}"><button type="button" data-x="${i}" aria-label="Remove ${esc(c.s)}">Remove</button></div></div>`).join('');coVals();
+}
+let coHits=[],coT=0;
+async function coFind(q){
+  const n=++coT,addr=/^(0x[0-9a-f]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/i.test(q),e=$('coE');$('coR').innerHTML='';e.textContent='Searching…';coHits=[];
+  try{
+    const l=q.toLowerCase(),bs=BASIC.filter(b=>b[0].toLowerCase()===l||b[1].toLowerCase()===l),[r,...bp]=await Promise.all([get(DS+'latest/dex/search?q='+encodeURIComponent(q)),...bs.map(b=>get(DS+`tokens/v1/${b[2]}/${b[3]}`))]);if(n!==coT)return;
+    const bm=pools(bp.flat());coHits=bs.flatMap(([s,name,c,a])=>{const p=bm.get(coKey(c,a));return p?[{s,n:name,c,a,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0}]:[]});
+    const pk=coKey('robinhood',T),rest=[...pools(r.pairs)].filter(([k,p])=>k!==pk&&!coHits.some(h=>coKey(h.c,h.a)===k)&&(addr?p.baseToken.address.toLowerCase()===l:(p.liquidity?.usd||0)>=1000)).map(([,p])=>({s:p.baseToken.symbol,n:p.baseToken.name,c:p.chainId,a:p.baseToken.address,p:+p.priceUsd,ch:p.priceChange?.h24??null,l:p.liquidity?.usd||0})).sort((x,y)=>y.l-x.l);
+    coHits=[...coHits,...rest].slice(0,6);
+    e.textContent=coHits.length?'Tap your coin. Many coins share a name, so check the network and the money in the pool, or search by contract address.':l===T.toLowerCase()?'PACK is already in this list once you fill in your number or wallet under My PACK.':'Not found. Try the contract address. Coins that are only on exchanges are not on DexScreener.';
+    $('coR').innerHTML=coHits.map((h,i)=>`<button type="button" data-i="${i}"><span>${esc(h.s)}<small>${esc(h.n)}${coNet(h)}</small></span><span>${px(h.p)}<small>${usd(h.l)} in pool</small></span></button>`).join('');
+  }catch(x){if(n===coT)e.textContent='The search did not work ('+x.message+'). Try again.'}
+}
 function myStrip(){
+  coVals();
   myWhat();
   const m=S.my,e=$('myQS'),v=S.price,un=m&&m.v>=1&&m.c?m.v*v-m.c:null;e.className='sub';$('myQ').textContent=mine&&v?usd(mine*v):'';
   if(!mine||!v){e.textContent=mine?'Loading the price…':!myw.length?'Tap to add your wallet or number of PACK':m?'No PACK in your wallet right now':'Loading your wallet…';return}
@@ -740,7 +796,7 @@ function lockBox(){
   $('lockB').innerHTML=a.map(l=>{const r=(S.top||[]).findIndex(x=>x.address.hash.toLowerCase()===l.owner);
     return `<div class="foot"><div>Unlock date<b>${esc(new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b></div><div>Share of supply<b>${nf(l.v/1e7,1)}%</b></div><div>Value now<b>${S.price?'≈ '+usd(l.v*S.price):'–'}</b></div><div>Pool liquidity<b>${S.dex?usd(S.dex.liquidity?.usd||0):'–'}</b></div><div>Label<b>${esc(l.name||'none')}</b></div><div>Owner${r>=0?', holder #'+(r+1):''}<b>${wal(l.owner)}</b></div></div>${l.steps?'<p class="sub">Released in steps, starting on this date.</p>':''}`}).join('')+'<p class="sub" style="margin-top:10px">The owner has to withdraw it: unlocking does not mean selling. The owner can also extend the lock.</p>';
 }
-const jobs={DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Big wallets':big,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
+const jobs={DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Big wallets':big,'Coin prices':coins,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
 async function run(names){
   await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0;state()}));
 }
@@ -765,6 +821,15 @@ seg('goal',[[25e4,'$250k'],[5e5,'$500k'],[1e6,'$1M'],[0,'Other']],goal,v=>{goal=
 $('goalL').hidden=!!goal;$('goalN').value=goalX?nf(goalX):'';
 $('goalN').oninput=e=>{const m=e.target.value.trim().toLowerCase().match(/^\$?([\d.,]+)\s*([km]?)$/);let n=0;
   if(m)n=m[2]?parseFloat(m[1].replace(',','.'))*{k:1e3,m:1e6}[m[2]]:+m[1].replace(/\D/g,'');goalX=n>0&&n<1e12?n:0;store.set('goalX',goalX);myWhat()};
+// The block with all coins only shows while My PACK is open.
+$('mine').ontoggle=()=>$('coins').hidden=!$('mine').open;
+$('coF').onsubmit=e=>{e.preventDefault();const q=$('coN').value.trim();if(q)coFind(q)};
+$('coR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {l,...h}=coHits[b.dataset.i];let i=coinl.findIndex(c=>coKey(c.c,c.a)===coKey(h.c,h.a));
+  if(i<0)i=coinl.push({...h,v:0})-1;store.set('coins',coinl);coT++;$('coR').innerHTML='';$('coE').textContent='';$('coN').value='';coDraw();$('coL').children[i].querySelector('input').focus()};
+$('coL').oninput=e=>{const c=coinl[e.target.dataset.i],n=e.target.value.trim()?amount(e.target.value):0,ok=n>=0&&n<1e18;e.target.setAttribute('aria-invalid',!ok);if(ok){c.v=n;store.set('coins',coinl);coVals()}};
+$('coL').onchange=e=>{const c=coinl[e.target.dataset.i];e.target.value=amt(c.v);e.target.setAttribute('aria-invalid',false)};
+$('coL').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const c=coinl[b.dataset.x];if(c.v&&!confirm(`Remove ${c.s} and its amount?`))return;coinl.splice(b.dataset.x,1);store.set('coins',coinl);coDraw()};
+coDraw();
 seg('metric',[['price','Price'],['cap','Market cap']],metric,v=>metric=v);
 const al=store.get('alert',{b:.0001687,p:10});$('base').value=al.b;$('pct').value=al.p;
 $('base').oninput=$('pct').oninput=alertBox;$('rebase').onclick=()=>{if(S.price){$('base').value=S.price;alertBox()}};
