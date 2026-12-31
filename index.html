@@ -64,7 +64,7 @@ main{padding-block:24px 40px}
 .tip{position:absolute;pointer-events:none;background:#262c28;border:1px solid #49514b;border-radius:8px;padding:7px 10px;font-size:13px;white-space:nowrap;display:none;top:0}
 .foot{display:flex;flex-wrap:wrap;gap:8px 32px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mute)}
 .foot b{display:block;color:var(--ink);font:500 19px var(--num)}
-.key{display:flex;gap:16px;color:var(--mute);font-size:14px}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}#lists button{padding-inline:8px;white-space:nowrap}@media(max-width:430px){#lists{gap:6px!important}#lists button{padding-inline:2px!important}}@media(max-width:360px){#lists{gap:4px!important}#lists button{font-size:12.5px}}
+.key{display:flex;gap:16px;color:var(--mute);font-size:14px}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}#lists button{padding-inline:8px;white-space:nowrap}@media(max-width:430px){#lists{grid-auto-columns:auto!important;gap:6px!important}#lists button{padding-inline:2px!important}}@media(max-width:360px){#lists{gap:4px!important}#lists button{font-size:12.5px}}
 .foot.in{border:0;margin:0;padding:0;gap:8px 22px}
 #dig{margin:10px -10px -8px;display:grid}
 #dig button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px;font-size:15px;line-height:1.4}
@@ -768,13 +768,13 @@ const LISTS=['top','fomo','watch','sold','profit'];let list=store.get('list','to
 let soldD=store.get('soldD',7);if(![1,7,30].includes(soldD))soldD=7;
 function show(k){
   list=LISTS.includes(k)?k:'top';store.set('list',list);
-  for(const x of LISTS)$('l-'+x).hidden=x!==list;$('accC').hidden=list==='profit';
+  for(const x of LISTS)$('l-'+x).hidden=x!==list;$('accC').hidden=list!=='sold';
   for(const b of $('lists').children)b.setAttribute('aria-pressed',b.dataset.v===list);
   if(list==='fomo'&&document.body.dataset.tab==='holders'&&!S.linked?.by)run(['Linked wallets']);
   if(list==='sold'&&document.body.dataset.tab==='holders')run(['Holder sales']);
   if(list==='profit'&&document.body.dataset.tab==='holders')run(['Top profit']);
 }
-seg('lists',[['top','Top 10'],['fomo','FOMO'],['watch','Watch'],['sold','Sold'],['profit','Profit']],list,show);
+seg('lists',[['top','Top 10'],['fomo','FOMO'],['watch','Watch'],['sold','Activity'],['profit','Profit']],list,show);
 seg('soldD',[[1,'24h'],[7,'7 days'],[30,'30 days']],soldD,v=>{soldD=+v;store.set('soldD',soldD);soldDraw()});
 function go(t,focus){
   let l;[t,l]=t.split(':');t=OLD[t]||t;
