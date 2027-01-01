@@ -160,6 +160,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
   .cards td.w{min-width:0;flex:1 1 100%;white-space:normal}.cards td.skip{display:none}.cards td .nm{display:inline;margin-left:6px}.cards td.m .nm{display:block;margin-left:0}
 }
 /* Market */
+.mkf{display:grid;grid-template-columns:58px 1fr auto;gap:0 12px;margin-top:10px;font-size:14px}.mkf>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;padding:7px 10px;border-top:1px solid var(--line);color:var(--mute)}.mkf b{font-weight:500;color:var(--ink)}.mkf span:last-child{text-align:right;min-width:max-content}.mkf .k{font-weight:600}.mkf .k+b{font-weight:600}.mkf i{font-style:normal}@media(max-width:360px){.mkf i{display:none}.mkf{grid-template-columns:44px 1fr auto;gap:0 8px;font-size:13px}.mkf>div{padding-inline:4px}}.mkf .nw{background:color-mix(in srgb,var(--c) 20%,var(--card));border-radius:8px;border-color:transparent;color:var(--ink)}.mkf .nw+div{border-color:transparent}.mkB .ctl{display:flex;flex-wrap:wrap;gap:6px}
 .mkZ .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}.mkZ .sub{margin:0}.mkZ>p{border-top:1px solid var(--line);padding-top:10px}.mkZ button{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;height:auto;min-height:0;text-align:left;padding:9px 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;font-size:15px}.mkZ button:hover b{text-decoration:underline}.mkZ .fc{width:34px;height:34px;font-size:15px}.mkZ b,.mkZ small{display:block}.mkZ b{font-weight:600;overflow-wrap:anywhere}.mkZ small{color:var(--mute);font-size:13px}
 .mkG{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}.mkG>*{grid-column:1/-1}.mkH{display:grid;align-content:center;gap:10px}.mkH h3{font-size:clamp(24px,3.4vw,34px);line-height:1.12;text-wrap:balance}.mkH p{margin:0;color:var(--mute);max-width:58ch}
 .mkD{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mkM{display:grid;justify-items:center;align-content:start;text-align:center;padding:16px 10px 14px}.mkM svg{width:100%;max-width:210px;display:block}.mkM .v{font:500 32px/1 var(--num);margin-top:-38px}.mkM .w{font:500 18px/1.2 var(--num);margin-top:8px}.mkM h3{font:500 14px Inter,sans-serif;color:var(--mute);margin-bottom:8px}.mkM .sub{font-size:13px;line-height:1.45}
@@ -252,7 +253,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     <h3>PACK and the projects I follow</h3>
     <div class="mkP" id="mkP2" role="group" aria-label="PACK and the projects I follow"></div>
     <p class="sub" id="mkX" style="margin:0"></p>
-    <div class="card mkB" id="mkB"><div class="hd"><div><div class="sub" id="mkN" style="margin:0"></div><div class="q" id="mkQ"></div><span class="pill" id="mkC"></span> <span class="sub" id="mkO"></span></div><div class="seg" id="mkD"></div></div>
+    <div class="card mkB" id="mkB"><div class="hd"><div><div class="sub" id="mkN" style="margin:0"></div><div class="q" id="mkQ"></div><span class="pill" id="mkC"></span> <span class="sub" id="mkO"></span></div><div class="ctl"><div class="seg" id="mkD"></div><button type="button" id="mkFb" aria-pressed="false">Fib</button></div></div>
       <div class="mkC"><svg id="mkS" tabindex="0" role="img" aria-label="Price chart"></svg><div class="mkT" id="mkT" hidden></div></div><p class="sub" id="mkK"></p>
       <div class="mkQ" id="mkI"></div><p class="mkN" id="mkW"></p></div>
     <p class="sub">The labels follow fixed rules and describe what the price does now. They are not a forecast and not advice. Prices: Binance or Coinbase for the big four, GeckoTerminal and DexScreener for the rest. Fear and greed: <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">alternative.me ↗</a>, about Bitcoin, once a day. Altcoins or BTC: the share of 40 large altcoins that did better than Bitcoin, from Binance prices. Up to 25 Bitcoin leads, from 75 altcoins lead; over 90 days that is called a season. The 30-day score is the average of 25 to 35 days back, because one day more or less can change it a lot.</p>
@@ -1127,7 +1128,7 @@ function lockBox(){
 // Market: trend of the big four, PACK and the projects the visitor follows, all worked out on this device.
 // Trend, for candles of a day (long) and an hour (short): price against the average of 50, average of 20 against that of 50, and the highs and lows.
 const mkM=BASIC.map(([s,n,c,a],i)=>({k:s,s,n,c,a,main:1,col:['#ff9f2e','#8ea2ff','#c08bff','#ffd23f'][i]})),mkCol=['#5fd3c4','#ff8fb3','#7fc4ff','#ffb46b','#d5a6ff','#9be58a','#f2d16b','#ff9d8a'],mkD={},mkW={};
-let mkS='BTC',mkN=30,mkAt=null,mkF=null,mkBusy=0,mkOld=store.get('mkt',{});if(!mkOld||typeof mkOld!=='object'||Array.isArray(mkOld))mkOld={};
+let mkFo=store.get('mkfib',false)===true,mkS='BTC',mkN=30,mkAt=null,mkF=null,mkBusy=0,mkOld=store.get('mkt',{});if(!mkOld||typeof mkOld!=='object'||Array.isArray(mkOld))mkOld={};
 const mkAll=()=>[...mkM,{k:'PACK',s:'PACK',n:'PACK on Robinhood Chain',c:'robinhood',a:T,col:'#b8f22e'},...projl.filter(c=>!isBasic(c)&&pjK(c)!==coKey('robinhood',T)).map((c,i)=>({k:pjK(c),s:c.s,n:c.n,c:c.c,a:c.a,img:c.img,p:c,col:mkCol[i%mkCol.length]}))];
 const mkR=c=>c.k==='PACK'?S.price?{p:S.price,ch:S.dex?.priceChange?.h24??null,pool:POOL,liq:S.dex?.liquidity?.usd,vol:S.dex?.volume?.h24}:{pool:POOL}:c.main?{}:pjD.get(c.k)||{};
 const mkP=c=>{const d=mkD[c.k],q=mkR(c);return{p:q.p??d?.day?.p??d?.p,ch:q.ch??d?.ch,...(q.pool?{pool:q.pool,liq:q.liq,vol:q.vol}:{})}};
@@ -1137,6 +1138,9 @@ function mkCalc(raw,step,z){
   const L=[];for(let i=t[0];i<=t.at(-1);i+=step){const q=L.at(-1)?.[4];L.push(m.get(i)||[i,q,q,q,q])}
   const now=L.at(-1)[4],D=L.slice(0,-1),c=D.map(x=>x[4]),h=D.map(x=>Math.min(x[2],1.5*Math.max(x[1],x[4]))),l=D.map(x=>Math.max(x[3],Math.min(x[1],x[4])/1.5)),i=c.length-1,avg=(n,e=i)=>e+1<n?null:c.slice(e-n+1,e+1).reduce((a,b)=>a+b)/n;
   const o={p:now,n:c.length,end:L.at(-1)[0],c:L.slice(-91).map(x=>+x[4].toPrecision(6)),a:L.slice(-91).map((_,k,w)=>{const v=k<w.length-1?avg(50,L.length-w.length+k):c.length<50?null:(c.slice(-49).reduce((a,b)=>a+b)+now)/50;return v&&+v.toPrecision(6)})};
+  // Fibonacci: the highest and lowest price of the last half year at most, and which of the two came last.
+  const fh=L.map(x=>Math.min(x[2],1.5*Math.max(x[1],x[4]))),fl=L.map(x=>Math.max(x[3],Math.min(x[1],x[4])/1.5)),hh=Math.max(...fh),ll=Math.min(...fl),ih=fh.lastIndexOf(hh),il=fl.lastIndexOf(ll);
+  o.f=L.length>=14&&ih!==il&&hh/ll>=1.1?{h:hh,l:ll,th:L[ih][0],tl:L[il][0],n:L.length-1}:null;
   if(c.length<55)return{...o,new:true};
   const a=avg(20),b=avg(50),s=(x,y)=>x>y*(1+z)?1:x<y*(1-z)?-1:0,hi=(f,g)=>Math.max(...h.slice(f,g)),lo=(f,g)=>Math.min(...l.slice(f,g)),H=s(hi(-10),hi(-20,-10)),W=s(lo(-10),lo(-20,-10)),r=[s(now,b),s(a,b),H===W?H:0],sum=r[0]+r[1]+r[2];
   let atr=0;for(let k=i-13;k<=i;k++)atr+=Math.max(h[k]-l[k],Math.abs(h[k]-c[k-1]),Math.abs(l[k]-c[k-1]))/14;
@@ -1151,7 +1155,7 @@ async function mkBig(c,f){
   catch{return(await get(`https://api.exchange.coinbase.com/products/${c.s}-USD/candles?granularity=${d?86400:3600}`)).slice(0,d?181:200).map(x=>[x[0],x[3],x[2],x[1],x[4]])}
 }
 const mkGt=(c,f,pool)=>get(`${GN}networks/${encodeURIComponent(NET[c.c]||c.c)}/pools/${encodeURIComponent(pool)}/ohlcv/${f}?limit=${f==='day'?181:200}&currency=usd&token=${encodeURIComponent(c.a)}`).then(r=>(r.data?.attributes?.ohlcv_list||[]).map(x=>x.slice(0,5)));
-const mkFresh=(c,f)=>{const o=mkD[c.k]?.[f];return o&&Date.now()-o.at<(c.main?24e4:f==='day'?108e5:18e5)};
+const mkFresh=(c,f)=>{const o=mkD[c.k]?.[f];return o&&!(f==='day'&&o.c&&o.f===undefined)&&Date.now()-o.at<(c.main?24e4:f==='day'?108e5:18e5)};
 async function mkLoad(c,f){
   if(mkFresh(c,f))return;const pool=c.main?1:mkP(c).pool;if(!pool)return;const key=c.k+f;if(mkW[key])return mkW[key];
   return mkW[key]=(async()=>{try{
@@ -1172,6 +1176,14 @@ async function mkWeek(c){
     const a=avg(50),b=avg(200);let k=0;if(b)for(let e=N;e>=200&&(w[e-1]<avg(200,e))===(w[N-1]<b);e--)k++;
     d.week={at:Date.now(),p,n:N,a,b,k,u:w[N-1]<b,t:!a?null:b?p>a&&p>b?1:p<a&&p<b?-1:0:p>a?1:-1};
   }catch(e){d.week={...o,at:Date.now(),err:1};throw e}finally{d.wb=0;mkShow()}
+}
+// Retracement levels as most charts show them: 0 at the high, 1 at the low.
+const mkFL=[[0,'#a3aaa5'],[.236,'#ff6b6b'],[.382,'#ffa733'],[.5,'#6fcf73'],[.618,'#2fc4a8'],[.786,'#35c9e0'],[.886,'#7fa8ff'],[1,'#a3aaa5']],mkLv=f=>mkFL.map(([r,k])=>({r,k,v:f.h-(f.h-f.l)*r}));
+function mkFib(c){
+  const d=mkD[c.k]?.day,f=d?.f,p=mkP(c).p,box=(t,x)=>`<div class="l"><span class="sub">Fib retracement levels${t}</span>${x}</div>`;if(!d||!p)return'';
+  if(!f)return box('',`<ul><li>${d.c&&d.f===undefined?'Loading…':'Needs at least two weeks of prices with a move of 10% or more'}</li></ul>`);
+  const L=mkLv(f),dt=t=>new Date(t*1e3).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),i=L.findIndex(x=>x.v<p),at=i<0?L.length:i,now=(f.h-p)/(f.h-f.l),row=x=>`<div><span${[.382,.5,.618].includes(x.r)?' class="k"':''} style="color:${x.k}">${x.r}</span><b>${px(x.v)}</b><span>${x.r===0?'<i>high, </i>'+dt(f.th):x.r===1?'<i>low, </i>'+dt(f.tl):(z=>Math.abs(z)>=100?'+'+nf(z)+'%':mkPc(z))((x.v/p-1)*100)}</span></div>`;
+  return box(`, last ${f.n>=175?'6 months':f.n+' days'}`,`<div class="mkf">${L.slice(0,at).map(row).join('')}<div class="nw"><span>Now</span><b>${px(p)}</b><span>${now<0?'above the high':now>1?'below the low':'at '+nf(now,2)}</span></div>${L.slice(at).map(row).join('')}</div><ul style="margin-top:8px"><li>0 is the highest price, 1 the lowest. Traders watch 0.382, 0.5 and 0.618 most of all. They say nothing certain about where the price turns.</li></ul>`);
 }
 function mkCyc(c){
   const o=mkD[c.k]?.week,q=mkP(c).p,box=(h,w,l)=>`<div class="l"><span class="sub">Big cycle, weeks</span><span class="n ${w}">${h}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
@@ -1260,7 +1272,7 @@ function mkBox(){
   const why=(o,u)=>!o?.r?[]:[[`Price ${['below','near','above'][o.r[0]+1]} its 50-${u} average`],[`20-${u} average ${['below','near','above'][o.r[1]+1]} the 50-${u} one`],[['Lower highs and lows','Highs and lows not in one direction','Higher highs and lows'][o.r[2]+1]]],box=(t,o,u,e)=>{const w=mkTr(o);return`<div><span class="sub">${t}</span><span class="n ${w[1]}">${!o&&e?'Not loaded':w[0]}</span><ul>${o?.new?`<li>Needs about 55 ${u}s of prices, there are ${o.n}</li>`:!o&&e?'<li>Trying again shortly</li>':why(o,u).map(x=>`<li>${x}</li>`).join('')}</ul></div>`};
   const lv=d?.r&&q.p?(()=>{const {dn,up}=d,z=dn&&up?Math.max(3,Math.min(97,(q.p-dn)/(up-dn)*100)):up?4:96;return`<div class="l"><span class="sub">A daily close outside these levels changes the picture</span><div class="mkR"><i style="left:${z}%"></i></div><div class="mkE"><span>Weaker below<b>${dn?px(dn):'no earlier low'}</b></span><span>Stronger above<b>${up?px(up):'no earlier high'}</b></span></div></div>`})():'';
   const b=mkM[0],rel=!c.main&&mk30(c)!=null&&mk30(b)!=null?mk30(c)-mk30(b):null;
-  $('mkI').innerHTML=box('Short term, hours',h,'hour',D.ehour)+box('Long term, days',d,'day',D.eday)+lv+mkCyc(c);
+  $('mkI').innerHTML=box('Short term, hours',h,'hour',D.ehour)+box('Long term, days',d,'day',D.eday)+lv+mkFib(c)+mkCyc(c);
   const w=[];if(rel!=null)w.push(`In 30 days ${c.s} did ${nf(Math.abs(rel))} points ${rel<0?'worse':'better'} than BTC.`);
   if(!c.main&&(q.vol!=null&&q.vol<1e4||q.liq!=null&&q.liq<75e3))w.push(`There is little trading or money in the pools (${big$(q.vol)} traded in 24h, ${big$(q.liq)} in pools). One buyer or seller can turn this around, so trust the trend and levels less.`);
   if(c.k==='PACK'&&S.locks?.[0]?.t>Date.now()&&S.locks[0].t-Date.now()<30*864e5)w.push($('lockT').textContent+'.');$('mkW').textContent=w.join(' ');mkDraw();if(!c.main)mkWeek(c).catch(()=>{});
@@ -1268,17 +1280,18 @@ function mkBox(){
 function mkDraw(){
   const s=$('mkS'),W=s.clientWidth,H=s.clientHeight,c=mkAll().find(c=>c.k===mkS),d=mkD[mkS]?.day;if(!W||!c)return;
   if(!(d?.c?.length>2)){$('mkT').hidden=true;$('mkK').textContent='';s._i=null;s.innerHTML=`<text x="22" y="${H/2}">${mkD[mkS]?.eday?'The chart could not be loaded now. Trying again shortly.':d?'Too few days of prices for a chart.':'Loading the chart…'}</text>`;return}
-  const l=d.c.slice(-mkN-1),a=d.a.slice(-mkN-1),N=l.length-1,lv=[[d.up,'var(--up)','Resistance',1],[d.dn,'var(--down)','Support',0]].filter(x=>x[0]&&x[0]<Math.max(...l)*1.6&&x[0]>Math.min(...l)/1.6),all=[...l,...lv.map(x=>x[0])],lo=Math.min(...all),hi=Math.max(...all),x=i=>i/N*(W-14),y=v=>26+(hi-v)/(hi-lo||1)*(H-70),C=c.col,day=i=>new Date((d.end-(N-i)*86400)*1e3).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+  const l=d.c.slice(-mkN-1),a=d.a.slice(-mkN-1),N=l.length-1,fb=mkFo&&d.f?mkLv(d.f).filter(q=>q.v<Math.max(...l)*1.12&&q.v>Math.min(...l)/1.12):[],lv=(mkFo&&d.f?[]:[[d.up,'var(--up)','Resistance',1],[d.dn,'var(--down)','Support',0]]).filter(x=>x[0]&&x[0]<Math.max(...l)*1.6&&x[0]>Math.min(...l)/1.6),all=[...l,...lv.map(x=>x[0]),...fb.map(x=>x.v)],lo=Math.min(...all),hi=Math.max(...all),x=i=>i/N*(W-14),y=v=>26+(hi-v)/(hi-lo||1)*(H-70),C=c.col,day=i=>new Date((d.end-(N-i)*86400)*1e3).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
   let o=`<defs><linearGradient id="mkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C}" stop-opacity=".36"/><stop offset="1" stop-color="${C}" stop-opacity="0"/></linearGradient><clipPath id="mkc"><rect width="${W}" height="${H-28}"/></clipPath></defs><path d="${mkLine(l,x,y)}L${x(N)} ${H-28}L0 ${H-28}Z" fill="url(#mkg)"/>`;
   const k=a.findIndex(v=>v!=null);if(k>=0&&k<N)o+=`<path d="${mkLine(a.slice(k),i=>x(i+k),y)}" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".8" clip-path="url(#mkc)"/>`;
   for(const [v,q] of lv)o+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${q}" stroke-dasharray="3 6" opacity=".85"/>`;
   o+=`<path d="${mkLine(l,x,y)}" fill="none" stroke="${C}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  let lb='';{let last=-99;for(const q of fb){const Y=y(q.v);o+=`<line x1="0" x2="${W}" y1="${Y}" y2="${Y}" stroke="${q.k}" stroke-dasharray="2 5" opacity=".9"/>`;if(Y-last>=16){last=Y;lb+=`<text x="22" y="${Y-4}" style="fill:${q.k};paint-order:stroke;stroke:var(--card);stroke-width:4px">${q.r}</text>`}}}
   // The name of a level goes where the lines leave most room.
   for(const [v,q,t,u] of lv){const Y=y(v)+(u?-8:18),gap=(z,X)=>{const i=Math.max(0,Math.min(N,X/(W-14)*N)),f=Math.floor(i),p=z[f],n=z[Math.min(N,f+1)];return p==null||n==null?1e9:Math.abs(y(p+(n-p)*(i-f))-Y+5)},free=f=>Math.min(...Array.from({length:16},(_,i)=>f-6+i*6).flatMap(X=>[gap(l,X),gap(a,X)])),X=[22,...Array.from({length:15},(_,i)=>W*(.1+i*.05))].sort((p,n)=>free(n)-free(p))[0];o+=`<text x="${X}" y="${Y}" style="fill:${q};paint-order:stroke;stroke:var(--card);stroke-width:4px">${t}</text>`}
-  for(const [i,n,X] of [[0,'start',22],[Math.round(N/2),'middle',x(N/2)],[N,'end',W-22]])o+=`<text x="${X}" y="${H-8}" text-anchor="${n}">${day(i)}</text>`;
+  o+=lb;for(const [i,n,X] of [[0,'start',22],[Math.round(N/2),'middle',x(N/2)],[N,'end',W-22]])o+=`<text x="${X}" y="${H-8}" text-anchor="${n}">${day(i)}</text>`;
   const j=mkAt==null?N:Math.min(N,mkAt);if(mkAt!=null)o+=`<line x1="${x(j)}" x2="${x(j)}" y1="10" y2="${H-28}" stroke="var(--ink)" opacity=".5"/>`;
   s.innerHTML=o+`<circle cx="${x(j)}" cy="${y(l[j])}" r="11" fill="${C}" opacity=".25"/><circle cx="${x(j)}" cy="${y(l[j])}" r="5" fill="${C}" stroke="var(--card)" stroke-width="2"/>`;
-  s._i=X=>Math.max(0,Math.min(N,Math.round(X/(W-14)*N)));s._n=N;s.setAttribute('aria-label',`Price chart of ${c.s}, ${N} days`);$('mkK').textContent=a.some(v=>v!=null)?'Grey line: 50-day average':'';
+  s._i=X=>Math.max(0,Math.min(N,Math.round(X/(W-14)*N)));s._n=N;s.setAttribute('aria-label',`Price chart of ${c.s}, ${N} days`);$('mkK').textContent=[a.some(v=>v!=null)&&'Grey line: 50-day average',mkFo&&(d.f?fb.length?'Coloured lines: Fib retracement levels':'No Fib retracement levels near the price':'No Fib retracement levels for this coin')].filter(Boolean).join(' · ');
   const t=$('mkT');t.hidden=mkAt==null;if(mkAt!=null){t.innerHTML=`<b>${px(l[j])}</b><br>${day(j)}${a[j]==null?'':' · 50-day average '+px(a[j])}`;const w=t.offsetWidth;t.style.left=Math.max(8,Math.min(W-w-8,x(j)-w/2))+'px'}
 }
 const jobs={Market:market2,DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Big wallets':big,'Coin prices':coins,Projects:projects,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
@@ -1308,6 +1321,7 @@ $('goalN').oninput=e=>{const m=e.target.value.trim().toLowerCase().match(/^\$?([
   if(m)n=m[2]?parseFloat(m[1].replace(',','.'))*{k:1e3,m:1e6}[m[2]]:+m[1].replace(/\D/g,'');goalX=n>0&&n<1e12?n:0;store.set('goalX',goalX);myWhat()};
 // The block with all coins only shows while My PACK is open.
 $('mine').ontoggle=()=>$('coins').hidden=!$('mine').open;
+$('mkFb').setAttribute('aria-pressed',mkFo);$('mkFb').onclick=()=>{mkFo=!mkFo;store.set('mkfib',mkFo);$('mkFb').setAttribute('aria-pressed',mkFo);mkDraw()};
 seg('mkD',[[30,'30 days'],[90,'90 days']],mkN,v=>{mkN=+v;mkAt=null;mkDraw()});
 for(const i of ['mkP1','mkP2','mkZ'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;mkS=b.dataset.k;mkAt=null;mkShow();mkQueue();const q=$('mkB').getBoundingClientRect();if(q.top>innerHeight*.55||q.top<0)$('mkB').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 {const e=$('mkS'),m=v=>{mkAt=e._i?.(v.clientX-e.getBoundingClientRect().left)??null;mkDraw()},o=()=>{mkAt=null;mkDraw()};e.onpointermove=e.onpointerdown=m;e.onpointerleave=e.onblur=o;e.onkeydown=v=>{const k={ArrowLeft:-1,ArrowRight:1}[v.key];if(k&&e._i){v.preventDefault();mkAt=Math.max(0,Math.min(e._n,(mkAt??e._n)+k));mkDraw()}}}
