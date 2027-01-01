@@ -159,6 +159,18 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
   .cards td.r{order:0;width:1.3em}.cards td.m{order:1;flex:1 1 40%;color:var(--ink);font-size:15px}.cards td.v{order:2;flex:0 1 auto;color:var(--ink);font:500 17px var(--num)}
   .cards td.w{min-width:0;flex:1 1 100%;white-space:normal}.cards td.skip{display:none}.cards td .nm{display:inline;margin-left:6px}.cards td.m .nm{display:block;margin-left:0}
 }
+/* Market */
+.mkG{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}.mkG>*{grid-column:1/-1}.mkH{display:grid;align-content:center;gap:10px}.mkH h3{font-size:clamp(24px,3.4vw,34px);line-height:1.12;text-wrap:balance}.mkH p{margin:0;color:var(--mute);max-width:58ch}
+.mkD{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mkM{display:grid;justify-items:center;align-content:start;text-align:center;padding:16px 10px 14px}.mkM svg{width:100%;max-width:210px;display:block}.mkM .v{font:500 32px/1 var(--num);margin-top:-38px}.mkM .w{font:500 18px/1.2 var(--num);margin-top:8px}.mkM h3{font:500 14px Inter,sans-serif;color:var(--mute);margin-bottom:8px}.mkM .sub{font-size:13px;line-height:1.45}
+.mkP{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mkP+h3,.mkP~h3{margin:6px 0 -4px}
+.mkP button{--c:var(--lime);display:grid;gap:8px;text-align:left;height:auto;min-height:0;padding:12px;border-radius:16px;font-size:14px;overflow:hidden}.mkP button:hover{border-color:var(--c)}.mkP button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 13%,var(--card));border-color:var(--c)}
+.mkP .a{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}.mkP .a b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.mkP .fc{width:28px;height:28px;font-size:14px}.mkP svg{display:block;width:100%;height:32px}.mkP .b{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px}.mkP .b b{font:500 17px var(--num)}.mkP .t{font-size:13px;color:var(--mute)}
+.mkB{scroll-margin-top:84px;--c:var(--lime);border-radius:20px}.mkB .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:12px}.mkB .q{font:500 clamp(36px,5.4vw,50px)/1.1 var(--num);margin:4px 0 8px}.card.mkB{--p:22px;padding-inline:var(--p);overflow:hidden}.mkC{position:relative;margin:12px calc(var(--p)*-1) 0}.mkC svg{display:block;width:100%;height:clamp(250px,30vw,340px);touch-action:pan-y}.mkC text{font:500 13px Inter,sans-serif;fill:var(--mute)}
+.mkT{position:absolute;top:2px;pointer-events:none;background:var(--ink);color:#0b0d0c;border-radius:10px;padding:6px 12px;font-size:13px;line-height:1.4;white-space:nowrap}.mkT[hidden]{display:none}.mkT b{font:500 17px var(--num)}
+.mkQ{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mkQ>div{background:var(--bg);border-radius:14px;padding:14px}.mkQ .n{display:block;text-align:left;font:500 20px/1.2 var(--num);margin:4px 0 6px}.mkQ ul{margin:0;padding:0;list-style:none;font-size:13px;color:var(--mute);display:grid;gap:3px}.mkQ .l{grid-column:1/-1}.mkR{position:relative;height:12px;border-radius:9px;margin:18px 0 14px;background:linear-gradient(90deg,#ff7b70,#4b302d 38%,#2f4a2b 62%,#86e05c)}.mkR i{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--ink);border:6px solid var(--c);transform:translate(-50%,-50%)}.mkE{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}.mkE b{display:block;font:500 18px var(--num);color:var(--ink)}.mkE span+span{text-align:right}
+.mkN{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#2a2110;color:#ffdc9a;font-size:14px}.mkN:empty{display:none}.mk .up{color:var(--up)}.mk .down{color:var(--down)}
+@media(min-width:700px){.mkP{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}.mkP.m4{grid-template-columns:repeat(4,1fr)}}@media(min-width:1000px){.mkG>.mkH{grid-column:span 6}.mkG>.mkD{grid-column:span 6}}@media(max-width:700px){.card.mkB{--p:16px}}@media(max-width:400px){.mkM .v{font-size:27px;margin-top:-32px}.mkM .w{font-size:16px}}
+@media(max-width:920px){nav button{flex:1 1 auto!important;font-size:11.5px!important}}@media(max-width:400px){nav button{font-size:11px!important}}@media(max-width:340px){nav button{font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media print{@page{size:A3 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.ico,.ib,.seg,details:not(.strip){display:none!important}header{position:static}.card{break-inside:avoid}h2{break-after:avoid}}
 </style>
@@ -178,6 +190,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     <button role="tab" id="t-trace" aria-controls="p-trace"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500"/></svg>Trace</button>
     <button role="tab" id="t-trades" aria-controls="p-trades"><svg viewBox="0 0 24 24"><path d="M7 4v15M3.500 15.500 7 19l3.500-3.500M17 20V5M13.500 8.500 17 5l3.500 3.500"/></svg>Trades</button>
     <button role="tab" id="t-community" aria-controls="p-community"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.500 4v-4H4z"/></svg>Social</button>
+    <button role="tab" id="t-market" aria-controls="p-market"><svg viewBox="0 0 24 24"><path d="M3.500 17a8.500 8.500 0 0 1 17 0M12 17l4-5.500"/></svg>Market</button>
     <button role="tab" id="t-projects" aria-controls="p-projects"><svg viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.700.7-4.200 3.900 1.100 5.600L12 16.600l-5.100 2.800 1.100-5.600L3.800 9.900l5.700-.7z"/></svg>Projects</button>
   </nav>
 </header>
@@ -225,6 +238,22 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
+<section class="panel mk" id="p-market" role="tabpanel" aria-labelledby="t-market" hidden>
+  <h2>Market</h2>
+  <div class="mkG">
+    <div class="card mkH"><h3 id="mkH">Reading the market…</h3><p id="mkL"></p></div>
+    <div class="mkD"><div class="card mkM"><h3>Trend of the big four</h3><svg viewBox="0 0 240 128" id="mkG1" aria-hidden="true"></svg><div class="v" id="mkV1">–</div><div class="w" id="mkW1"></div><p class="sub" id="mkS1"></p></div>
+      <div class="card mkM"><h3>Fear and greed</h3><svg viewBox="0 0 240 128" id="mkG2" aria-hidden="true"></svg><div class="v" id="mkV2">–</div><div class="w" id="mkW2"></div><p class="sub" id="mkS2"></p></div></div>
+    <div class="mkP m4" id="mkP1" role="group" aria-label="The big four"></div>
+    <h3>PACK and the projects I follow</h3>
+    <div class="mkP" id="mkP2" role="group" aria-label="PACK and the projects I follow"></div>
+    <p class="sub" id="mkX" style="margin:0"></p>
+    <div class="card mkB" id="mkB"><div class="hd"><div><div class="sub" id="mkN" style="margin:0"></div><div class="q" id="mkQ"></div><span class="pill" id="mkC"></span> <span class="sub" id="mkO"></span></div><div class="seg" id="mkD"></div></div>
+      <div class="mkC"><svg id="mkS" tabindex="0" role="img" aria-label="Price chart"></svg><div class="mkT" id="mkT" hidden></div></div><p class="sub" id="mkK"></p>
+      <div class="mkQ" id="mkI"></div><p class="mkN" id="mkW"></p></div>
+    <p class="sub">The labels follow fixed rules and describe what the price does now. They are not a forecast and not advice. Prices: Binance or Coinbase for the big four, GeckoTerminal and DexScreener for the rest. Fear and greed: <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">alternative.me ↗</a>, about Bitcoin, once a day.</p>
+  </div>
+</section>
 <section class="panel" id="p-projects" role="tabpanel" aria-labelledby="t-projects" hidden>
   <h2>Projects</h2>
   <div class="card" id="pjC"><div class="seg fit" id="pjT" role="group" aria-label="Choose a view"><button type="button" data-v="list" aria-pressed="true">My list</button><button type="button" data-v="scan" aria-pressed="false">Scan a coin</button><button type="button" data-v="cmp" aria-pressed="false">Compare</button></div>
@@ -451,8 +480,13 @@ function amount(t){
 // Bitcoin and the like are priced through a coin on another network; naming that network would confuse.
 const coNet=c=>BASIC.some(b=>b[3]===c.a)?'':' · '+esc(c.c);
 const amt=n=>n?n.toLocaleString('en-US',{maximumFractionDigits:8}):'';
-// The most traded pool per coin gives the price.
-function pools(P){const m=new Map;for(const p of P||[]){if(!(p.priceUsd>0))continue;const k=coKey(p.chainId,p.baseToken.address),o=m.get(k);if(!o||(p.liquidity?.usd||0)>(o.liquidity?.usd||0))m.set(k,p)}return m}
+// Leaves out pools whose price is far from where most trades happen: a pool against an odd coin can show a made-up price and a huge amount of money.
+function sane(l){
+  const n=p=>(p.txns?.h24?.buys||0)+(p.txns?.h24?.sells||0)+.001,o=[...l].sort((a,b)=>a.priceUsd-b.priceUsd),half=o.reduce((s,p)=>s+n(p),0)/2;let t=0;const mid=+o.find(p=>(t+=n(p))>=half)?.priceUsd;
+  return l.length<3||!mid?l:l.filter(p=>p.priceUsd<mid*2&&p.priceUsd>mid/2);
+}
+// The pool with most money gives the price.
+function pools(P){const g=new Map,m=new Map;for(const p of P||[]){if(!(p.priceUsd>0))continue;const k=coKey(p.chainId,p.baseToken.address);g.has(k)?g.get(k).push(p):g.set(k,[p])}for(const [k,l] of g)m.set(k,sane(l).reduce((o,p)=>(p.liquidity?.usd||0)>(o.liquidity?.usd||0)?p:o));return m}
 // Second source, for quiet coins that DexScreener leaves out. It has its own names for some networks.
 const GN='https://api.geckoterminal.com/api/v2/',NET={ethereum:'eth',polygon:'polygon_pos',avalanche:'avax'},netBack=n=>Object.keys(NET).find(k=>NET[k]===n)||n;
 const gtPool=a=>({ch:a?.price_change_percentage?.h24==null?null:+a.price_change_percentage.h24,q:+a?.volume_usd?.h24===0});
@@ -508,7 +542,7 @@ function pjFace(c){
 document.addEventListener('error',e=>{const i=e.target;if(!i.matches?.('.fc img'))return;const f=i.dataset.f;if(f){delete i.dataset.f;i.src=f}else i.remove()},true);
 // All pools of one coin: the largest gives the price, volume and trades are added up.
 async function pjRead(c){
-  const l=(await get(`${DS}token-pairs/v1/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`)||[]).filter(p=>p.priceUsd>0&&coKey(p.chainId,p.baseToken.address)===pjK(c)).sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0)),p=l[0];if(!p)return null;
+  const l=sane((await get(`${DS}token-pairs/v1/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`)||[]).filter(p=>p.priceUsd>0&&coKey(p.chainId,p.baseToken.address)===pjK(c))).sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0)),p=l[0];if(!p)return null;
   const sum=f=>l.reduce((s,x)=>s+(+f(x)||0),0),i=l.find(x=>x.info)?.info||{},st=l.map(x=>x.pairCreatedAt).filter(Boolean);
   return{p:+p.priceUsd,ch:fin(p.priceChange?.h24),h1:fin(p.priceChange?.h1),h6:fin(p.priceChange?.h6),mc:fin(p.marketCap),fdv:fin(p.fdv),vol:sum(x=>x.volume?.h24),liq:sum(x=>x.liquidity?.usd),b:sum(x=>x.txns?.h24?.buys),s:sum(x=>x.txns?.h24?.sells),t0:st.length?Math.min(...st):null,pool:p.pairAddress,pools:l.map(x=>x.pairAddress.toLowerCase()),img:pjImg(i.imageUrl),site:web(i.websites?.[0]?.url),...Object.fromEntries([['x','twitter'],['tg','telegram'],['dc','discord']].map(([k,t])=>[k,web(i.socials?.find(s=>s.type===t)?.url)]))};
 }
@@ -521,7 +555,7 @@ async function pjGecko(c){
 let pjAt=0;
 const pjPut=(c,d)=>{const k=pjK(c),{risk,line,cl,copy,soc}=pjD.get(k)||{};pjD.set(k,d?{...d,at:Date.now(),risk,line,cl,copy,soc}:{...pjD.get(k),no:true})};
 async function projects(){
-  if(document.body.dataset.tab!=='projects'||!projl.length)return;
+  if(!['projects','market'].includes(document.body.dataset.tab)||!projl.length)return;
   const first=!projl.some(c=>pjD.has(pjK(c))),todo=[...projl],miss=[];let bad=null;
   const put=(c,d)=>{pjPut(c,d);if(d?.img)c.img=d.img;if(d&&!(c.p0>0)){c.p0=d.p;c.at=Date.now()}};
   await Promise.all(Array.from({length:6},async()=>{for(let c;c=todo.shift();)try{const d=await pjRead(c);if(d)put(c,d);else miss.push(c)}catch(e){bad=e}}));
@@ -530,7 +564,7 @@ async function projects(){
   if(miss.length&&pjD.size)show(first);
   for(const c of miss)try{put(c,await pjGecko(c))}catch(e){if(/404/.test(e.message))put(c,null);else bad=e}
   pjAt=Date.now();show(first&&!pjO);
-  if(pjO)pjMore(pjO);if(bad)throw bad;
+  mkShow();mkQueue();if(pjO&&document.body.dataset.tab==='projects')pjMore(pjO);if(bad)throw bad;
 }
 // Risk check of an opened coin. Same sources and limits as the check in Altcoin Radar.
 const GP={ethereum:1,robinhood:4663,base:8453,bsc:56,arbitrum:42161,polygon:137,avalanche:43114,optimism:10,unichain:130,linea:59144,sonic:146,berachain:80094,monad:143};
@@ -855,7 +889,7 @@ function daysDraw(){
   if(!S.days)return;const sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0;
   $('days').innerHTML=S.days.slice(-30).reverse().map(r=>{const q=led?.day&&{b:0,s:0,...led.day[r.t]},n=q&&q.b-q.s;return `<tr><td class="m">${dU(r.t)}${r.live?' (so far)':''}<td class="n v">${px(r.c)}<td class="n" data-l="Market cap">${sup?usd(r.c*sup):'–'}<td class="n" data-l="Bought">${q?usd(q.b):'–'}<td class="n" data-l="Sold">${q?usd(q.s):'–'}<td class="n" data-l="Difference">${q?(n<0?'−':'+')+usd(Math.abs(n)):'–'}<td class="n" data-l="Volume">${usd(r.v)}</tr>`}).join('');
 }
-function draw(){
+function draw(){mkDraw();
   histDraw();pressDraw();if(!S.days)return;const fit=Math.floor((Math.max(280,$('lineP').clientWidth)-90)/5),line=candles(range).slice(-fit),sup=S.dex?S.dex.marketCap/S.dex.priceUsd:0,cap=metric==='cap'&&sup;
   $('lineT').textContent=`Price · ${range===1?'24-hour':range+'-day'} ${cap?'market cap ':''}candles`;
   plot($('lineP'),line,r=>cap?r.c*sup:r.c,(v,a)=>cap?(a?comp(v):usd(v)):px(a?+v.toPrecision(3):v),'candle',ownMarks(line,cap?sup:1));
@@ -1085,7 +1119,106 @@ function lockBox(){
   $('lockB').innerHTML=a.map(l=>{const r=(S.top||[]).findIndex(x=>x.address.hash.toLowerCase()===l.owner);
     return `<div class="foot"><div>Unlock date<b>${esc(new Date(l.t).toLocaleString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</b></div><div>Share of supply<b>${nf(l.v/1e7,1)}%</b></div><div>Value now<b>${S.price?'≈ '+usd(l.v*S.price):'–'}</b></div><div>Pool liquidity<b>${S.dex?usd(S.dex.liquidity?.usd||0):'–'}</b></div><div>Label<b>${esc(l.name||'none')}</b></div><div>Owner${r>=0?', holder #'+(r+1):''}<b>${wal(l.owner)}</b></div></div>${l.steps?'<p class="sub">Released in steps, starting on this date.</p>':''}`}).join('')+'<p class="sub" style="margin-top:10px">The owner has to withdraw it: unlocking does not mean selling. The owner can also extend the lock.</p>';
 }
-const jobs={DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Big wallets':big,'Coin prices':coins,Projects:projects,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
+// Market: trend of the big four, PACK and the projects the visitor follows, all worked out on this device.
+// Trend, for candles of a day (long) and an hour (short): price against the average of 50, average of 20 against that of 50, and the highs and lows.
+const mkM=BASIC.map(([s,n,c,a],i)=>({k:s,s,n,c,a,main:1,col:['#ff9f2e','#8ea2ff','#c08bff','#ffd23f'][i]})),mkCol=['#5fd3c4','#ff8fb3','#7fc4ff','#ffb46b','#d5a6ff','#9be58a','#f2d16b','#ff9d8a'],mkD={},mkW={};
+let mkS='BTC',mkN=30,mkAt=null,mkF=null,mkBusy=0,mkOld=store.get('mkt',{});if(!mkOld||typeof mkOld!=='object'||Array.isArray(mkOld))mkOld={};
+const mkAll=()=>[...mkM,{k:'PACK',s:'PACK',n:'PACK on Robinhood Chain',c:'robinhood',a:T,col:'#b8f22e'},...projl.filter(c=>!isBasic(c)&&pjK(c)!==coKey('robinhood',T)).map((c,i)=>({k:pjK(c),s:c.s,n:c.n,c:c.c,a:c.a,img:c.img,p:c,col:mkCol[i%mkCol.length]}))];
+const mkR=c=>c.k==='PACK'?S.price?{p:S.price,ch:S.dex?.priceChange?.h24??null,pool:POOL,liq:S.dex?.liquidity?.usd,vol:S.dex?.volume?.h24}:{pool:POOL}:c.main?{}:pjD.get(c.k)||{};
+const mkP=c=>{const d=mkD[c.k],q=mkR(c);return{p:q.p??d?.day?.p??d?.p,ch:q.ch??d?.ch,...(q.pool?{pool:q.pool,liq:q.liq,vol:q.vol}:{})}};
+// Turns candles [time, open, high, low, close] into the figures on screen. Missing candles repeat the last price; the running candle counts as price only.
+function mkCalc(raw,step,z){
+  const m=new Map(raw.filter(x=>x[4]>0).map(x=>[x[0],x])),t=[...m.keys()].sort((a,b)=>a-b);if(t.length<4)return{n:t.length,new:true};
+  const L=[];for(let i=t[0];i<=t.at(-1);i+=step){const q=L.at(-1)?.[4];L.push(m.get(i)||[i,q,q,q,q])}
+  const now=L.at(-1)[4],D=L.slice(0,-1),c=D.map(x=>x[4]),h=D.map(x=>Math.min(x[2],1.5*Math.max(x[1],x[4]))),l=D.map(x=>Math.max(x[3],Math.min(x[1],x[4])/1.5)),i=c.length-1,avg=(n,e=i)=>e+1<n?null:c.slice(e-n+1,e+1).reduce((a,b)=>a+b)/n;
+  const o={p:now,n:c.length,end:L.at(-1)[0],c:L.slice(-91).map(x=>+x[4].toPrecision(6)),a:L.slice(-91).map((_,k,w)=>{const v=k<w.length-1?avg(50,L.length-w.length+k):c.length<50?null:(c.slice(-49).reduce((a,b)=>a+b)+now)/50;return v&&+v.toPrecision(6)})};
+  if(c.length<55)return{...o,new:true};
+  const a=avg(20),b=avg(50),s=(x,y)=>x>y*(1+z)?1:x<y*(1-z)?-1:0,hi=(f,g)=>Math.max(...h.slice(f,g)),lo=(f,g)=>Math.min(...l.slice(f,g)),H=s(hi(-10),hi(-20,-10)),W=s(lo(-10),lo(-20,-10)),r=[s(now,b),s(a,b),H===W?H:0],sum=r[0]+r[1]+r[2];
+  let atr=0;for(let k=i-13;k<=i;k++)atr+=Math.max(h[k]-l[k],Math.abs(h[k]-c[k-1]),Math.abs(l[k]-c[k-1]))/14;
+  // Levels: turning points of the last half year; those close together count as one.
+  const P=[],G=[];for(let k=3;k<=i-3;k++){if(h[k]===Math.max(...h.slice(k-3,k+4)))P.push(h[k]);if(l[k]===Math.min(...l.slice(k-3,k+4)))P.push(l[k])}
+  for(const v of P.sort((x,y)=>x-y)){const q=G.at(-1);if(q&&v-q.v<atr*.6){q.v=(q.v*q.n+v)/(q.n+1);q.n++}else G.push({v,n:1})}
+  return{...o,t:sum>1?1:sum<-1?-1:0,r,up:G.find(x=>x.v>now+atr*.5)?.v??null,dn:G.filter(x=>x.v<now-atr*.5).at(-1)?.v??null};
+}
+async function mkBig(c,f){
+  const d=f==='day';
+  try{return(await get(`https://data-api.binance.vision/api/v3/klines?symbol=${c.s}USDT&interval=${d?'1d':'1h'}&limit=${d?181:200}`)).map(x=>[x[0]/1000,+x[1],+x[2],+x[3],+x[4]])}
+  catch{return(await get(`https://api.exchange.coinbase.com/products/${c.s}-USD/candles?granularity=${d?86400:3600}`)).slice(0,d?181:200).map(x=>[x[0],x[3],x[2],x[1],x[4]])}
+}
+const mkGt=(c,f,pool)=>get(`${GN}networks/${encodeURIComponent(NET[c.c]||c.c)}/pools/${encodeURIComponent(pool)}/ohlcv/${f}?limit=${f==='day'?181:200}&currency=usd&token=${encodeURIComponent(c.a)}`).then(r=>(r.data?.attributes?.ohlcv_list||[]).map(x=>x.slice(0,5)));
+const mkFresh=(c,f)=>{const o=mkD[c.k]?.[f];return o&&Date.now()-o.at<(c.main?24e4:f==='day'?108e5:18e5)};
+async function mkLoad(c,f){
+  if(mkFresh(c,f))return;const pool=c.main?1:mkP(c).pool;if(!pool)return;const key=c.k+f;if(mkW[key])return mkW[key];
+  return mkW[key]=(async()=>{try{
+    const r=c.main?await mkBig(c,f):await mkGt(c,f,pool),o={...mkCalc(r,f==='day'?86400:3600,f==='day'?.02:.005),at:Date.now()},d=mkD[c.k]||={};d[f]=o;delete d['e'+f];
+    if(f==='hour'&&c.main&&o.c?.length>24){d.p=o.p;d.ch=(o.p/o.c.at(-25)-1)*100}
+    if(f==='day'&&!c.main){const k=new Set(mkAll().map(x=>x.k));for(const x in mkOld)if(!k.has(x))delete mkOld[x];mkOld[c.k]=o;store.set('mkt',mkOld)}
+  }catch(e){(mkD[c.k]||={})['e'+f]=1;throw e}finally{delete mkW[key];mkShow()}})();
+}
+// The source of the smaller coins refuses many requests at once, so they come one by one; what was read stays for three hours.
+async function mkQueue(){
+  if(mkBusy)return;mkBusy=1;let gap;const tried={};
+  try{for(;;){if(document.hidden||document.body.dataset.tab!=='market')return;
+    const sel=mkAll().find(c=>c.k===mkS),l=[...(sel&&!sel.main?[[sel,'day'],[sel,'hour']]:[]),...mkAll().filter(c=>!c.main).map(c=>[c,'day'])],j=l.find(([c,f])=>mkP(c).pool&&!mkFresh(c,f)&&(tried[c.k+f]||0)<3);if(!j)return;
+    try{await mkLoad(...j);gap=5000}catch{tried[j[0].k+j[1]]=(tried[j[0].k+j[1]]||0)+1;gap=2e4}
+    await new Promise(r=>setTimeout(r,gap))}}finally{mkBusy=0;mkShow()}
+}
+async function market2(){
+  if(document.body.dataset.tab!=='market')return;
+  for(const k in mkOld)if(!mkD[k]?.day&&mkOld[k]?.c)(mkD[k]||={}).day=mkOld[k];mkShow();
+  const jobs=[...mkM.flatMap(c=>[mkLoad(c,'day'),mkLoad(c,'hour')]),(async()=>{if(!mkF||Date.now()-mkF.at>18e5)mkF={at:Date.now(),l:(await get('https://api.alternative.me/fng/?limit=31')).data.map(x=>+x.value).filter(Number.isFinite)};mkShow()})()];
+  mkQueue();const bad=(await Promise.allSettled(jobs)).find(x=>x.status==='rejected');if(bad)throw bad.reason;
+}
+const mkWd={1:['▲ Rising','up'],'-1':['▼ Falling','down'],0:['● Neutral','']},mkTr=o=>!o?['Loading…','']:o.new?['Too new','']:mkWd[o.t];
+const mkLine=(l,x,y)=>'M'+l.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L');
+function mkArc(id,v){
+  const P=v=>{const r=Math.PI*(1-v);return[120+96*Math.cos(r),116-96*Math.sin(r)].map(z=>z.toFixed(1))},K=['#ff7b70','#d9855a','#8a8f6a','#7fbf5c','#86e05c'];
+  $(id).innerHTML=K.map((c,i)=>`<path d="M${P(i/5+.012)}A96 96 0 0 1 ${P((i+1)/5-.012)}" fill="none" stroke="${c}" stroke-width="15"${v==null?' opacity=".3"':''}/>`).join('')+(v==null?'':`<circle cx="${P(v)[0]}" cy="${P(v)[1]}" r="13" fill="var(--ink)" stroke="var(--card)" stroke-width="5"/>`);
+}
+const mkFg=v=>v<25?'Extreme fear':v<45?'Fear':v<=55?'Neutral':v<=75?'Greed':'Extreme greed',mk30=c=>{const l=mkD[c.k]?.day?.c;return l?.length>30?(l.at(-1)/l.at(-31)-1)*100:null},mkPc=v=>`${v<0?'−':'+'}${nf(Math.abs(v),1)}%`;
+function mkShow(){
+  if(document.body.dataset.tab!=='market')return;const A=mkAll(),B=mkM.filter(c=>mkD[c.k]?.day?.r),L=mkM.flatMap(c=>['day','hour'].map(f=>mkD[c.k]?.[f]).filter(o=>o?.r).map(o=>o.t));
+  if(!A.some(c=>c.k===mkS))mkS='BTC';
+  if(L.length){const q=L.reduce((a,b)=>a+b,0)/L.length,n=t=>L.filter(x=>x===t).length;mkArc('mkG1',(q+1)/2);$('mkV1').textContent=Math.round((q+1)*50);$('mkW1').textContent=q<=-.6?'Strongly falling':q<-.2?'Falling':q<=.2?'Neutral':q<.6?'Rising':'Strongly rising';$('mkS1').textContent=`${n(1)} rising, ${n(0)} neutral, ${n(-1)} falling`}else mkArc('mkG1',null);
+  const F=mkF?.l;if(F?.length){mkArc('mkG2',F[0]/100);$('mkV2').textContent=F[0];$('mkW2').textContent=mkFg(F[0]);$('mkS2').textContent=[[1,'Yesterday'],[7,'a week ago'],[30,'a month ago']].filter(x=>F[x[0]]!=null).map(([i,t])=>`${t} ${F[i]}`).join(', ')}else mkArc('mkG2',null);
+  const R=B.map(c=>[c.s,mk30(c)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);
+  if(R.length>1){const u=R.filter(x=>x[1]>0).length,ab=B.filter(c=>{const d=mkD[c.k].day;return d.p>d.a.at(-1)}).map(c=>c.s);
+    $('mkH').textContent=!u?`The market is down this month, ${R[0][0]} holds up best`:u===R.length?`The market is up this month, ${R[0][0]} leads`:`A mixed month, ${R[0][0]} leads`;
+    $('mkL').textContent=`In 30 days: ${R.map(([s,v])=>`${s} ${mkPc(v)}`).join(', ')}. ${ab.length===R.length?'All':ab.length||'None'} of them ${ab.length===1?`(${ab[0]}) is`:'are'} above the 50-day average.`}
+  const tile=c=>{const q=mkP(c),d=mkD[c.k]?.day,l=d?.c?.slice(-31)||[],a=Math.min(...l),b=Math.max(...l)-a||1,w=mkTr(d),wait=!d&&!q.p&&!mkR(c).no;
+    return`<button type="button" data-k="${esc(c.k)}" aria-pressed="${c.k===mkS}" style="--c:${c.col}"><span class="a">${c.k==='PACK'?'<span class="fc" aria-hidden="true">P<img src="icon.png" alt=""></span>':pjFace(c)}<b>${esc(c.s)}</b></span><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">${l.length>2?`<path d="${mkLine(l,i=>i/(l.length-1)*100,v=>30-(v-a)/b*28)}" fill="none" stroke="${c.col}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}</svg><span class="b"><b>${q.p?px(q.p):wait?'…':'–'}</b>${q.p?chT(q.ch):''}</span><span class="t">${d?`<span class="${w[1]}">${w[0]}</span>${d.new?' for a trend':', long term'}`:mkD[c.k]?.eday||mkR(c).no||q.p&&!mkP(c).pool&&!c.main?'No trend now':'Trend loading…'}</span></button>`};
+  for(const [id,l] of [['mkP1',mkM],['mkP2',A.filter(c=>!c.main)]]){const e=$(id),f=e.contains(document.activeElement)&&document.activeElement.dataset.k,h=l.map(tile).join('');if(e._h!==h){e._h=h;e.innerHTML=h;if(f)[...e.children].find(b=>b.dataset.k===f)?.focus({preventScroll:true})}}
+  $('mkX').textContent=projl.some(c=>!isBasic(c))?'':'Coins you add under Projects show up here too.';mkBox();
+}
+function mkBox(){
+  const c=mkAll().find(c=>c.k===mkS);if(!c)return;const q=mkP(c),D=mkD[c.k]||{},d=D.day,h=D.hour,l=d?.c;$('mkB').style.setProperty('--c',c.col);
+  $('mkN').textContent=c.main?`${c.n} · ${c.s}`:c.k==='PACK'?c.n:`${c.s} · ${c.n}`;$('mkQ').textContent=q.p?px(q.p):'…';$('mkC').className='pill '+(q.ch>0?'up':q.ch<0?'down':'');$('mkC').textContent=q.ch==null?'24h change unknown':`${mkPc(q.ch)} in 24h`;
+  $('mkO').textContent=l?[7,30].filter(n=>l.length>n).map(n=>`${n} days ${mkPc((l.at(-1)/l.at(-n-1)-1)*100)}`).join(', '):'';
+  const why=(o,u)=>!o?.r?[]:[[`Price ${['below','near','above'][o.r[0]+1]} its 50-${u} average`],[`20-${u} average ${['below','near','above'][o.r[1]+1]} the 50-${u} one`],[['Lower highs and lows','Highs and lows not in one direction','Higher highs and lows'][o.r[2]+1]]],box=(t,o,u,e)=>{const w=mkTr(o);return`<div><span class="sub">${t}</span><span class="n ${w[1]}">${!o&&e?'Not loaded':w[0]}</span><ul>${o?.new?`<li>Needs about 55 ${u}s of prices, there are ${o.n}</li>`:!o&&e?'<li>Trying again shortly</li>':why(o,u).map(x=>`<li>${x}</li>`).join('')}</ul></div>`};
+  const lv=d?.r&&q.p?(()=>{const {dn,up}=d,z=dn&&up?Math.max(3,Math.min(97,(q.p-dn)/(up-dn)*100)):up?4:96;return`<div class="l"><span class="sub">A daily close outside these levels changes the picture</span><div class="mkR"><i style="left:${z}%"></i></div><div class="mkE"><span>Weaker below<b>${dn?px(dn):'no earlier low'}</b></span><span>Stronger above<b>${up?px(up):'no earlier high'}</b></span></div></div>`})():'';
+  const b=mkM[0],rel=!c.main&&mk30(c)!=null&&mk30(b)!=null?mk30(c)-mk30(b):null;
+  $('mkI').innerHTML=box('Short term, hours',h,'hour',D.ehour)+box('Long term, days',d,'day',D.eday)+lv;
+  const w=[];if(rel!=null)w.push(`In 30 days ${c.s} did ${nf(Math.abs(rel))} points ${rel<0?'worse':'better'} than BTC.`);
+  if(!c.main&&(q.vol!=null&&q.vol<1e4||q.liq!=null&&q.liq<75e3))w.push(`There is little trading or money in the pools (${big$(q.vol)} traded in 24h, ${big$(q.liq)} in pools). One buyer or seller can turn this around, so trust the trend and levels less.`);
+  if(c.k==='PACK'&&S.locks?.[0]?.t>Date.now()&&S.locks[0].t-Date.now()<30*864e5)w.push($('lockT').textContent+'.');$('mkW').textContent=w.join(' ');mkDraw();
+}
+function mkDraw(){
+  const s=$('mkS'),W=s.clientWidth,H=s.clientHeight,c=mkAll().find(c=>c.k===mkS),d=mkD[mkS]?.day;if(!W||!c)return;
+  if(!(d?.c?.length>2)){$('mkT').hidden=true;$('mkK').textContent='';s._i=null;s.innerHTML=`<text x="22" y="${H/2}">${mkD[mkS]?.eday?'The chart could not be loaded now. Trying again shortly.':d?'Too few days of prices for a chart.':'Loading the chart…'}</text>`;return}
+  const l=d.c.slice(-mkN-1),a=d.a.slice(-mkN-1),N=l.length-1,lv=[[d.up,'var(--up)','Resistance',1],[d.dn,'var(--down)','Support',0]].filter(x=>x[0]&&x[0]<Math.max(...l)*1.6&&x[0]>Math.min(...l)/1.6),all=[...l,...lv.map(x=>x[0])],lo=Math.min(...all),hi=Math.max(...all),x=i=>i/N*(W-14),y=v=>26+(hi-v)/(hi-lo||1)*(H-70),C=c.col,day=i=>new Date((d.end-(N-i)*86400)*1e3).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+  let o=`<defs><linearGradient id="mkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C}" stop-opacity=".36"/><stop offset="1" stop-color="${C}" stop-opacity="0"/></linearGradient><clipPath id="mkc"><rect width="${W}" height="${H-28}"/></clipPath></defs><path d="${mkLine(l,x,y)}L${x(N)} ${H-28}L0 ${H-28}Z" fill="url(#mkg)"/>`;
+  const k=a.findIndex(v=>v!=null);if(k>=0&&k<N)o+=`<path d="${mkLine(a.slice(k),i=>x(i+k),y)}" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".8" clip-path="url(#mkc)"/>`;
+  for(const [v,q] of lv)o+=`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${q}" stroke-dasharray="3 6" opacity=".85"/>`;
+  o+=`<path d="${mkLine(l,x,y)}" fill="none" stroke="${C}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // The name of a level goes where the lines leave most room.
+  for(const [v,q,t,u] of lv){const Y=y(v)+(u?-8:18),gap=(z,X)=>{const i=Math.max(0,Math.min(N,X/(W-14)*N)),f=Math.floor(i),p=z[f],n=z[Math.min(N,f+1)];return p==null||n==null?1e9:Math.abs(y(p+(n-p)*(i-f))-Y+5)},free=f=>Math.min(...Array.from({length:16},(_,i)=>f-6+i*6).flatMap(X=>[gap(l,X),gap(a,X)])),X=[22,...Array.from({length:15},(_,i)=>W*(.1+i*.05))].sort((p,n)=>free(n)-free(p))[0];o+=`<text x="${X}" y="${Y}" style="fill:${q};paint-order:stroke;stroke:var(--card);stroke-width:4px">${t}</text>`}
+  for(const [i,n,X] of [[0,'start',22],[Math.round(N/2),'middle',x(N/2)],[N,'end',W-22]])o+=`<text x="${X}" y="${H-8}" text-anchor="${n}">${day(i)}</text>`;
+  const j=mkAt==null?N:Math.min(N,mkAt);if(mkAt!=null)o+=`<line x1="${x(j)}" x2="${x(j)}" y1="10" y2="${H-28}" stroke="var(--ink)" opacity=".5"/>`;
+  s.innerHTML=o+`<circle cx="${x(j)}" cy="${y(l[j])}" r="11" fill="${C}" opacity=".25"/><circle cx="${x(j)}" cy="${y(l[j])}" r="5" fill="${C}" stroke="var(--card)" stroke-width="2"/>`;
+  s._i=X=>Math.max(0,Math.min(N,Math.round(X/(W-14)*N)));s._n=N;s.setAttribute('aria-label',`Price chart of ${c.s}, ${N} days`);$('mkK').textContent=a.some(v=>v!=null)?'Grey line: 50-day average':'';
+  const t=$('mkT');t.hidden=mkAt==null;if(mkAt!=null){t.innerHTML=`<b>${px(l[j])}</b><br>${day(j)}${a[j]==null?'':' · 50-day average '+px(a[j])}`;const w=t.offsetWidth;t.style.left=Math.max(8,Math.min(W-w-8,x(j)-w/2))+'px'}
+}
+const jobs={Market:market2,DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Big wallets':big,'Coin prices':coins,Projects:projects,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
 async function run(names){
   await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0;state()}));
 }
@@ -1112,6 +1245,9 @@ $('goalN').oninput=e=>{const m=e.target.value.trim().toLowerCase().match(/^\$?([
   if(m)n=m[2]?parseFloat(m[1].replace(',','.'))*{k:1e3,m:1e6}[m[2]]:+m[1].replace(/\D/g,'');goalX=n>0&&n<1e12?n:0;store.set('goalX',goalX);myWhat()};
 // The block with all coins only shows while My PACK is open.
 $('mine').ontoggle=()=>$('coins').hidden=!$('mine').open;
+seg('mkD',[[30,'30 days'],[90,'90 days']],mkN,v=>{mkN=+v;mkAt=null;mkDraw()});
+for(const i of ['mkP1','mkP2'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;mkS=b.dataset.k;mkAt=null;mkShow();mkQueue();const q=$('mkB').getBoundingClientRect();if(q.top>innerHeight*.55||q.top<0)$('mkB').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+{const e=$('mkS'),m=v=>{mkAt=e._i?.(v.clientX-e.getBoundingClientRect().left)??null;mkDraw()},o=()=>{mkAt=null;mkDraw()};e.onpointermove=e.onpointerdown=m;e.onpointerleave=e.onblur=o;e.onkeydown=v=>{const k={ArrowLeft:-1,ArrowRight:1}[v.key];if(k&&e._i){v.preventDefault();mkAt=Math.max(0,Math.min(e._n,(mkAt??e._n)+k));mkDraw()}}}
 seg('pjB',[['ch','24h change'],['mc','Market cap'],['vol','Volume']],pjs,v=>{pjs=v;store.set('pjs',v);pjDraw()});
 $('pjF').onsubmit=e=>{e.preventDefault();const q=$('pjN').value.trim();if(q)coFind(q,'pj')};
 const FULL=`You can follow ${PJMAX} coins at most. Remove one first.`,pjAdd=({s,n,c,a,img})=>{if(projl.length>=PJMAX)return false;projl.push({s:String(s||'?').slice(0,80),n:String(n||'').slice(0,200),c,a,img:img||'',note:''});store.set('proj',projl);return true};
@@ -1176,7 +1312,7 @@ addEventListener('storage',e=>{if(e.key==='pack.mine'&&!myw.length){mine=+store.
 $('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await run(Object.keys(jobs));b.disabled=false};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
 addEventListener('beforeprint',()=>{document.body.classList.add('all');draw()});addEventListener('afterprint',()=>{document.body.classList.remove('all');draw()});
-const TABS=['overview','holders','trace','trades','community','projects'],OLD={wallets:'holders',x:'community'};  // OLD: names in earlier links
+const TABS=['overview','holders','trace','trades','community','market','projects'],OLD={wallets:'holders',x:'community'};  // OLD: names in earlier links
 const LISTS=['top','fomo','watch','sold','profit'];let list=store.get('list','top');
 let soldD=store.get('soldD',7);if(![1,7,30].includes(soldD))soldD=7;
 function show(k){
@@ -1194,7 +1330,7 @@ function go(t,focus){
   if(!TABS.includes(t))t='overview';document.body.dataset.tab=t;
   for(const k of TABS){const on=k===t,b=$('t-'+k);$('p-'+k).hidden=!on;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()}
   try{window.history.replaceState(null,'','#tab-'+t)}catch{}
-  scrollTo(0,0);draw();if(t==='holders')show(l||list);if(t==='projects'&&Date.now()-pjAt>6e4)run(['Projects']);if(t==='overview'&&!$('bigB').firstChild)run(['Big wallets']);
+  scrollTo(0,0);draw();if(t==='holders')show(l||list);if((t==='projects'||t==='market')&&Date.now()-pjAt>6e4)run(['Projects']);if(t==='market')run(['Market']);if(t==='overview'&&!$('bigB').firstChild)run(['Big wallets']);
 }
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.id.slice(2))};
 $('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)go(TABS[(TABS.indexOf(document.body.dataset.tab)+d+TABS.length)%TABS.length],true)};
