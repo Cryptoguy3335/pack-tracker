@@ -175,6 +175,8 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 @media(min-width:700px){.mkP{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}.mkP.m4{grid-template-columns:repeat(4,1fr)}}@media(min-width:900px){.mkD{grid-template-columns:repeat(4,1fr)}}@media(min-width:1000px){.mkG>.mkH,.mkG>.mkZ{grid-column:span 6}}@media(max-width:700px){.card.mkB{--p:16px}}@media(max-width:400px){.mkM .v{font-size:27px;margin-top:-32px}.mkM .w{font-size:16px}}
 @media(max-width:920px){nav button{flex:1 1 auto!important;font-size:11.5px!important}}@media(max-width:400px){nav button{font-size:11px!important}}@media(max-width:340px){nav button{font-size:10px!important}}
 .only header,.only #pjT,.only #p-projects>h2,.only #scF,.only #pv2>h3{display:none}.only main>:not(#p-projects){display:none}.only main{padding:0}.only #pjC{border:0;padding:0;background:none;box-shadow:none}html:has(.only){scrollbar-gutter:auto;overflow:hidden}
+/* A phone keeps the hover look of the last tapped tab. */
+@media(hover:none){nav button:not([aria-selected=true]):hover{color:var(--mute);border-color:transparent}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media print{@page{size:A3 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.ico,.ib,.seg,details:not(.strip){display:none!important}header{position:static}.card{break-inside:avoid}h2{break-after:avoid}}
 </style>
@@ -789,9 +791,8 @@ function pjVals(){
     q('.p1').innerHTML=b||o?'':pjG([mcT,['24h volume',big$(d.vol)],['In pools',big$(d.liq)]]);
     if(!o)continue;
     const cap=d.mc||d.fdv,age=d.t0?(Date.now()-d.t0)/864e5:null,n=(d.b||0)+(d.s||0),since=c.p0>0?(d.p/c.p0-1)*100:null,hr=[['1 hour',chT(d.h1)],['6 hours',chT(d.h6)]];
-    q('.p2').innerHTML=pjSpark(d)+pjG([['24 hours',chT(d.ch)],['7 days',pjW7(d)],['Since added',since!=null&&Math.abs(since)<.05?'0%':chT(since)],...(b?hr:[['Price',px(d.p)],['Market cap',d.mc||!d.fdv?big$(d.mc||null):'Unknown'],['All coins (FDV)',big$(d.fdv)],
-      ['Volume 24h',big$(d.vol)],['In DEX pools',big$(d.liq)],['DEX buys/sells',n?`${nf(d.b||0)} / ${nf(d.s||0)}`:'None'],['Age',age==null?'–':age<1?'Today':age<365?many$(Math.floor(age),'day'):nf(age/365.25,1)+' years'],['Trading since',d.t0?new Date(d.t0).toLocaleDateString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric'}):'–'],['Holders',pjHo(c,d)],
-      ...hr,['Pools / cap',cap&&d.liq!=null?(d.liq/cap*100<1?'< 1':nf(d.liq/cap*100))+'%':'–']])])
+    q('.p2').innerHTML=pjSpark(d)+pjG([...hr,['24 hours',chT(d.ch)],['7 days',pjW7(d)],['Since added',since!=null&&Math.abs(since)<.05?'0%':chT(since)],...(b?[]:[['Price',px(d.p)],['Market cap',d.mc||!d.fdv?big$(d.mc||null):'Unknown'],['All coins (FDV)',big$(d.fdv)],
+      ['Volume 24h',big$(d.vol)],['In DEX pools',big$(d.liq)],['Pools / cap',cap&&d.liq!=null?(d.liq/cap*100<1?'< 1':nf(d.liq/cap*100))+'%':'–'],['DEX buys/sells',n?`${nf(d.b||0)} / ${nf(d.s||0)}`:'None'],['Age',age==null?'–':age<1?'Today':age<365?many$(Math.floor(age),'day'):nf(age/365.25,1)+' years'],['Trading since',d.t0?new Date(d.t0).toLocaleDateString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric'}):'–'],['Holders',pjHo(c,d)]])])
       +pjAboutT(c,d)+(c.at?`<p class="sub">Added ${when(c.at)} at ${px(c.p0)}.${b?` The price comes from ${esc(c.s)} on another network, so market cap and risks are left out.`:''}</p>`:'')
       +(b?'':n?`<div class="pt">Trades in 24h: ${many$(d.b,'buy')}, ${many$(d.s,'sell')}<div><i style="flex:${d.b}"></i><i style="flex:${d.s}"></i></div></div>`:'<p class="sub">No trades in the last 24 hours.</p>')+`<div class="rk">${pjRiskT(c,d)}</div>`
       +`<div class="lks">${[[`https://dexscreener.com/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`,'DexScreener'],[d.site,'Website'],[d.x,'X'],[d.tg,'Telegram'],[d.dc,'Discord']].filter(x=>x[0]).map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`).join('')}</div>`;
