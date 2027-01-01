@@ -321,6 +321,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
   <div class="grid">
     <div class="card c6"><div class="top"><div><h3>Buys</h3><div class="big" id="buyN" style="margin-bottom:0"></div></div><span class="pill" id="buyD"></span></div><table class="cards"><thead><tr><th>Time<th class="n">USD<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="buys"></tbody></table><p class="sub" id="buyS"></p></div>
     <div class="card c6"><div class="top"><div><h3>Sells</h3><div class="big" id="sellN" style="margin-bottom:0"></div></div><span class="pill" id="sellD"></span></div><table class="cards"><thead><tr><th>Time<th class="n">USD<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="sells"></tbody></table><p class="sub" id="sellS"></p></div>
+    <div class="card c12"><h3>Latest trades</h3><p class="sub">Newest first, every size, from the last 48 hours</p><table class="cards"><thead><tr><th>Time<th>Type<th class="n">USD<th class="n">PACK<th>Wallet<th>Tx</tr></thead><tbody id="lat"></tbody></table><p class="sub" id="latS"></p><button type="button" id="latB" hidden style="margin-top:12px"></button></div>
     <div class="card c12"><h3>Large transfers between wallets, last 24h</h3><p class="sub">500,000 PACK or more, not through the pool</p><table class="cards"><thead><tr><th>Time<th>From<th>To<th class="n">PACK<th class="n">≈ USD now<th>Tx</tr></thead><tbody id="moves"></tbody></table></div>
     <div class="card c12"><h3>Price impact</h3><p class="sub">What a trade of this size would do to the PACK price right now</p>
       <div class="row"><div class="seg" id="side"></div><label>Amount $<input id="amt" inputmode="decimal" style="width:130px"></label><div class="seg" id="amts"></div></div>
@@ -956,10 +957,19 @@ function holders(){
   $('watch').innerHTML=note.map(t=>`<p class="watch">${esc(t)}</p>`).join('');digest();
 }
 async function gecko(){S.usd=new Map((await get(GT+'/trades')).data.map(d=>[d.attributes.tx_hash,+d.attributes.volume_in_usd]));trades()}
+let latN=10;
+function latest(){
+  const l=S.tx.filter(g=>g.kind).sort((a,b)=>b.t-a.t),a=l.slice(0,latN),top=new Set((S.top||[]).map(x=>x.address.hash.toLowerCase())),est=a.some(g=>!S.usd?.has(g.h));
+  $('lat').innerHTML=a.map(g=>{let u=S.usd?.get(g.h);const b=g.kind==='buy';return`<tr><td>${when(g.t)} · ${ago(g.t)} ago<td><span class="pill ${b?'up':'down'}">${b?'Bought':'Sold'}</span><td class="n v">${(u??=g.amt*(S.price||0))<.01?'under $0.01':(S.usd?.has(g.h)?'':'≈ ')+usd(u,2)}<td class="n" data-l="PACK">${nf(g.amt)}<td class="m">${wal(g.who)}${top.has(g.who.toLowerCase())?'<span class="tag">top 10</span>':''}<td data-l="Tx">${txl(g.h)}</tr>`}).join('')||'<tr><td colspan="6">No trades in the last 48 hours</tr>';
+  $('latS').textContent=l.length?`Latest ${a.length} of ${l.length}.${est?' ≈ uses the current price.':''}${S.partial?' Very busy period: older trades may be missing.':''}`:'';
+  const b=$('latB');b.hidden=l.length<=10;b.textContent=latN>10?'Show fewer':l.length>50?'Show 50':`Show all ${l.length}`;
+}
+$('latB').onclick=()=>{latN=latN>10?10:50;latest()};
 function trades(){
   if(!S.tx)return;const n=Date.now();
   const mv=S.tx.filter(g=>!g.pool&&g.t>=n-DAY).flatMap(g=>g.legs).filter(l=>l.v>=5e5).sort((a,b)=>b.v-a.v).slice(0,12);
   $('moves').innerHTML=mv.map(l=>`<tr><td>${when(l.t)}<td class="m" data-l="From">${wal(l.f)}<td data-l="To">${wal(l.to)}<td class="n v">${nf(l.v)}<td class="n">${S.price?usd(l.v*S.price):'–'}<td data-l="Tx">${txl(l.h)}</tr>`).join('')||'<tr><td colspan="6">None in the last 24 hours</tr>';
+  latest();
   for(const k of ['buy','sell']){
     const all=S.tx.filter(g=>g.kind===k),a=all.filter(g=>g.t>=n-DAY),b=all.length-a.length;
     put(k+'N',nf(a.length));S[k]={n:a.length,b};pill(k+'D',a.length-b,b?(a.length/b-1)*100:NaN,x=>nf(x),` vs ${b} the day before`);
