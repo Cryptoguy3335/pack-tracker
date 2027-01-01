@@ -112,7 +112,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 #fTb td.w{min-width:100px}#fTb .tag{margin-left:0;display:block}@media(max-width:920px){#fTb td.w{min-width:0}#fTb .tag{display:inline;margin-left:6px}}
 #fIn{box-sizing:border-box;width:100%;margin-top:10px;padding:10px 14px;font:16px/1.5 inherit;font-family:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 .tr{min-height:0;width:26px;height:26px;padding:4px;margin-left:4px;border:0;background:none;color:var(--mute);vertical-align:middle}.tr:hover{color:var(--lime)}.tr svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#trForm>div,#scQ>div{position:relative;flex:1 1 240px;min-width:0}#trForm input,#scQ input{width:100%;margin-left:0;padding-right:46px;text-overflow:ellipsis}#trX,#scX{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center}#trX:hover,#scX:hover{color:var(--ink)}#trX svg,#scX svg,#scC svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#trIn:placeholder-shown+#trX,#scN:placeholder-shown+#scX{display:none}#scQ>div{flex-basis:140px}#scC{width:44px;height:44px;padding:0;flex:none;display:grid;place-items:center}#trForm{margin-bottom:0}
+#trForm>div,#scQ>div{position:relative;flex:1 1 240px;min-width:0}#trForm input,#scQ input{width:100%;margin-left:0;padding-right:46px;text-overflow:ellipsis}#trX,#scX{position:absolute;right:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center}#trX:hover,#scX:hover{color:var(--ink)}#trX svg,#scX svg,#scC svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#trIn:placeholder-shown+#trX,#scN:placeholder-shown+#scX{display:none}#scQ>div{flex-basis:140px}.ab{margin:12px 0}.ab h4{margin:0 0 4px}.ab p{margin:0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.ab .sub{font-size:13px;margin-top:4px}#scC{width:44px;height:44px;padding:0;flex:none;display:grid;place-items:center}#trForm{margin-bottom:0}
 .bdg{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2a302d;color:var(--ink);font:600 13px var(--num)}.bdg.me{background:var(--lime);color:#10140a}
 .grp{display:grid;margin-top:8px}.grp>div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.grp>div:first-child{border-top:0}
 .grp .sub{margin:2px 0 0;overflow-wrap:anywhere}.grp .hide{min-height:36px;padding:0 10px;font-size:13px}.grp .off{opacity:.45}
@@ -737,10 +737,25 @@ function pjLoad(c,n,f,ms){
   const w=d[n]={v:o?.v,busy:1,at:Date.now()};
   return w.w=Promise.resolve().then(()=>f(c,d)).then(v=>({v,at:Date.now()}),()=>({v:w.v,err:1,at:Date.now()})).then(v=>{const e=pjD.get(k);if(e)e[n]=v;pjVals();scDraw()});
 }
+// What the coin is, mostly in the project's own words. Kept on this device for a month, so it costs one request per coin.
+let abl=store.get('about',{});const ABB={BTC:'The first and largest cryptocurrency. Digital money without a bank, with at most 21 million coins.',ETH:'The coin of Ethereum, the network on which many other coins and apps run.',SOL:'The coin of Solana, a fast network with low fees that many memecoins use.',BNB:'The coin of BNB Chain, the network started by the exchange Binance. It also gives a discount on Binance fees.'};
+// At most about two short sentences.
+function short(t){t=String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();if(t.length<=240)return t;const a=t.slice(0,240),i=Math.max(a.lastIndexOf('. '),a.lastIndexOf('! '),a.lastIndexOf('? '));return i>=60?a.slice(0,i+1):a.slice(0,a.lastIndexOf(' ')>0?a.lastIndexOf(' '):239)+'…'}
+async function pjAbout(c){
+  const k=pjK(c),h=abl[k];if(h&&Date.now()-h.at<(h.t?30:3)*864e5)return h;
+  const a=await get(`${GN}networks/${encodeURIComponent(NET[c.c]||c.c)}/tokens/${encodeURIComponent(c.a)}/info`).then(r=>r.data?.attributes||{},e=>{if(/404/.test(e.message))return{};throw e});
+  abl[k]={t:short(a.description),g:(a.categories||[]).filter(x=>!/launchpad|ecosystem|pump fun/i.test(x)).slice(0,3),at:Date.now()};for(const x in abl)if(!projl.some(c=>pjK(c)===x))delete abl[x];store.set('about',abl);return abl[k];
+}
+function pjAboutT(c,d){
+  const h='<div class="ab"><h4>About</h4>';if(isBasic(c))return h+`<p>${ABB[c.s]||''}</p></div>`;const o=d.about,v=o?.v;
+  if(!v)return h+`<p class="sub">${o?.err?'The description could not be loaded now. Refresh in a minute to try again.':'Loading…'}</p></div>`;
+  const g=v.g.length?`Type: ${esc(v.g.join(', '))}. `:'';
+  return h+(v.t?`<p>${esc(v.t)}</p><p class="sub">${g}Source: GeckoTerminal, often written by the project itself.</p>`:`<p class="sub">${g}No description found for this coin.</p>`)+'</div>';
+}
 // Line and risk check only load for the coin that is open: the source of the line refuses many requests at once.
 function pjMore(k){
   const c=projl.find(c=>pjK(c)===k),d=pjD.get(k);if(!c||!d?.p)return;
-  if(d.pool)pjLoad(c,'line',pjLine,18e5);if(!isBasic(c)&&SCN(c))pjLoad(c,'risk',pjRisk,36e5);pjVals();
+  if(!isBasic(c))pjLoad(c,'about',pjAbout,36e5);if(d.pool)pjLoad(c,'line',pjLine,18e5);if(!isBasic(c)&&SCN(c))pjLoad(c,'risk',pjRisk,36e5);pjVals();
 }
 const chT=(v,d=1)=>v==null?'–':!+v?'0%':`<span class="${v<0?'down':'up'}">${v<0?'▼ −':'▲ +'}${nf(Math.abs(v),Math.abs(v)>=100?0:d)}%</span>`,pjG=l=>`<div class="pg">${l.map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>`;
 function pjSpark(d){
@@ -768,7 +783,7 @@ function pjVals(){
     q('.p1').innerHTML=b?'':pjG([d.mc||!d.fdv?['Market cap',big$(d.mc||null)]:['FDV',big$(d.fdv)],['24h volume',big$(d.vol)],['In pools',big$(d.liq)]]);
     if(pjO!==e.dataset.k)continue;
     const cap=d.mc||d.fdv,age=d.t0?(Date.now()-d.t0)/864e5:null,n=(d.b||0)+(d.s||0),since=c.p0>0?(d.p/c.p0-1)*100:null;
-    q('.p2').innerHTML=pjG([['1 hour',chT(d.h1)],['6 hours',chT(d.h6)],['Since added',since!=null&&Math.abs(since)<.05?'0%':chT(since)],...(b?[]:[d.mc||!d.fdv?['FDV',big$(d.fdv)]:['Market cap','unknown'],['Age',age==null?'–':age<1?'today':age<60?many$(Math.floor(age),'day'):age<730?many$(Math.floor(age/30.4),'month'):many$(Math.floor(age/365.25),'year')],['Pools / cap',cap&&d.liq!=null?(d.liq/cap*100<1?'< 1':nf(d.liq/cap*100))+'%':'–']])])
+    q('.p2').innerHTML=pjAboutT(c,d)+pjG([['1 hour',chT(d.h1)],['6 hours',chT(d.h6)],['Since added',since!=null&&Math.abs(since)<.05?'0%':chT(since)],...(b?[]:[d.mc||!d.fdv?['FDV',big$(d.fdv)]:['Market cap','unknown'],['Age',age==null?'–':age<1?'today':age<60?many$(Math.floor(age),'day'):age<730?many$(Math.floor(age/30.4),'month'):many$(Math.floor(age/365.25),'year')],['Pools / cap',cap&&d.liq!=null?(d.liq/cap*100<1?'< 1':nf(d.liq/cap*100))+'%':'–']])])
       +(c.at?`<p class="sub">Added ${when(c.at)} at ${px(c.p0)}.${b?` The price comes from ${esc(c.s)} on another network, so market cap and risks are left out.`:''}</p>`:'')+pjSpark(d)
       +(b?'':n?`<div class="pt">Trades in 24h: ${many$(d.b,'buy')}, ${many$(d.s,'sell')}<div><i style="flex:${d.b}"></i><i style="flex:${d.s}"></i></div></div>`:'<p class="sub">No trades in the last 24 hours.</p>')+`<div class="rk">${pjRiskT(c,d)}</div>`
       +`<div class="lks">${[[`https://dexscreener.com/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`,'DexScreener'],[d.site,'Website'],[d.x,'X']].filter(x=>x[0]).map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`).join('')}</div>`;
