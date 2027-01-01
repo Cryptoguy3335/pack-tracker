@@ -191,8 +191,8 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     <button role="tab" id="t-trace" aria-controls="p-trace"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500"/></svg>Trace</button>
     <button role="tab" id="t-trades" aria-controls="p-trades"><svg viewBox="0 0 24 24"><path d="M7 4v15M3.500 15.500 7 19l3.500-3.500M17 20V5M13.500 8.500 17 5l3.500 3.500"/></svg>Trades</button>
     <button role="tab" id="t-community" aria-controls="p-community"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4.500 4v-4H4z"/></svg>Social</button>
-    <button role="tab" id="t-market" aria-controls="p-market"><svg viewBox="0 0 24 24"><path d="M3.500 17a8.500 8.500 0 0 1 17 0M12 17l4-5.500"/></svg>Market</button>
     <button role="tab" id="t-projects" aria-controls="p-projects"><svg viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.700.7-4.200 3.900 1.100 5.600L12 16.600l-5.100 2.800 1.100-5.600L3.800 9.900l5.700-.7z"/></svg>Projects</button>
+    <button role="tab" id="t-market" aria-controls="p-market"><svg viewBox="0 0 24 24"><path d="M3.500 17a8.500 8.500 0 0 1 17 0M12 17l4-5.500"/></svg>Market</button>
   </nav>
 </header>
 <main>
@@ -1377,7 +1377,7 @@ addEventListener('storage',e=>{if(e.key==='pack.mine'&&!myw.length){mine=+store.
 $('refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await run(Object.keys(jobs));b.disabled=false};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
 addEventListener('beforeprint',()=>{document.body.classList.add('all');draw()});addEventListener('afterprint',()=>{document.body.classList.remove('all');draw()});
-const TABS=['overview','holders','trace','trades','community','market','projects'],OLD={wallets:'holders',x:'community'};  // OLD: names in earlier links
+const TABS=['overview','holders','trace','trades','community','projects','market'],OLD={wallets:'holders',x:'community'};  // OLD: names in earlier links
 const LISTS=['top','fomo','watch','sold','profit'];let list=store.get('list','top');
 let soldD=store.get('soldD',7);if(![1,7,30].includes(soldD))soldD=7;
 function show(k){
