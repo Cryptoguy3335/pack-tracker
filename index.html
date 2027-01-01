@@ -41,7 +41,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 /* tabs: a row under the header on a computer, a bar at the bottom on a phone */
 nav{display:flex;gap:4px;max-width:1240px;margin:auto;padding-inline:var(--side)}
 nav button{display:flex;align-items:center;gap:8px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mute);font-size:15px;min-height:48px;padding:0 14px}
-nav button:hover{color:var(--ink)}
+nav button:hover{color:var(--ink)}#newV:empty{display:none}#newV{max-width:1240px;margin:auto;padding:0 var(--side) 10px}#newV button{width:100%;min-height:44px;background:var(--lime);border-color:var(--lime);color:#0b0d0c;font-weight:600}
 nav button[aria-selected=true]{color:var(--lime);border-color:var(--lime)}
 main{padding-block:24px 40px}
 .panel[hidden]{display:none}.all .panel[hidden]{display:block;margin-bottom:32px}.all .pane[hidden]{display:block;margin-top:24px}
@@ -186,6 +186,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
     <button class="ico" id="refresh" aria-label="Refresh now" title="Refresh now"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
     <button class="ico" id="gear" aria-label="Price alert and backup" title="Price alert and backup"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   </div>
+  <div id="newV" role="status"></div>
   <nav role="tablist" aria-label="Sections" id="tabs">
     <button role="tab" id="t-overview" aria-controls="p-overview"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>Overview</button>
     <button role="tab" id="t-holders" aria-controls="p-holders"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 5.2a3 3 0 0 1 0 5.6M18 14c2 .7 3 2.500 3 5"/></svg>Holders</button>
@@ -1744,6 +1745,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tr');if(b){go('
 new IntersectionObserver((l,o)=>{if(l.some(x=>x.isIntersecting)){o.disconnect();prsOn=true;run(['Daily buys and sells'])}},{rootMargin:'200px'}).observe($('prsP'));
 go(location.hash.slice(5));telegram();run(Object.keys(jobs));
 let full=Date.now();
+// A phone keeps the old page for a while. This compares the code of this page with the one online and offers a button when they differ.
+let nvAt=0;
+async function newVersion(){
+  if($('newV').firstChild||document.hidden||Date.now()-nvAt<3e5)return;nvAt=Date.now();
+  try{
+    const x=await fetch(location.pathname+location.search,{cache:'reload',signal:AbortSignal.timeout(2e4)});if(!x.ok)return;const t=(await x.text()).replace(/\r\n?/g,'\n'),code=[document.querySelector('head style'),[...document.scripts].at(-1)].map(e=>e.textContent);
+    if(!t.includes('function newVersion()')||!t.trimEnd().endsWith('</html>')||code.every(c=>t.includes(c)))return;
+    $('newV').innerHTML='<button type="button">New version, tap to update</button>';$('newV').firstChild.onclick=()=>location.reload();
+  }catch{}
+}
+setTimeout(newVersion,6e3);setInterval(newVersion,9e5);document.addEventListener('visibilitychange',newVersion);$('refresh').addEventListener('click',()=>{nvAt=0;newVersion()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const all=Date.now()-full>300000;if(all)full=Date.now();run(all?Object.keys(jobs):['DexScreener'])});
 setInterval(()=>{if(!document.hidden){lockBox();run(['DexScreener'])}},60000);
 setInterval(()=>document.hidden||run(Object.keys(jobs).slice(1)),300000);
