@@ -1155,6 +1155,28 @@ async function mkLoad(c,f){
     if(f==='day'&&!c.main){const k=new Set(mkAll().map(x=>x.k));for(const x in mkOld)if(!k.has(x))delete mkOld[x];mkOld[c.k]=o;store.set('mkt',mkOld)}
   }catch(e){(mkD[c.k]||={})['e'+f]=1;throw e}finally{delete mkW[key];mkShow()}})();
 }
+// Big cycle: price against the averages of 50 and 200 finished weeks. Only Binance goes back far enough. A followed coin is looked up
+// there by its ticker, and counts only when the price matches, because other coins can have the same ticker.
+async function mkWeek(c){
+  const d=mkD[c.k]||={},o=d.week,q=mkP(c).p;if(o&&Date.now()-o.at<(o.err?6e4:216e5)||d.wb||c.k==='PACK'||!c.main&&!(q>0))return;d.wb=1;
+  try{
+    const t=c.s.replace(/^\$/,'').toUpperCase(),no={at:Date.now(),no:1};if(!/^[A-Z0-9]{2,12}$/.test(t)){d.week=no;return}
+    const x=await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${t}USDT&interval=1w&limit=1000`,{signal:AbortSignal.timeout(15e3)});if(x.status===400){d.week=no;return}if(!x.ok)throw Error('HTTP '+x.status);
+    const l=(await x.json()).map(x=>+x[4]),p=l.at(-1),w=l.slice(0,-1),N=w.length,avg=(n,e=N)=>e<n?null:w.slice(e-n,e).reduce((a,b)=>a+b)/n;
+    if(!c.main&&!(Math.abs(p/q-1)<.05)){d.week=no;return}
+    const a=avg(50),b=avg(200);let k=0;if(b)for(let e=N;e>=200&&(w[e-1]<avg(200,e))===(w[N-1]<b);e--)k++;
+    d.week={at:Date.now(),p,n:N,a,b,k,u:w[N-1]<b,t:!a?null:b?p>a&&p>b?1:p<a&&p<b?-1:0:p>a?1:-1};
+  }catch(e){d.week={...o,at:Date.now(),err:1};throw e}finally{d.wb=0;mkShow()}
+}
+function mkCyc(c){
+  const o=mkD[c.k]?.week,q=mkP(c).p,box=(h,w,l)=>`<div class="l"><span class="sub">Big cycle, weeks</span><span class="n ${w}">${h}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  if(c.k==='PACK')return box('Too new','',['Needs 50 and 200 weeks of prices']);
+  if(o?.no)return box('Not available','',['Needs years of prices. This coin is not on Binance, and the other free source goes back about half a year.']);
+  if(!o?.n)return box(o?.err?'Not loaded':'Loading…','',o?.err?['Trying again shortly']:[]);
+  if(!o.a)return box('Too new','',[`Needs 50 weeks of prices, there are ${o.n}`]);
+  const p=c.main&&q||o.p,f=(v,n)=>`${nf(Math.abs(p/v-1)*100)}% ${p<v?'below':'above'} the ${n}-week average of ${px(v)}`;
+  return box(!o.b?`● ${p<o.a?'Below':'Above'} its 50 weeks`:o.t>0?'▲ Bullish':o.t<0?'▼ Bearish':'● Mixed',!o.b?'':o.t>0?'up':o.t<0?'down':'',[f(o.a,50),o.b?f(o.b,200):`Too new for the 200-week average, there are ${o.n} weeks`,...(o.b?[`Weekly close ${o.u?'below':'above'} the 200-week average for ${many$(o.k,'week')}`]:[]),'This reacts slowly: a turn shows up weeks or months later']);
+}
 // The source of the smaller coins refuses many requests at once, so they come one by one; what was read stays for three hours.
 async function mkQueue(){
   if(mkBusy)return;mkBusy=1;let gap;const tried={};
@@ -1166,7 +1188,7 @@ async function mkQueue(){
 async function market2(){
   if(document.body.dataset.tab!=='market')return;
   for(const k in mkOld)if(!mkD[k]?.day&&mkOld[k]?.c)(mkD[k]||={}).day=mkOld[k];mkShow();
-  const jobs=[...mkM.flatMap(c=>[mkLoad(c,'day'),mkLoad(c,'hour')]),(async()=>{if(!mkF||Date.now()-mkF.at>18e5)mkF={at:Date.now(),l:(await get('https://api.alternative.me/fng/?limit=31')).data.map(x=>+x.value).filter(Number.isFinite)};mkShow()})()];
+  const jobs=[...mkM.flatMap(c=>[mkLoad(c,'day'),mkLoad(c,'hour'),mkWeek(c)]),(async()=>{if(!mkF||Date.now()-mkF.at>18e5)mkF={at:Date.now(),l:(await get('https://api.alternative.me/fng/?limit=31')).data.map(x=>+x.value).filter(Number.isFinite)};mkShow()})()];
   mkQueue();const bad=(await Promise.allSettled(jobs)).find(x=>x.status==='rejected');if(bad)throw bad.reason;
 }
 const mkWd={1:['▲ Rising','up'],'-1':['▼ Falling','down'],0:['● Neutral','']},mkTr=o=>!o?['Loading…','']:o.new?['Too new','']:mkWd[o.t];
@@ -1184,7 +1206,8 @@ function mkShow(){
   const R=B.map(c=>[c.s,mk30(c)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);
   if(R.length>1){const u=R.filter(x=>x[1]>0).length,ab=B.filter(c=>{const d=mkD[c.k].day;return d.p>d.a.at(-1)}).map(c=>c.s);
     $('mkH').textContent=!u?`The market is down this month, ${R[0][0]} holds up best`:u===R.length?`The market is up this month, ${R[0][0]} leads`:`A mixed month, ${R[0][0]} leads`;
-    $('mkL').textContent=`In 30 days: ${R.map(([s,v])=>`${s} ${mkPc(v)}`).join(', ')}. ${ab.length===R.length?'All':ab.length||'None'} of them ${ab.length===1?`(${ab[0]}) is`:'are'} above the 50-day average.`}
+    $('mkL').textContent=`In 30 days: ${R.map(([s,v])=>`${s} ${mkPc(v)}`).join(', ')}. ${ab.length===R.length?'All':ab.length||'None'} of them ${ab.length===1?`(${ab[0]}) is`:'are'} above the 50-day average.`;
+    const wk=mkM.map(c=>mkD[c.k]?.week).filter(o=>o?.b),un=wk.filter(o=>o.p<o.b).length;if(wk.length===4)$('mkL').textContent+=un===4?' In the big cycle all four are below their 200-week average.':un?` In the big cycle ${un} of the four ${un===1?'is':'are'} below the 200-week average.`:' In the big cycle all four are above their 200-week average.'}
   const tile=c=>{const q=mkP(c),d=mkD[c.k]?.day,l=d?.c?.slice(-31)||[],a=Math.min(...l),b=Math.max(...l)-a||1,w=mkTr(d),wait=!d&&!q.p&&!mkR(c).no;
     return`<button type="button" data-k="${esc(c.k)}" aria-pressed="${c.k===mkS}" style="--c:${c.col}"><span class="a">${c.k==='PACK'?'<span class="fc" aria-hidden="true">P<img src="icon.png" alt=""></span>':pjFace(c)}<b>${esc(c.s)}</b></span><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">${l.length>2?`<path d="${mkLine(l,i=>i/(l.length-1)*100,v=>30-(v-a)/b*28)}" fill="none" stroke="${c.col}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}</svg><span class="b"><b>${q.p?px(q.p):wait?'…':'–'}</b>${q.p?chT(q.ch):''}</span><span class="t">${d?`<span class="${w[1]}">${w[0]}</span>${d.new?' for a trend':', long term'}`:mkD[c.k]?.eday||mkR(c).no||q.p&&!mkP(c).pool&&!c.main?'No trend now':'Trend loading…'}</span></button>`};
   for(const [id,l] of [['mkP1',mkM],['mkP2',A.filter(c=>!c.main)]]){const e=$(id),f=e.contains(document.activeElement)&&document.activeElement.dataset.k,h=l.map(tile).join('');if(e._h!==h){e._h=h;e.innerHTML=h;if(f)[...e.children].find(b=>b.dataset.k===f)?.focus({preventScroll:true})}}
@@ -1197,10 +1220,10 @@ function mkBox(){
   const why=(o,u)=>!o?.r?[]:[[`Price ${['below','near','above'][o.r[0]+1]} its 50-${u} average`],[`20-${u} average ${['below','near','above'][o.r[1]+1]} the 50-${u} one`],[['Lower highs and lows','Highs and lows not in one direction','Higher highs and lows'][o.r[2]+1]]],box=(t,o,u,e)=>{const w=mkTr(o);return`<div><span class="sub">${t}</span><span class="n ${w[1]}">${!o&&e?'Not loaded':w[0]}</span><ul>${o?.new?`<li>Needs about 55 ${u}s of prices, there are ${o.n}</li>`:!o&&e?'<li>Trying again shortly</li>':why(o,u).map(x=>`<li>${x}</li>`).join('')}</ul></div>`};
   const lv=d?.r&&q.p?(()=>{const {dn,up}=d,z=dn&&up?Math.max(3,Math.min(97,(q.p-dn)/(up-dn)*100)):up?4:96;return`<div class="l"><span class="sub">A daily close outside these levels changes the picture</span><div class="mkR"><i style="left:${z}%"></i></div><div class="mkE"><span>Weaker below<b>${dn?px(dn):'no earlier low'}</b></span><span>Stronger above<b>${up?px(up):'no earlier high'}</b></span></div></div>`})():'';
   const b=mkM[0],rel=!c.main&&mk30(c)!=null&&mk30(b)!=null?mk30(c)-mk30(b):null;
-  $('mkI').innerHTML=box('Short term, hours',h,'hour',D.ehour)+box('Long term, days',d,'day',D.eday)+lv;
+  $('mkI').innerHTML=box('Short term, hours',h,'hour',D.ehour)+box('Long term, days',d,'day',D.eday)+lv+mkCyc(c);
   const w=[];if(rel!=null)w.push(`In 30 days ${c.s} did ${nf(Math.abs(rel))} points ${rel<0?'worse':'better'} than BTC.`);
   if(!c.main&&(q.vol!=null&&q.vol<1e4||q.liq!=null&&q.liq<75e3))w.push(`There is little trading or money in the pools (${big$(q.vol)} traded in 24h, ${big$(q.liq)} in pools). One buyer or seller can turn this around, so trust the trend and levels less.`);
-  if(c.k==='PACK'&&S.locks?.[0]?.t>Date.now()&&S.locks[0].t-Date.now()<30*864e5)w.push($('lockT').textContent+'.');$('mkW').textContent=w.join(' ');mkDraw();
+  if(c.k==='PACK'&&S.locks?.[0]?.t>Date.now()&&S.locks[0].t-Date.now()<30*864e5)w.push($('lockT').textContent+'.');$('mkW').textContent=w.join(' ');mkDraw();if(!c.main)mkWeek(c).catch(()=>{});
 }
 function mkDraw(){
   const s=$('mkS'),W=s.clientWidth,H=s.clientHeight,c=mkAll().find(c=>c.k===mkS),d=mkD[mkS]?.day;if(!W||!c)return;
