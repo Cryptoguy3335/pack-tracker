@@ -1420,19 +1420,21 @@ $('pjF').onsubmit=e=>{e.preventDefault();const q=$('pjN').value.trim();if(q)coFi
 const FULL=`You can follow ${PJMAX} coins at most. Remove one first.`,pjAdd=({s,n,c,a,img})=>{if(projl.length>=PJMAX)return false;projl.push({s:String(s||'?').slice(0,80),n:String(n||'').slice(0,200),c,a,img:img||'',note:''});store.set('proj',projl);return true};
 $('pjT').onclick=e=>{const b=e.target.closest('button');if(b)pjV(b.dataset.v)};
 $('scQ').onsubmit=async e=>{e.preventDefault();const q=$('scN').value.trim();if(!q)return;scT++;scC=null;$('scO').innerHTML='';await coFind(q,'sc');const l=FS.sc.l;if(l.length===1&&l[0].a.toLowerCase()===q.toLowerCase())scan(l[0])};
-// The coins with the highest score over 6 hours from Altcoin Radar. That list is made about once an hour; a tap scans the coin live.
+// The best coins from Altcoin Radar, by the average of their score over 6 and 24 hours. Stricter than the Radar itself: still active (6-hour score of 40),
+// at least $75k in the pool and one warning at most. That list is made about once an hour; a tap scans the coin live.
 const RA={at:0,l:null},RC={sol:['solana','Solana'],rh:['robinhood','Robinhood'],eth:['ethereum','Ethereum'],base:['base','Base'],bsc:['bsc','BNB Chain']};
 async function radar(){
   if(RA.busy||Date.now()-RA.at<6e5)return;RA.busy=1;
   try{
     const d=await get('https://raw.githubusercontent.com/cryptoguy3335/altcoin-radar/data/data.json');
-    RA.l=Object.values(d.coins).filter(c=>d.chains[c.ch]?.at===c.at&&!c.hide&&c.score?.[1]>=0&&RC[c.ch]&&c.address.toLowerCase()!==T.toLowerCase()).sort((a,b)=>b.score[1]-a.score[1]||b.vol[2]-a.vol[2]).slice(0,5).map(c=>{const q=c.sec||{};return{s:c.t,n:c.name,c:RC[c.ch][0],a:c.address,img:c.img||'',net:RC[c.ch][1],sc:c.score[1],ch:c.pc?.[1],v:c.mc||c.fdv,w:[q.mint===1,q.block===1||q.pause===1,q.lock<80&&q.lock!=null,q.top>30,q.creator>=10,c.liq<75e3].filter(Boolean).length}});
+    const warn=c=>{const q=c.sec||{};return[q.mint===1,q.block===1||q.pause===1,q.lock<80&&q.lock!=null,q.top>30,q.creator>=10].filter(Boolean).length},avg=c=>(c.score[1]+(c.score[2]??c.score[1]))/2;
+    RA.l=Object.values(d.coins).filter(c=>d.chains[c.ch]?.at===c.at&&!c.hide&&c.score?.[1]>=40&&c.liq>=75e3&&warn(c)<2&&RC[c.ch]&&c.address.toLowerCase()!==T.toLowerCase()).sort((a,b)=>avg(b)-avg(a)||b.vol[2]-a.vol[2]).slice(0,5).map(c=>({s:c.t,n:c.name,c:RC[c.ch][0],a:c.address,img:c.img||'',net:RC[c.ch][1],sc:Math.round(avg(c)),ch:c.pc?.[1],v:c.mc||c.fdv,w:warn(c),h:c.parts?.[1]?.[1]==null&&c.parts?.[2]?.[1]==null}));
     RA.u=d.updated;RA.at=Date.now();RA.err=0;
   }catch{RA.err=1}finally{RA.busy=0;radarDraw()}
 }
 function radarDraw(){
-  $('raS').textContent=RA.l?`Highest scores over 6 hours, from ${when(RA.u)}. Tap a coin to scan it.`:RA.err?'The list could not be loaded. Open this view again to retry.':'Loading…';
-  $('raL').innerHTML=(RA.l||[]).map((c,i)=>`<button type="button" data-i="${i}">${pjFace(c)}<span>${esc(c.s)}${c.w?` <span class="am" aria-label="${many$(c.w,'warning')}">⚠ ${c.w}</span>`:''}<small>${c.net} · ${c.v?big$(c.v):'value unknown'}</small><small>${chT(c.ch)} in 6h</small></span><span class="s">${c.sc}<small>${c.sc>=60?'Hot':c.sc>=40?'Rising':'Calm'}</small></span></button>`).join('');
+  $('raS').textContent=RA.l?`${RA.l.length?'Highest average score over 6 and 24 hours':'No coin meets all the rules right now'}, from ${when(RA.u)}. Only coins that are still active, with at least $75k in the pool and one warning at most.${RA.l.length?' Tap a coin to scan it.':''}`:RA.err?'The list could not be loaded. Open this view again to retry.':'Loading…';
+  $('raL').innerHTML=(RA.l||[]).map((c,i)=>`<button type="button" data-i="${i}">${pjFace(c)}<span>${esc(c.s)}${c.w?` <span class="am" aria-label="${many$(c.w,'warning')}">⚠ ${c.w}</span>`:''}<small>${c.net} · ${c.v?big$(c.v):'value unknown'}</small><small>${chT(c.ch)} in 6h</small>${c.h?'<small>Holder growth unknown</small>':''}</span><span class="s">${c.sc}<small>${c.sc>=60?'Hot':c.sc>=40?'Rising':'Calm'}</small></span></button>`).join('');
 }
 $('raL').onclick=e=>{const b=e.target.closest('button');if(b){scan(RA.l[b.dataset.i]);$('pjC').scrollIntoView({block:'start'})}};
 $('scR').onclick=e=>{const b=e.target.closest('button');if(b)scan(FS.sc.l[b.dataset.i])};
