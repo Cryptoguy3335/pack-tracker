@@ -772,6 +772,9 @@ function pjRiskT(c,d){
   const g=k=>l.filter(x=>x[0]===k).map(x=>x[1]),w=[...g('bad').map(t=>`<li class="bad">✕ ${t}</li>`),...g('warn').map(t=>`<li>⚠ ${t}</li>`)];
   return h+(w.length?`<ul>${w.join('')}</ul>`:'<p class="sub">No known dangers found. That is no guarantee.</p>')+(g('ok').length?`<p class="sub">Fine: ${g('ok').join(', ')}.</p>`:'')+(g('unk').length?`<p class="sub">Unknown: ${g('unk').join(', ')}.</p>`:'');
 }
+// Change over 7 days, from the price line. A younger coin has no such figure.
+const pjW7=d=>{const L=d.line,l=L?.v;if(d.t0&&Date.now()-d.t0<6.5*864e5)return'Too new';if(!l)return d.pool&&!L?.err?'…':'–';const o=l[0];return!o?'–':Date.now()-o[0]<6.5*864e5?'Too new':chT((d.p/o[1]-1)*100)},
+  pjHo=(c,d)=>!SCN(c)?'Unknown':d.risk?.v?d.risk.v.n!=null?nf(d.risk.v.n):'Unknown':d.risk?.err?'–':'…';
 // Figures only, so a note being typed stays put when prices refresh.
 function pjVals(){
   const D=projl.map(c=>pjD.get(pjK(c))),up=D.filter(d=>d?.ch>0).length,dn=D.filter(d=>d?.ch<0).length;
@@ -784,10 +787,10 @@ function pjVals(){
     q('.p1').innerHTML=b?'':pjG([d.mc||!d.fdv?['Market cap',big$(d.mc||null)]:['FDV',big$(d.fdv)],['24h volume',big$(d.vol)],['In pools',big$(d.liq)]]);
     if(pjO!==e.dataset.k)continue;
     const cap=d.mc||d.fdv,age=d.t0?(Date.now()-d.t0)/864e5:null,n=(d.b||0)+(d.s||0),since=c.p0>0?(d.p/c.p0-1)*100:null;
-    q('.p2').innerHTML=pjAboutT(c,d)+pjG([['1 hour',chT(d.h1)],['6 hours',chT(d.h6)],['Since added',since!=null&&Math.abs(since)<.05?'0%':chT(since)],...(b?[]:[d.mc||!d.fdv?['FDV',big$(d.fdv)]:['Market cap','unknown'],['Age',age==null?'–':age<1?'today':age<60?many$(Math.floor(age),'day'):age<730?many$(Math.floor(age/30.4),'month'):many$(Math.floor(age/365.25),'year')],['Pools / cap',cap&&d.liq!=null?(d.liq/cap*100<1?'< 1':nf(d.liq/cap*100))+'%':'–']])])
+    q('.p2').innerHTML=pjAboutT(c,d)+pjG([['1 hour',chT(d.h1)],['6 hours',chT(d.h6)],['7 days',pjW7(d)],['Since added',since!=null&&Math.abs(since)<.05?'0%':chT(since)],...(b?[]:[d.mc||!d.fdv?['All coins (FDV)',big$(d.fdv)]:['Market cap','unknown'],['Pools / cap',cap&&d.liq!=null?(d.liq/cap*100<1?'< 1':nf(d.liq/cap*100))+'%':'–'],['Age',age==null?'–':age<1?'today':age<60?many$(Math.floor(age),'day'):age<730?many$(Math.floor(age/30.4),'month'):many$(Math.floor(age/365.25),'year')],['Trading since',d.t0?new Date(d.t0).toLocaleDateString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric'}):'–'],['Holders',pjHo(c,d)]])])
       +(c.at?`<p class="sub">Added ${when(c.at)} at ${px(c.p0)}.${b?` The price comes from ${esc(c.s)} on another network, so market cap and risks are left out.`:''}</p>`:'')+pjSpark(d)
       +(b?'':n?`<div class="pt">Trades in 24h: ${many$(d.b,'buy')}, ${many$(d.s,'sell')}<div><i style="flex:${d.b}"></i><i style="flex:${d.s}"></i></div></div>`:'<p class="sub">No trades in the last 24 hours.</p>')+`<div class="rk">${pjRiskT(c,d)}</div>`
-      +`<div class="lks">${[[`https://dexscreener.com/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`,'DexScreener'],[d.site,'Website'],[d.x,'X']].filter(x=>x[0]).map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`).join('')}</div>`;
+      +`<div class="lks">${[[`https://dexscreener.com/${encodeURIComponent(c.c)}/${encodeURIComponent(c.a)}`,'DexScreener'],[d.site,'Website'],[d.x,'X'],[d.tg,'Telegram'],[d.dc,'Discord']].filter(x=>x[0]).map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`).join('')}</div>`;
   }
 }
 const CPI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></svg>';
