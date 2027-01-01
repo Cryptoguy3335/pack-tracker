@@ -17,7 +17,7 @@ Praat Nederlands met de gebruiker, in gewone taal zonder onnodige git-termen.
 Start `python3 -m http.server 8001` in deze map en open http://localhost:8001. Er is geen installatie of buildstap nodig.
 
 ## Bestanden
-- `index.html`: de hele pagina. Het blok "Trending from Radar" (Projects, Scan a coin) leest `data.json` van de branch `data` van `altcoin-radar`; verandert de opbouw daar, pas dan `radar()` aan.
+- `index.html`: de hele pagina. Het blok "Trending from Radar" (Projects, Scan & radar) leest `data.json` van de branch `data` van `altcoin-radar`; verandert de opbouw daar, pas dan `radar()` aan.
 - `collect.mjs`: haalt de dagcijfers op. GitHub draait dit elke 6 uur via `.github/workflows/history.yml`.
 - `history.json`: wordt door GitHub bijgewerkt. Pas dit niet met de hand aan, en commit het niet na een lokale test van `collect.mjs`.
 - `ledger.json`: alle PACK-transacties sinds de start, voor "Trace a wallet" op het scherm Trace. Wordt gemaakt door `ledger.mjs`; GitHub ververst het ongeveer elke 12 dagen in dezelfde ronde als de dagcijfers. De nieuwste transacties leest de pagina zelf van de keten. Pas dit niet met de hand aan.
