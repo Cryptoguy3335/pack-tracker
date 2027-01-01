@@ -253,11 +253,11 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="card mkM"><h3>Fear and greed</h3><svg viewBox="0 0 240 128" id="mkG2" aria-hidden="true"></svg><div class="v" id="mkV2">–</div><div class="w" id="mkW2"></div><p class="sub" id="mkS2"></p></div>
       <div class="card mkM"><h3>Altcoins or BTC, 30 days</h3><svg viewBox="0 0 240 128" id="mkG4" aria-hidden="true"></svg><div class="v" id="mkV4">–</div><div class="w" id="mkW4"></div><p class="sub" id="mkS4"></p></div>
       <div class="card mkM"><h3>Altcoins or BTC, 90 days</h3><svg viewBox="0 0 240 128" id="mkG3" aria-hidden="true"></svg><div class="v" id="mkV3">–</div><div class="w" id="mkW3"></div><p class="sub" id="mkS3"></p></div></div>
-    <h3 data-pg="coins">The big four</h3>
-    <div class="mkP m4" id="mkP1" data-pg="coins" role="group" aria-label="The big four"></div>
-    <h3 data-pg="coins">PACK and the projects I follow</h3>
-    <div class="mkP" id="mkP2" data-pg="coins" role="group" aria-label="PACK and the projects I follow"></div>
-    <p class="sub" id="mkX" data-pg="coins" style="margin:0"></p>
+    <h3 data-pg="over">The big four</h3>
+    <div class="mkP m4" id="mkP1" data-pg="over" role="group" aria-label="The big four"></div>
+    <h3 data-pg="over">PACK and the projects I follow</h3>
+    <div class="mkP" id="mkP2" data-pg="over" role="group" aria-label="PACK and the projects I follow"></div>
+    <p class="sub" id="mkX" data-pg="over" style="margin:0"></p>
     <div class="card mkB" id="mkB" data-pg="chart"><div class="hd"><div><div class="sub" id="mkN" style="margin:0"></div><div class="q" id="mkQ"></div><span class="pill" id="mkC"></span> <span class="sub" id="mkO"></span></div><div class="ctl"><div class="seg" id="mkD"></div><button type="button" id="mkFb" aria-pressed="false">Fib</button></div></div>
       <div class="mkC"><svg id="mkS" tabindex="0" role="img" aria-label="Price chart"></svg><div class="mkT" id="mkT" hidden></div></div><p class="sub" id="mkK"></p>
       <div class="mkQ" id="mkI"></div><p class="mkN" id="mkW"></p></div>
@@ -1426,9 +1426,10 @@ $('goalN').oninput=e=>{const m=e.target.value.trim().toLowerCase().match(/^\$?([
 // The block with all coins only shows while My PACK is open.
 $('mine').ontoggle=()=>$('coins').hidden=!$('mine').open;
 $('mkFb').setAttribute('aria-pressed',mkFo);$('mkFb').onclick=()=>{mkFo=!mkFo;store.set('mkfib',mkFo);$('mkFb').setAttribute('aria-pressed',mkFo);mkDraw()};
-// Market in three pages. It opens on Overview, because what changed since the last visit is there. A tap on a coin opens its chart.
-function mkPage(k,stay){for(const e of $('mkAllP').children)e.hidden=!!e.dataset.pg&&e.dataset.pg!==k;for(const b of $('mkPg').children)b.setAttribute('aria-pressed',b.dataset.v===k);if(!stay)scrollTo(0,0);mkShow()}
-seg('mkPg',[['over','Overview'],['coins','Coins'],['chart','Chart']],'over',k=>mkPage(k));mkPage('over',1);
+// Market in two pages. It opens on Overview; a tap on a coin opens its chart. Back on Overview you are where you left off.
+let mkY=0;
+function mkPage(k,stay){if(!stay&&k==='chart'&&!$('mkP1').hidden)mkY=scrollY;for(const e of $('mkAllP').children)e.hidden=!!e.dataset.pg&&e.dataset.pg!==k;for(const b of $('mkPg').children)b.setAttribute('aria-pressed',b.dataset.v===k);mkShow();if(!stay)scrollTo(0,k==='over'?mkY:0)}
+seg('mkPg',[['over','Overview'],['chart','Chart']],'over',k=>mkPage(k));mkPage('over',1);
 seg('mkD',[[30,'30 days'],[90,'90 days']],mkN,v=>{mkN=+v;mkAt=null;mkDraw()});
 for(const i of ['mkP1','mkP2','mkZ'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;
   mkS=b.dataset.k;mkAt=null;mkPage('chart');$('mkPg').querySelector('[data-v=chart]').focus({preventScroll:true});mkQueue()};
