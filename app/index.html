@@ -33,7 +33,7 @@ button,.btn{min-height:44px;border:1px solid var(--line);border-radius:12px;back
 :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .go{background:var(--lime);border-color:var(--lime);color:#0b0d0c;font-weight:600}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
-.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
+.bar{gap:8px}.bar>div{overflow:hidden}a.ic{height:44px;border-radius:12px}.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
 #find{display:flex;gap:10px;padding-bottom:12px}#find>div{position:relative;flex:1}
 input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:16px}input::placeholder{color:var(--mute);opacity:1}
 #q{padding-right:48px}#paste{position:absolute;right:5px;top:5px;width:34px;height:34px;min-height:0;border-radius:9px;padding:0;display:grid;place-items:center}#paste::after{content:"";position:absolute;inset:-5px}
@@ -80,6 +80,8 @@ dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);bord
 .skel{height:64px;border-radius:12px;background:var(--row);margin-top:10px}
 #newV{width:100%;margin-bottom:12px}
 .note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:360px){.bar>img{display:none}}
+.bar h1{white-space:nowrap}
 @media(max-width:759px){nav{position:fixed;inset:auto 0 0;z-index:6;gap:0;background:#101312;border-top:1px solid var(--line);padding:0 8px env(safe-area-inset-bottom,0px)!important;max-width:none!important}nav button:first-child{margin:0}nav button{flex:1;flex-direction:column;justify-content:center;gap:3px;font-size:13px;min-height:60px;padding:0;border-bottom:0;border-top:3px solid transparent}}
 @media(prefers-reduced-motion:no-preference){dialog[open]:not(#panel){animation:in .2s ease-out}@keyframes in{from{transform:translateY(24px);opacity:0}}}
 </style>
@@ -87,6 +89,7 @@ dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);bord
 <body>
 <header>
   <div class="bar"><img src="../icon.png?v=2" alt=""><div><h1>PACK One</h1><p class="sub" id="stamp" role="status">Loading…</p></div>
+    <a class="ic go" id="toPack" href="../" aria-label="Back to PACK" title="Back to PACK"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></a>
     <button class="ic" id="refresh" aria-label="Refresh"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.300M20 5v6h-6"/></svg></button>
     <button class="ic" id="more" aria-label="Settings and classic apps"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button></div>
   <div><form id="find"><div><input id="q" aria-label="Find any coin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name, address or link"><button type="button" class="go" id="paste" aria-label="Paste an address or link"><svg class="i" viewBox="0 0 24 24"><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M9 3h6v4H9zM12 10.5V17M9 14l3 3 3-3"/></svg></button></div><button class="go">Check</button></form><button class="go" id="newV" hidden>New version, tap to update</button></div>
