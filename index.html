@@ -295,7 +295,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
       <p class="sub info">A trade is PACK that came from or went to the Uniswap pool in the same transaction, including through a router. Transfers between wallets are not counted as buys or sells.</p></div>
       <div class="pane" id="l-fomo" hidden><h3>FOMO top holders</h3><p class="sub" id="fS"></p><div class="seg tl" id="fP"></div>
       <div class="scroll"><table class="cards" id="fTb" style="margin-top:8px"><thead><tr><th>#<th>Holder<th class="n">Balance (PACK)<th class="n">≈ USD<th class="n">Supply<th>With linked<th>Last 24h<th>Last 7 days</tr></thead><tbody id="fT"></tbody></table></div>
-      <p class="sub info">With linked wallets means PACK moved between those wallets, which is no proof of one owner. No line for 24h or 7 days means: nothing bought, sold or moved. Names are saved on this device only and also appear on the other tabs.</p>
+      <p class="sub info">With linked wallets means PACK moved between those wallets, which is no proof of one owner. Dollars are the value at the moment of each trade. No line for 7 days means: nothing bought, sold or moved. Names are saved on this device only and also appear on the other tabs.</p>
       <details id="fD"><summary>Add or replace the list</summary><p class="sub">One holder per line: name, then wallet address. Saved on this device only.</p>
         <form id="fForm"><textarea id="fIn" rows="6" aria-label="FOMO holders, one per line" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Name 0x…"></textarea><div class="row"><button class="go">Save list</button></div></form><p class="sub" id="fErr" role="status"></p></details></div>
       <div class="pane" id="l-sold" hidden><div class="top" style="margin-bottom:0"><h3>Top holders who sold</h3><div class="seg" id="soldD"></div></div><p class="sub" id="soldS"></p><div class="seg tl" id="soldP"></div>
@@ -304,7 +304,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="pane" id="l-profit" hidden><h3>Most profitable wallets</h3><p class="sub" id="prfS"></p><div class="seg tl" id="prfP"></div>
       <div class="scroll"><table class="cards" id="prfT" style="margin-top:8px"><thead><tr><th>#<th>Wallet<th class="n">Total profit<th class="n">On sales<th class="n">On what it holds<th class="n">Holds (PACK)<th>Last 24h<th>Last trade</tr></thead><tbody id="prfB"></tbody></table></div>
       <p class="sub info">Only wallets that bought most of their PACK themselves and still hold at least 500k. Wallets that sold nearly everything drop out. Estimate, with the ETH price of each day and without network fees. Profit in the past says little about the next trade.</p></div>
-      <div class="pane" id="l-watch" hidden><h3>Watchlist</h3><p class="sub info">Saved on this device only. Names also appear on the other tabs.</p><div class="seg tl" id="wP"></div>
+      <div class="pane" id="l-watch" hidden><h3>Watchlist</h3><p class="sub info">Dollars are the value at the moment of each trade. Saved on this device only. Names also appear on the other tabs.</p><div class="seg tl" id="wP"></div>
       <table class="cards" style="margin-top:8px"><thead><tr><th>Wallet<th class="n">Balance (PACK)<th class="n">Supply<th>Last 24h<th>Last 7 days<th></tr></thead><tbody id="wT"></tbody></table>
       <form class="row" id="wForm"><label>Address<input id="wAddr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" style="width:340px"></label><label>Name<input id="wName" maxlength="30" autocomplete="off" style="width:170px"></label><button>Add wallet</button></form>
       <p class="sub bad" id="wErr" role="alert"></p></div>
@@ -973,15 +973,17 @@ async function chain(){
   const out=[];S.top=h.items.filter(x=>{const n=x.address.name||'',z=x.is_burn_address||/PoolManager|Lock/i.test(n);if(z)out.push(`${n||'burn address'} (${nf(x.value/1e25,1)}%)`);return !z}).slice(0,10);S.out=out;
   holders();lockBox();trades();
 }
+// Dollars of one trade at the moment it happened. Until all transactions are loaded: at the price of now.
+const tradeU=(a,k,h,v)=>led?.W?.get(a)?.ev.find(e=>e.h===h&&e.k===k)?.u??S.usd?.get(h)??v*(S.price||0),dolU=u=>u<1?'under $1':(led?.at?'':'≈ ')+usd(u),pillU=(k,v,u)=>`<span class="pill ${k==='buy'?'up':'down'}">${k==='buy'?'Bought':'Sold'} ${nf(v)}${u>0?' · '+dolU(u):''}</span>`;
 // The same coloured counts above every list of holders. f gives what a wallet did: [bought, sold]. Who did both counts in both.
 const tallyH=(l,f,per)=>{const t=[0,0,0];for(const a of l){const[b,s]=f(a);if(b)t[0]++;if(s)t[1]++;if(!b&&!s)t[2]++}return l.length?(per?`<span class="sub">Last ${per}</span>`:'')+`<span class="pill up">${t[0]} bought</span><span class="pill down">${t[1]} sold</span><span class="pill">${t[2]} no trade</span>`:''},NOTR='<span class="pill">No trade</span>';
 function holders(){
   const n=Date.now(),win=S.tx.filter(g=>g.t>=n-DAY);
   $('topS').textContent=`${when(n-DAY)} to ${when(n)} · Excluded: ${S.out.join(', ')||'none'}`;
   $('top').innerHTML=S.top.map((x,i)=>{
-    const a=x.address.hash,k=a.toLowerCase(),b=+x.value/1e18;let bu=0,se=0,inn=0,ou=0;
-    for(const g of win){const v=g.net[k];if(!v)continue;g.kind?(v>0?bu+=v:se-=v):(v>0?inn+=v:ou-=v)}
-    const mv=[bu&&'Bought '+nf(bu),se&&'Sold '+nf(se),inn&&`Received ${nf(inn)} by transfer`,ou&&`Sent ${nf(ou)} by transfer`].filter(Boolean).join(' · ');
+    const a=x.address.hash,k=a.toLowerCase(),b=+x.value/1e18;let bu=0,se=0,inn=0,ou=0,ub=0,us=0;
+    for(const g of win){const v=g.net[k];if(!v)continue;g.kind?(v>0?(bu+=v,ub+=tradeU(k,'buy',g.h,v)):(se-=v,us+=tradeU(k,'sell',g.h,-v))):(v>0?inn+=v:ou-=v)}
+    const mv=[bu&&`Bought ${nf(bu)} for ${dolU(ub)}`,se&&`Sold ${nf(se)} for ${dolU(us)}`,inn&&`Received ${nf(inn)} by transfer`,ou&&`Sent ${nf(ou)} by transfer`].filter(Boolean).join(' · ');
     const tag=x.address.is_contract?(x.address.proxy_type?'smart wallet':x.address.name||'contract'):'';
     return `<tr><td class="r">${i+1}<td class="m">${wal(a)}<span class="tag">${esc(tag)}</span><td class="n v">${nf(b)}<td class="n">${nf(b/1e7,2)}%<td>${bu?'<span class="pill up">Bought</span> ':''}${se?'<span class="pill down">Sold</span>':''}${!bu&&!se?'<span class="pill">No trade</span>':''}<td class="w${mv?'':' skip'}">${mv||'<span class="tag" style="margin:0">Nothing</span>'}</tr>`}).join('');
   $('topP').innerHTML=tallyH(S.top.map(x=>x.address.hash.toLowerCase()),k=>win.reduce((t,g)=>{const v=g.kind&&g.net[k]||0;t[v>0?0:1]+=Math.abs(v);return t},[0,0]));
@@ -1090,7 +1092,7 @@ async function pool(){
   const l=sw.at(-1);if(l){const w=i=>BigInt('0x'+l.data.slice(2+i*64,66+i*64)),pr=sw.map(x=>2**192/Number(BigInt('0x'+x.data.slice(130,194)))**2);
     S.pool={s:Number(w(2))/2**96,L:Number(w(3))/1e18,f:Number(w(5))/1e6,lo:Math.min(...pr),hi:Math.max(...pr)}}
   const real=new Set(sw.map(x=>x.transactionHash)),m=new Map;
-  for(const x of tr){const h=x.transactionHash,v=Number(BigInt(x.data))/1e18;let g=m.get(h);if(!g){g={t:Number(x.blockTimestamp)*1000,net:{},trade:real.has(h)};if(!g.t)throw Error('no block times');m.set(h,g)}
+  for(const x of tr){const h=x.transactionHash,v=Number(BigInt(x.data))/1e18;let g=m.get(h);if(!g){g={h,t:Number(x.blockTimestamp)*1000,net:{},trade:real.has(h)};if(!g.t)throw Error('no block times');m.set(h,g)}
     for(const [i,s] of [[1,-1],[2,1]]){const a='0x'+x.topics[i].slice(26);g.net[a]=(g.net[a]||0)+s*v}}
   S.flow={from:Number(b.timestamp)*1000,tx:[...m.values()]};impact();accum();await balances();
 }
@@ -1101,9 +1103,9 @@ async function balances(){
   for(const r of v)if(r.result)S.bal[l[r.id]]=Number(BigInt(r.result))/1e18;watchDraw();
 }
 function watchDraw(){
-  const n=Date.now(),day1f=S.flow?S.flow.tx.filter(g=>g.trade&&g.t>=n-DAY):[],did=a=>day1f.reduce((t,g)=>{const v=g.net[a]||0;t[v>0?0:1]+=Math.abs(v);return t},[0,0]),tl=l=>S.flow?tallyH(l.map(w=>w.a),did,'24 hours'):'',act=(a,d)=>{if(!S.flow)return'–';const r={b:0,s:0,i:0,o:0};
-    for(const g of S.flow.tx){const v=g.net[a];if(!v||g.t<n-d*DAY)continue;r[g.trade?(v>0?'b':'s'):(v>0?'i':'o')]+=Math.abs(v)}
-    return [d===1&&!r.b&&!r.s&&NOTR,r.b&&`<span class="pill up">Bought ${nf(r.b)}</span>`,r.s&&`<span class="pill down">Sold ${nf(r.s)}</span>`,r.i&&`Received ${nf(r.i)}`,r.o&&`Sent ${nf(r.o)}`].filter(Boolean).join(' · ')||''},none='<span class="tag" style="margin:0">Nothing</span>',acts=a=>[[1,'24h'],[7,'7 days']].map(([d,l])=>{const h=act(a,d);return `<td class="w${h?'':' skip'}" data-l="${l}">${h||none}`}).join('');
+  const n=Date.now(),day1f=S.flow?S.flow.tx.filter(g=>g.trade&&g.t>=n-DAY):[],did=a=>day1f.reduce((t,g)=>{const v=g.net[a]||0;t[v>0?0:1]+=Math.abs(v);return t},[0,0]),tl=l=>S.flow?tallyH(l.map(w=>w.a),did,'24 hours'):'',act=(a,d)=>{if(!S.flow)return'–';const r={b:0,s:0,i:0,o:0,ub:0,us:0};
+    for(const g of S.flow.tx){const v=g.net[a];if(!v||g.t<n-d*DAY)continue;r[g.trade?(v>0?'b':'s'):(v>0?'i':'o')]+=Math.abs(v);if(g.trade)r[v>0?'ub':'us']+=tradeU(a,v>0?'buy':'sell',g.h,Math.abs(v))}
+    return [d===1&&!r.b&&!r.s&&NOTR,r.b&&pillU('buy',r.b,r.ub),r.s&&pillU('sell',r.s,r.us),r.i&&`Received ${nf(r.i)}`,r.o&&`Sent ${nf(r.o)}`].filter(Boolean).join(' · ')||''},none='<span class="tag" style="margin:0">Nothing</span>',acts=a=>[[1,'24h'],[7,'7 days']].map(([d,l])=>{const h=act(a,d);return `<td class="w${h?'':' skip'}" data-l="${l}">${h||none}`}).join('');
   $('wT').innerHTML=watchl.map((w,i)=>{const b=S.bal?.[w.a];return `<tr><td class="m">${wal(w.a)}<td class="n v">${b==null?'–':nf(b)}<td class="n" data-l="Supply">${b==null?'–':nf(b/1e7,2)+'%'}${acts(w.a)}<td><button type="button" data-i="${i}" aria-label="Remove ${esc(w.n)}">Remove</button></tr>`}).join('')||'<tr><td colspan="6">No wallets yet. Add one below.</tr>';
   $('wP').innerHTML=tl(watchl);$('fP').innerHTML=tl(fomo);
   // FOMO holders, biggest first.
@@ -1434,7 +1436,7 @@ async function run(names){if(ONLY)return;
   await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0;state()}));
 }
 // What the visitor notices when a source fails, for the list behind "1 failed".
-const ERR={Market:'Trends, charts and meters under Market',DexScreener:'Price, market cap and volume','My wallet':'My PACK: your balance, average and profit','Holder sales':'Holders, Activity','Top profit':'Holders, Profit','Big wallets':'Value of the other coins of big wallets','Coin prices':'My other coins',Projects:'Prices of the coins you follow','Daily buys and sells':'The chart with daily buys and sells','Linked wallets':'Linked wallets under Holders',History:'The history of holders and followers','Token lock':'The countdown of the locked PACK','Pool history':'The money in the pool over time','GeckoTerminal charts':'The PACK price chart','GeckoTerminal trades':'Recent trades and their dollar values',Blockscout:'Holders, trades and transfers',X:'Posts and followers under Social'};
+const ERR={Market:'Trends, charts and meters under Market',DexScreener:'Price, market cap and volume','My wallet':'My PACK: your balance, average and profit','Holder sales':'Holders, Activity','Top profit':'Holders, Profit','Big wallets':'Value of the other coins of big wallets','Coin prices':'My other coins',Projects:'Prices of the coins you follow','Daily buys and sells':'The chart with daily buys and sells','Linked wallets':'Linked wallets and dollar values under Holders',History:'The history of holders and followers','Token lock':'The countdown of the locked PACK','Pool history':'The money in the pool over time','GeckoTerminal charts':'The PACK price chart','GeckoTerminal trades':'Recent trades and their dollar values',Blockscout:'Holders, trades and transfers',X:'Posts and followers under Social'};
 const errWhy=m=>/timed out/.test(m)?'It took too long to answer':/rate limited|429/.test(m)?'It is too busy right now':/fetch|load failed|network/i.test(m)?'It could not be reached':`It gave an error (${esc(m)})`;
 // X only matters under Social, so a failure of that source is not shown on the other tabs.
 const errs=()=>Object.entries(err).filter(([k])=>k!=='X'||document.body.dataset.tab==='community');
@@ -1574,6 +1576,7 @@ function show(k){
   for(const x of LISTS)$('l-'+x).hidden=x!==list;$('accC').hidden=list!=='sold';
   for(const b of $('lists').children)b.setAttribute('aria-pressed',b.dataset.v===list);
   if(list==='fomo'&&document.body.dataset.tab==='holders'&&!S.linked?.by)run(['Linked wallets']);
+  if(list==='watch'&&document.body.dataset.tab==='holders')run(['Linked wallets']);
   if(list==='sold'&&document.body.dataset.tab==='holders')run(['Holder sales']);
   if(list==='profit'&&document.body.dataset.tab==='holders')run(['Top profit']);
 }
@@ -1662,7 +1665,7 @@ const ledger=say=>ledRun??=ledLoad(say).finally(()=>ledRun=null);
 async function ledLoad(say){
   const m=await import('./ledger.mjs');
   if(!led){say('Loading all PACK transactions…');const d=await once('ledger.json');led={block:d.block,eth:d.eth,tx:m.unpack(d),rpc:m.rpc};
-    m.ethPrices(1).then(e=>{Object.assign(led.eth,e);index();if(tr)traceDraw();myCalc();soldDraw();profitDraw();bigDraw();pressDraw()}).catch(()=>{})}
+    m.ethPrices(1).then(e=>{Object.assign(led.eth,e);index();if(tr)traceDraw();myCalc();soldDraw();profitDraw();bigDraw();pressDraw();watchDraw()}).catch(()=>{})}
   if(Date.now()-(led.at||0)>6e4){
     const to=await m.latest();if(to>led.block){const seen=new Set(led.tx.slice(-3000).map(g=>g.h));led.tx.push(...(await m.read(led.block+1,to,p=>p<1&&say(`Reading the newest blocks… ${nf(p*100)}%`))).filter(g=>!seen.has(g.h)));led.block=to}
     led.at=Date.now();index();
@@ -1702,6 +1705,7 @@ function group(a){
 }
 // PACK in wallets linked to the FOMO holders. A wallet linked to two of them counts once in the total.
 async function linked(){
+  if(list==='watch'&&document.body.dataset.tab==='holders'&&watchl.length){await ledger(()=>{});watchDraw();return}
   if(!fomo.length||document.body.dataset.tab!=='holders'||list!=='fomo')return;
   if(!S.linked)S.linked={wait:true};watchDraw();
   try{await ledger(()=>{})}catch(e){if(S.linked?.wait)S.linked={fail:true};watchDraw();throw e}
@@ -1767,7 +1771,7 @@ function profitDraw(){
   const l=winners();
   const wk=l.flatMap(x=>led.W.get(x.a).ev).filter(e=>e.t>=Date.now()-7*DAY),sum=k=>wk.filter(e=>e.k===k).reduce((s,e)=>s+e.v,0),b=sum('buy'),z=sum('sell'),sg=n=>`<span class="${n<0?'down':'up'}">${n<0?'−':'+'}${usd(Math.abs(n))}</span>`;
   $('prfS').textContent=l.length?`These ${l.length} made the most on PACK and still hold some. Last 7 days: ${b>=1?mil(b)+' bought':'nothing bought'}, ${z>=1?mil(z)+' sold':'nothing sold'}.`:'No wallet with a profit right now.';$('prfT').hidden=!l.length;
-  const d1=a=>['buy','sell'].map(k=>led.W.get(a).ev.reduce((q,e)=>e.k===k&&e.t>=Date.now()-DAY?q+e.v:q,0)),d1h=a=>{const[b,z]=d1(a);return(b?`<span class="pill up">Bought ${nf(b)}</span> `:'')+(z?`<span class="pill down">Sold ${nf(z)}</span>`:'')||NOTR};$('prfP').innerHTML=tallyH(l.map(x=>x.a),d1,'24 hours');
+  const d1=(a,f='v')=>['buy','sell'].map(k=>led.W.get(a).ev.reduce((q,e)=>e.k===k&&e.t>=Date.now()-DAY?q+e[f]:q,0)),d1h=a=>{const[b,z]=d1(a),[ub,uz]=d1(a,'u');return(b?pillU('buy',b,ub)+' ':'')+(z?pillU('sell',z,uz):'')||NOTR};$('prfP').innerHTML=tallyH(l.map(x=>x.a),a=>d1(a),'24 hours');
   $('prfB').innerHTML=l.map((x,i)=>`<tr><td class="r">${i+1}<td class="m">${wal(x.a)}<td class="n v">${sg(x.tot)}<td class="n" data-l="On sales">${sg(x.real)}<td class="n" data-l="On what it holds">${sg(x.open)}<td class="n" data-l="Holds">${nf(x.bal)}<td class="w" data-l="24h">${d1h(x.a)}<td class="w" data-l="Last trade">${x.last.k==='buy'?'Bought':'Sold'} ${mil(x.last.v)} for ${usd(x.last.u)}, ${when(x.last.t)}</tr>`).join('');
 }
 // Top 10, FOMO list and Profit list together. Sales count through other wallets too, like in Activity.
