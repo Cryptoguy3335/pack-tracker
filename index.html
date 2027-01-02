@@ -1574,6 +1574,7 @@ $('dig').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.go==='ale
 const BK='PACK-BACKUP-1:',bkAdr=a=>typeof a==='string'&&/^0x[0-9a-f]{40}$/.test(a),bkNum=(lo,hi)=>v=>Number.isFinite(v)&&v>=lo&&v<=hi,bkStr=(v,n)=>typeof v==='string'&&v.length<=n,bkMany=f=>v=>Array.isArray(v)&&v.length<=500&&v.every(f),bkNamed=bkMany(w=>bkAdr(w?.a)&&bkStr(w.n,80)),bkOne=(...l)=>v=>l.includes(v);
 const PARTS={myw:bkMany(bkAdr),mynot:bkMany(bkAdr),mine:bkNum(0,1e10),fomo:bkNamed,watch:bkNamed,alert:v=>bkNum(1e-18,1e9)(v?.b)&&bkNum(0,1e6)(v.p),amt:bkNum(0,1e12),goal:bkNum(0,1e12),goalX:bkNum(0,1e12),candle:bkOne(1,7,14,30),soldD:bkOne(1,7,30),list:v=>LISTS.includes(v),pjs:bkOne('ch','mc','vol'),
   proj:v=>bkMany(c=>bkStr(c?.s,80)&&bkStr(c.n,200)&&bkStr(c.note??'',200)&&bkStr(c.img??'',600)&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&/^[A-Za-z0-9:_-]{3,120}$/.test(c.a)&&bkNum(0,1e12)(c.p0??0)&&bkNum(0,9e12)(c.at??0))(v)&&v.length<=PJMAX,
+  onelog:bkMany(c=>bkStr(c?.s,80)&&bkStr(c.n??'',200)&&bkStr(c.note??'',200)&&bkStr(c.img??'',600)&&bkStr(c.why??'',40)&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&/^[A-Za-z0-9:_-]{3,120}$/.test(c.a)&&bkNum(0,1e12)(c.p0??0)&&bkNum(0,1e12)(c.p1??0)&&bkNum(0,9e12)(c.at??0)&&bkNum(0,9e12)(c.end)),
   coins:bkMany(c=>bkStr(c?.s,80)&&bkStr(c.n,200)&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&/^[A-Za-z0-9:_-]{3,120}$/.test(c.a)&&bkNum(0,1e18)(c.v)&&bkNum(0,1e12)(c.p??0)&&(c.ch==null||Number.isFinite(c.ch)))};
 let bkSkip=[];
 function bkMake(){
