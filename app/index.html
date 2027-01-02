@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PACK One</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0d0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PACK One">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="../icon.png?v=2">
+<link rel="icon" type="image/png" href="../icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d0c;--card:#151817;--row:#1b201c;--line:#2b302d;--ink:#f3f5f2;--mute:#a3aaa5;--lime:#b8f22e;--amber:#ffc04d;--up:#86e05c;--down:#ff7b70;--buy:#69b046;--sell:#cf4a40;--side:max(16px,3vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--num:"Space Grotesk","Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body.lock{overflow:hidden}
+header>div,header>nav,main{max-width:1080px;margin:auto;padding-inline:var(--side)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:12px;min-height:60px}.bar>img{width:36px;height:36px;border-radius:50%}.bar>div{flex:1}
+h1,h2,h3{font-family:var(--num);font-weight:500;margin:0;line-height:1.15}h1{font-size:20px}h2{font-size:28px}h3{font-size:19px}
+p{margin:0}.sub{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}a{color:var(--lime);text-underline-offset:3px}
+button,.btn{min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;padding:0 14px;cursor:pointer;font-size:15px}
+.btn{display:inline-flex;align-items:center;text-decoration:none}button:hover{border-color:var(--mute)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.go{background:var(--lime);border-color:var(--lime);color:#0b0d0c;font-weight:600}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ic{width:44px;padding:0;display:grid;place-items:center;flex:none}
+#find{display:flex;gap:10px;padding-bottom:12px}#find>div{position:relative;flex:1}
+input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:16px}input::placeholder{color:var(--mute);opacity:1}
+#q{padding-right:48px}#paste{position:absolute;right:5px;top:5px;width:34px;height:34px;min-height:0;border-radius:9px;padding:0;display:grid;place-items:center}#paste::after{content:"";position:absolute;inset:-5px}
+#paste svg{width:20px;height:20px}
+main{padding-block:22px 110px}
+nav{display:flex;gap:4px}
+nav button:first-child{margin-left:-14px}nav button{display:flex;align-items:center;gap:8px;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--mute);min-height:48px}
+nav button[aria-current]{color:var(--lime);border-color:var(--lime)}
+section{margin-top:30px}section>h3{margin-bottom:10px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+ul,ol{list-style:none;margin:0;padding:0}
+.news{margin-top:18px;border-top:1px solid var(--line)}
+.news li{border-bottom:1px solid var(--line)}
+.news button{display:grid;grid-template-columns:28px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;padding:14px 0;min-height:64px}
+.news b{font:500 17px/1.3 var(--num);display:block}.news small{color:var(--mute);font-size:14px;line-height:1.45;display:block;margin-top:2px;overflow-wrap:anywhere}
+.up{color:var(--up)}.down{color:var(--down)}.am{color:var(--amber)}.lime{color:var(--lime)}.mute{color:var(--mute)}
+.bars{display:grid;gap:2px}
+.bars button{display:grid;grid-template-columns:84px minmax(0,1fr) 78px;gap:10px;align-items:center;border:0;padding:0;border-radius:8px;text-align:left}
+.bars .t{position:relative;height:14px;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}.bars i{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--buy)}.bars i.n{border-radius:4px 0 0 4px;background:var(--sell)}
+.bars span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}select{font:inherit;font-size:16px;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px;max-width:100%}.chips button{padding:0 13px}.chips button[aria-pressed=true]{background:#2d382f;border-color:#6f7f72}
+.coin{border-top:1px solid var(--line)}.coins li:last-child{border-bottom:1px solid var(--line)}.coins{margin-top:16px}
+.coin>button{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;border-radius:0;text-align:left;padding:13px 0}
+.coin b,.px{font:500 18px/1.25 var(--num)}.coin b{overflow-wrap:anywhere}.coin small{display:block;color:var(--mute);font-size:14px;line-height:1.4;overflow-wrap:anywhere}.coin button>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.face{width:42px;height:42px;border-radius:50%;background:var(--row);display:grid;place-items:center;font:500 18px var(--num);overflow:hidden;position:relative}.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;font-size:13px;line-height:1;padding:5px 8px;border-radius:7px;background:var(--row);color:var(--ink);margin:6px 6px 0 0}.tag.g{color:var(--up)}.tag.a{color:var(--amber)}.tag.d{color:var(--down)}.tag.x{background:var(--lime);color:#0b0d0c;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.pin{display:grid;gap:14px;margin-top:16px}.pin .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pin .top>div{flex:1 1 0}.pin .top>div:last-child{flex:none}
+.pin .price{font:500 24px/1.2 var(--num)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:14px 12px;margin:0}dt{color:var(--mute);font-size:14px}dd{margin:2px 0 0;font:500 17px/1.3 var(--num)}
+.big{font:500 clamp(34px,9vw,46px)/1.05 var(--num);font-variant-numeric:tabular-nums}
+.hero{display:flex;gap:14px;align-items:center;margin-top:12px}.hero .face{width:52px;height:52px}
+#ch{display:block;width:100%;height:300px;touch-action:pan-y;margin-top:8px}#ch text{fill:var(--mute);font:13px Inter,sans-serif}
+#read{min-height:42px;margin-top:10px;font-variant-numeric:tabular-nums}
+.why{display:grid;gap:12px;counter-reset:w;margin:16px 0}.why li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}.why li>svg{color:var(--amber);margin-top:1px}.why b{display:block;font-weight:600}
+iframe{border:0;width:100%;display:block;background:var(--bg)}
+#sec{min-height:220px;border-radius:12px;overflow:hidden}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px 20px 0 0;width:min(560px,100%);max-width:none;margin:auto auto 0;padding:22px var(--side) calc(22px + env(safe-area-inset-bottom,0px));max-height:88dvh;overflow:auto}dialog::backdrop{background:#000a}
+#panel{width:100%;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;padding:env(safe-area-inset-top,0px) 0 0;background:var(--bg);overflow:hidden}#panel[open]{display:flex;flex-direction:column}#panel>div{display:flex;align-items:center;gap:12px;padding:6px var(--side);border-bottom:1px solid var(--line)}#panel iframe{flex:1}
+.meter{height:10px;border-radius:5px;background:var(--row);overflow:hidden}.meter i{display:block;height:100%;background:var(--lime);border-radius:0 4px 4px 0}
+.rows{display:grid;gap:14px}.rows div>span{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}
+.two{display:grid;gap:30px 40px}@media(min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}#ch{height:380px}dialog:not(#panel){margin:auto;border-radius:20px}}
+.skel{height:64px;border-radius:12px;background:var(--row);margin-top:10px}
+#newV{width:100%;margin-bottom:12px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:759px){nav{position:fixed;inset:auto 0 0;z-index:6;gap:0;background:#101312;border-top:1px solid var(--line);padding:0 8px env(safe-area-inset-bottom,0px)!important;max-width:none!important}nav button:first-child{margin:0}nav button{flex:1;flex-direction:column;justify-content:center;gap:3px;font-size:13px;min-height:60px;padding:0;border-bottom:0;border-top:3px solid transparent}}
+@media(prefers-reduced-motion:no-preference){dialog[open]:not(#panel){animation:in .2s ease-out}@keyframes in{from{transform:translateY(24px);opacity:0}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><img src="../icon.png?v=2" alt=""><div><h1>PACK One</h1><p class="sub" id="stamp" role="status">Loading…</p></div>
+    <button class="ic" id="refresh" aria-label="Refresh"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.300M20 5v6h-6"/></svg></button>
+    <button class="ic" id="more" aria-label="Settings and classic apps"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button></div>
+  <div><form id="find"><div><input id="q" aria-label="Find any coin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name, address or link"><button type="button" class="go" id="paste" aria-label="Paste an address or link"><svg class="i" viewBox="0 0 24 24"><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M9 3h6v4H9zM12 10.5V17M9 14l3 3 3-3"/></svg></button></div><button class="go">Check</button></form><button class="go" id="newV" hidden>New version, tap to update</button></div>
+  <nav aria-label="Screens" id="nav"></nav>
+</header>
+<main id="main"></main>
+<dialog id="sheet"></dialog>
+<dialog id="panel"><div><button id="pBack">← Back</button><h3 id="pT"></h3></div><iframe id="pF" title="Classic app"></iframe></dialog>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T='0x27495511b8A2e163efC75d788706a40Dd100Bc27',LOCK='0xBE0b139ABc90723Af76a89D3051f60Ba1B64c8d9',RPC='https://rpc.mainnet.chain.robinhood.com',DS='https://api.dexscreener.com/',GT='https://api.geckoterminal.com/api/v2/networks/';
+const gh=location.hostname.endsWith('.github.io'),RADAR=gh?`https://raw.githubusercontent.com/${location.hostname.slice(0,-10)}/altcoin-radar/data/data.json`:'/altcoin-radar/data.json',FIND='/altcoin-radar/finder/';
+// The same memory as PACK: 'pack.proj' is My list, 'finder-key' opens the private finder data on this device only.
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('pack.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pack.'+k,JSON.stringify(v));return true}catch{return false}}};
+const PJMAX=30,ADR=/0x[0-9a-fA-F]{64}|0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44}/,okA=a=>/^(0x[0-9a-f]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/i.test(a),CH={sol:'solana',rh:'robinhood',eth:'ethereum'},GN={ethereum:'eth',polygon:'polygon_pos',avalanche:'avax',sui:'sui-network'};
+const key=c=>c.a?c.c+':'+(c.a.startsWith('0x')?c.a.toLowerCase():c.a):'id:'+c.id,PACK={c:'robinhood',a:T,s:'PACK',n:'PACK on Robinhood Chain',img:'../icon.png?v=2'},PK=key(PACK);
+const sig=n=>Number(n).toLocaleString('en-US',{maximumSignificantDigits:4,maximumFractionDigits:12}),px=n=>n>0?'$'+sig(n):'–',usd=n=>n==null||!isFinite(n)?'–':'$'+(n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'k':Math.round(n));
+const pc=n=>n==null||!isFinite(n)?'–':(n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:Math.abs(n)<10?1:0})+'%',cl=n=>n>0?'up':n<0?'down':'mute',ar=n=>n==null?'<span class="mute">–</span>':`<span class="${cl(n)}">${n>0?'▲ ':n<0?'▼ ':''}${pc(n)}</span>`;
+const cnt=n=>n>=1e4?Math.round(n/1e3)+'k':Number(n).toLocaleString('en-US'),day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),ago=t=>{const m=Math.max(0,(Date.now()-t)/6e4);return m<60?Math.round(m)+' min':m<2880?Math.round(m/60)+' hours':Math.round(m/1440)+' days'},many=(n,w)=>n+' '+w+(n===1?'':'s');
+const I={today:'<path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.600l1.4 1.400M17 17l1.4 1.400M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',discover:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',coins:'<path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.500L4 9.7 9.6 9z"/>',market:'<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>',warn:'<path d="M12 4 3 19h18zM12 10v4M12 16.500v.1"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',up:'<path d="m4 16 5-5 4 4 7-8M15 7h5v5"/>',down:'<path d="m4 8 5 5 4-4 7 8M15 17h5v-5"/>',two:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',next:'<path d="m9 5 7 7-7 7"/>'},ico=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const get=async(u,o)=>{const r=await fetch(u,{signal:AbortSignal.timeout(2e4),...o});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+const img=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'')&&!/missing/.test(u)||/^\.\.\/icon/.test(u||'')?u:'',face=c=>`<span class="face">${esc((c.s||'?')[0])}${img(c.img)?`<img src="${esc(c.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`;
+const VD={goedgekeurd:['g','Finder: approved'],twijfel:['a','Finder: doubtful'],afgekeurd:['d','Finder: rejected']};
+
+let radar=null,finder=null,fErr='',fng=null,lockAt=undefined,live={},liveAt=0,bad=[],route={k:'today'},src='All',net='All',sort='ch',span='7d',fib=true,mine=load(),all=new Map(),seen=store.get('one',{}),since=seen.at&&Date.now()-seen.at>108e5?seen:seen.old||null;
+function load(){const l=store.get('proj',[]);return Array.isArray(l)?l.filter(c=>c&&typeof c.a==='string'&&typeof c.c==='string'):[]}
+const on=c=>mine.some(x=>key(x)===key(c)),nets=['solana','robinhood','ethereum','base','bsc'],nn=c=>({robinhood:'Robinhood',bsc:'BNB'})[c]||(c?c[0].toUpperCase()+c.slice(1):'no address');
+
+// One list of coins: what Radar and the finder know about the same coin comes together here.
+function merge(){
+  all=new Map();const put=(c,o)=>{const k=key(c),x=all.get(k);all.set(k,x?{...x,...o,img:x.img||c.img}:{...c,...o});};
+  for(const r of Object.values(radar?.coins||{}))if(r.address)put({c:CH[r.ch]||r.ch,a:r.address,s:r.t,n:r.name,img:r.img},{r});
+  if(finder)for(const f of[...finder.munten.filter(x=>x.bron!=='willekeurig'),...(finder.moon?.munten||[])]){const m=f.id.includes(':')?f.id.split(':'):/dexscreener\.com\/(\w+)\/(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/.exec(f.url||'')?.slice(1);put({c:m?.[0]||'',a:m?.[1]||'',id:f.id,s:f.s,n:f.n,img:typeof f.logo==='string'?f.logo:''},{f,id:f.id})}
+  for(const c of[...mine,PACK]){const k=key(c);if(!all.has(k))all.set(k,{...c})}
+}
+const num=c=>{const l=live[key(c)],r=c.r,f=c.f;return l||(r?{p:r.price,ch:r.pc?.[2],mc:r.mc,fdv:r.fdv,vol:r.vol?.[2],liq:r.liq,at:r.start,b:r.by?.[2],s:r.se?.[2]}:f?{p:+f.p,ch:f.d1,mc:f.mc,vol:f.vol,liq:f.pool,at:f.sinds,b:f.tx?.[0],s:f.tx?.[1]}:{})};
+const hs=c=>c.r.score[1]||0,shown=c=>c.r&&!c.r.hide&&c.r.score&&radar.chains[c.r.ch]?.at===c.r.at,good=c=>c.f&&(c.f.oordeel==='goedgekeurd'||c.f.moon),dbl=c=>shown(c)&&good(c)&&hs(c)>=50;
+const pair=p=>({p:+p.priceUsd,ch:p.priceChange?.h24??null,h1:p.priceChange?.h1,h6:p.priceChange?.h6,mc:p.marketCap??p.fdv,fdv:p.fdv,vol:p.volume?.h24,liq:p.liquidity?.usd||0,at:p.pairCreatedAt,b:p.txns?.h24?.buys,s:p.txns?.h24?.sells,pool:p.pairAddress,url:p.url,img:p.info?.imageUrl,s1:p.baseToken.symbol,n1:p.baseToken.name});
+async function prices(l){
+  const by={};for(const c of l)if(c.a&&okA(c.a))(by[c.c]??=[]).push(c.a);
+  const jobs=Object.entries(by).flatMap(([n,a])=>Array.from({length:Math.ceil(a.length/10)},(_,i)=>get(`${DS}tokens/v1/${n}/${a.slice(i*10,i*10+10).join(',')}`)));
+  const r=await Promise.allSettled(jobs),best={};for(const p of r.flatMap(x=>x.value||[])){if(!(+p.priceUsd>0))continue;const k=key({c:p.chainId,a:p.baseToken.address});if(!best[k]||(p.liquidity?.usd||0)>best[k].liq)best[k]=pair(p)}
+  Object.assign(live,best);if(r.some(x=>x.status==='rejected'))throw Error('prices')
+}
+async function findData(){
+  let k=null;try{k=localStorage.getItem('finder-key')}catch{}if(!k){finder=null;return}
+  const r=await fetch(FIND+'data.bin?'+Math.floor(Date.now()/3e5));if(!r.ok)throw Error('finder');const b=await r.arrayBuffer();
+  try{const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt()),s=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);finder=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},s,b.slice(12))));fErr=''}catch{finder=null;fErr='The saved finder link does not work any more. Add your private link again.'}
+}
+async function locks(){
+  const pad=v=>v.toString(16).padStart(64,'0'),r=await get(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:LOCK,data:'0x332f26d7'+T.slice(2).toLowerCase().padStart(64,'0')+pad(0)+pad(50)},'latest']})});
+  if(!(r.result?.length>=130))throw Error('lock');const d=r.result.slice(2),n=i=>Number(BigInt('0x'+d.slice(i*64,i*64+64))),A=n(0)/32,l=[];
+  for(let i=0;i<n(A);i++){const s=A+1+n(A+1+i)/32;l.push({v:(n(s+3)-n(s+9))/1e18,t:n(s+5)*1000})}lockAt=l.filter(x=>x.v>0).sort((a,b)=>a.t-b.t)[0]||null
+}
+// Coins that came from Radar or the finder have no starting price yet.
+function fill(){const l=load();let n=0;for(const c of l){const v=live[key(c)];if(!(c.p0>0)&&v?.p>0){c.p0=v.p;c.at=Date.now();n++}if(!c.img&&img(v?.img)){c.img=v.img.slice(0,600);n++}}if(n){store.set('proj',l);mine=l}}
+let busy=false;
+async function refresh(full){
+  if(busy)return;busy=true;$('stamp').textContent='Loading…';const J={
+    'My coins':()=>prices([PACK,...mine]),...(full?{Radar:async()=>{radar=await get(RADAR+(gh?'?'+Math.floor(Date.now()/3e5):''))},Finder:findData,'Fear and greed':async()=>{fng=(await get('https://api.alternative.me/fng/?limit=8')).data.map(x=>+x.value)},'PACK lock':locks}:{})};
+  const N=Object.keys(J),step=()=>{merge();if(route.k!=='coin')draw()};if(full)bad=[];
+  const r=await Promise.allSettled(N.map(n=>J[n]().then(step)));bad=[...bad.filter(b=>!N.includes(b)),...N.filter((_,i)=>r[i].status==='rejected')];
+  liveAt=Date.now();$('stamp').textContent='Checked '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(bad.length?` · not loaded: ${bad.join(', ')}`:'');
+  const p={};for(const c of[PACK,...mine]){const v=live[key(c)]?.p;if(v)p[key(c)]=v}if(Object.keys(p).length){const{old,...prev}=seen;seen={at:!seen.at||Date.now()-seen.at>108e5?Date.now():seen.at,p:!seen.at||Date.now()-seen.at>108e5?p:seen.p,old:!seen.at||Date.now()-seen.at>108e5?(seen.at?prev:undefined):old};store.set('one',seen)}
+  fill();busy=false;step()
+}
+
+// Today: everything that could matter gets a weight; only the five heaviest are shown.
+function today(){
+  const L=[],add=(w,i,t,s,go,c='')=>L.push({w,i,t,s,go,c}),me=[PACK,...mine.filter(c=>key(c)!==PK)].map(c=>({c,v:num(c)})).filter(x=>x.v.p);
+  if(lockAt){const h=(lockAt.t-Date.now())/36e5;if(h<168)add(h<48?100:75,'lock',h<=0?'The PACK lock can be opened now':`PACK lock ends in ${h<48?Math.max(1,Math.round(h))+' hours':Math.round(h/24)+' days'}`,`${Math.round(lockAt.v/1e6)}M PACK, until ${new Date(lockAt.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. After that the owner can move them, unless the lock is extended.`,'pack','am')}
+  else if(lockAt===null)add(95,'lock','No PACK is locked','The lock contract holds no active PACK lock.','pack','am');
+  for(const{c,v}of me.filter(x=>x.v.liq<15e3&&key(x.c)!==PK).slice(0,1))add(80,'warn',`Little money in the ${c.s} pool`,`Only ${usd(v.liq)}. Selling a larger amount can push the price down a lot.`,key(c),'am');
+  const mv=me.filter(x=>Math.abs(x.v.ch)>=15).sort((a,b)=>Math.abs(b.v.ch)-Math.abs(a.v.ch));for(const{c,v}of mv.slice(0,2))add(60+Math.min(25,Math.abs(v.ch)/4),v.ch>0?'up':'down',`${c.s} ${pc(v.ch)} in 24 hours`,`Now ${px(v.p)}, worth ${usd(v.mc)}. ${usd(v.vol)} traded.`,key(c),cl(v.ch));
+  if(since?.p){const s=me.map(x=>({...x,d:(x.v.p/since.p[key(x.c)]-1)*100})).filter(x=>Math.abs(x.d)>=10&&!mv.slice(0,2).includes(mv.find(y=>y.c===x.c))).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0];if(s)add(58,s.d>0?'up':'down',`${s.c.s} ${pc(s.d)} since your last visit`,`That was ${ago(since.at)} ago.`,key(s.c),cl(s.d))}
+  const A=[...all.values()];for(const c of A.filter(dbl).slice(0,2))add(85,'two',`Double signal: ${c.s}`,'Radar sees attention and the finder has chosen it. Whether that works better is not proven yet.',key(c),'lime');
+  if(finder){const r=finder.munten.filter(x=>x.bron!=='willekeurig'),ok=r.filter(x=>x.oordeel==='goedgekeurd').length,O=finder.nieuws?.oordeel||[];if(O.length){const o=O[0],x=r.find(x=>x.id===o.id);add(70,'discover',`New verdict on ${x?.s||'a coin'}`,(VD[o.naar]?.[1]||'The finder changed its mind')+'.',x?key([...all.values()].find(c=>c.f===x)||PACK):'discover')}if(Date.now()-finder.rondeAt<3*864e5)add(50,'discover',`New finder round: ${many(r.length,'coin')}`,ok?`${ok} approved after the second check.`:'No coin was approved this time. That is a result too.','finder')}
+  const hot=A.filter(c=>shown(c)&&!on(c)).sort((a,b)=>hs(b)-hs(a))[0];if(hot)add(40,'up',`Most attention now: ${hot.s}`,`${hot.r.th&&hot.r.th!=='Other'?hot.r.th+', ':''}${nn(hot.c)}, ${pc(hot.r.pc[2])} in 24 hours. Attention is not the same as quality.`,key(hot));
+  if(fng)add(fng[0]<=20||fng[0]>=80?52:30,'market',`Market mood: ${mood(fng[0])}`,`${fng[0]} out of 100${finder?.markt?.btc_30d!=null?`. Bitcoin ${pc(finder.markt.btc_30d)} in 30 days`:''}.`,'market',fng[0]<=45?'am':'');
+  return L.sort((a,b)=>b.w-a.w).slice(0,5)
+}
+const mood=n=>n<25?'extreme fear':n<46?'fear':n<55?'neutral':n<76?'greed':'extreme greed';
+const row=(c,x='')=>{const v=num(c);return`<li class="coin"><button data-c="${esc(key(c))}">${face({...c,img:c.img||v.img})}<span><b>${esc(c.s)}</b><small>${esc(c.n)}${c.c?' · '+esc(nn(c.c)):''}</small>${x}</span><span><span class="px">${px(v.p)}</span><small>${ar(v.ch)}</small><small>${usd(v.mc)}</small></span></button></li>`};
+const tags=c=>(dbl(c)?'<span class="tag x">Double signal</span>':'')+(shown(c)?`<span class="tag">Radar ${hs(c)}</span>`:'')+(c.f?c.f.moon?'<span class="tag">Finder: moonshot</span>':VD[c.f.oordeel]?`<span class="tag ${VD[c.f.oordeel][0]}">${VD[c.f.oordeel][1]}</span>`:'<span class="tag">Finder: shortlist</span>':'');
+const chips=(id,l,v)=>`<div class="chips" role="group">${l.map(([k,t])=>`<button data-${id}="${k}" aria-pressed="${k===v}">${t}</button>`).join('')}</div>`;
+const keyAsk=()=>`<div class="card" style="margin-top:18px"><h3>Open your finder here</h3><p class="sub" style="margin:6px 0 12px">${esc(fErr)||'The finder is private. Paste your private link once. It stays on this device.'}</p><form id="fk"><input id="fkI" aria-label="Your private finder link" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your private link"><div class="acts"><button class="go">Open finder</button></div><p class="sub" id="fkE" role="status"></p></form></div>`;
+const V={
+  today(){const L=today(),me=[PACK,...mine.filter(c=>key(c)!==PK)].map(c=>({c,v:num(c)})).filter(x=>x.v.ch!=null).sort((a,b)=>b.v.ch-a.v.ch),B=me.length>7?[...me.slice(0,4),...me.slice(-3)]:me,mx=Math.min(50,Math.max(10,...B.map(x=>Math.abs(x.v.ch)))),ok=me.filter(x=>x.v.ch>0).length;
+    return`<h2>${me.length?ok>me.length/2?'Most of your coins are up':ok*2===me.length?'Your coins are split today':'Most of your coins are down':'Today'}</h2><p class="sub" style="margin-top:6px">${me.length?`${ok} of ${me.length} up in 24 hours`:bad.includes('My coins')?'The prices could not be loaded. Tap the refresh button to try again.':'Loading your coins…'}</p><div class="two" style="margin-top:18px"><div class="bars">${B.map(({c,v})=>{const w=Math.max(1,Math.min(1,Math.abs(v.ch)/mx)*50);return`<button data-c="${esc(key(c))}"><span>${esc(c.s)}</span><span class="t"><i class="${v.ch<0?'n':''}" style="width:${w}%;${v.ch<0?'right':'left'}:50%"></i></span><span class="${cl(v.ch)}">${pc(v.ch)}</span></button>`}).join('')}</div><div><h3>What matters now</h3><ol class="news" style="margin-top:10px">${L.map(x=>`<li><button data-g="${esc(x.go)}">${ico(x.i,x.c)}<span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${ico('next','mute')}</button></li>`).join('')||'<li class="skel"></li><li class="skel"></li>'}</ol></div></div>`},
+  discover(){let l=[...all.values()].filter(c=>shown(c)||c.f);const D=l.filter(dbl).length;if(net!=='All')l=l.filter(c=>c.c===net);l=l.filter(c=>src==='All'||(src==='Trending'?shown(c):src==='Finder'?c.f:dbl(c)));
+    const w=c=>(dbl(c)?300:0)+(good(c)?60:0)+(c.f?25:0)+(shown(c)?hs(c):0);l.sort((a,b)=>w(b)-w(a));
+    return`<div class="head"><h2>Discover</h2><select id="net" aria-label="Network">${[['All','Every network'],...nets.map(n=>[n,nn(n)])].map(([k,t])=>`<option value="${k}"${k===net?' selected':''}>${t}</option>`).join('')}</select></div><p class="sub" style="margin-top:6px">What Radar sees and the finder picks, in one list.</p>${chips('s',[['All','All'],['Trending','Trending'],['Finder','Finder'],['Double',`Double${D?' '+D:''}`]],src)}${!finder&&src!=='Trending'?keyAsk():''}<ul class="coins">${l.slice(0,40).map(c=>row(c,tags(c))).join('')}</ul>${l.length?l.length>40?`<p class="note">The first 40 of ${l.length} coins.</p>`:'':`<p class="note">${src==='Double'?'No double signal right now. It appears when a coin gets attention in Radar and the finder has also chosen it.':!radar&&!bad.includes('Radar')?'Loading…':'Nothing here with these choices.'}</p>`}<div class="acts"><button data-p="radar">Full Radar</button>${finder?'<button data-p="finder">Full finder</button>':''}</div>`},
+  coins(){const v=num(PACK),S={ch:x=>num(x).ch,mc:x=>num(x).mc,add:x=>x.p0>0&&num(x).p?num(x).p/x.p0:null},l=mine.filter(c=>key(c)!==PK).sort((a,b)=>(S[sort](b)??-1e9)-(S[sort](a)??-1e9));
+    return`<h2>My coins</h2><div class="card pin"><div class="top">${face(PACK)}<div><h3>PACK</h3><p class="sub">Worth ${usd(v.mc)}</p></div><div style="text-align:right"><div class="price">${px(v.p)}</div>${ar(v.ch)}</div></div><dl><div><dt>24h volume</dt><dd>${usd(v.vol)}</dd></div><div><dt>In pool</dt><dd>${usd(v.liq)}</dd></div><div><dt>Lock</dt><dd>${lockAt?`until ${day(lockAt.t)}`:lockAt===null?'none':'–'}</dd></div></dl><div class="acts" style="margin:0"><button class="go" data-c="${PK}">Open PACK</button><button data-p="pack:holders">Holders</button><button data-p="pack:trades">Trades</button><button data-p="pack:overview">All screens</button></div></div>
+<section><h3>Coins I follow</h3><p class="sub">${many(l.length,'coin')}, the same list as in PACK</p>${l.length?chips('o',[['ch','24h change'],['mc','Market cap'],['add','Since added']],sort):''}<ul class="coins">${l.map(c=>{const d=c.p0>0&&num(c).p?(num(c).p/c.p0-1)*100:null;return row(all.get(key(c))?{...all.get(key(c)),img:c.img||all.get(key(c)).img}:c,`${d!=null?`<small>${ar(d)} since ${c.at?day(c.at):'added'}</small>`:''}${c.note?`<small>“${esc(c.note)}”</small>`:''}`)}).join('')}</ul>${l.length?'':'<p class="note">No coins yet. Paste an address above, or pick one under Discover.</p>'}</section>`},
+  market(){const th=radar?.themes?.m||{},t=Object.keys(th).filter(k=>k!=='Other').sort((a,b)=>th[b][0]-th[a][0]).slice(0,7),tm=Math.max(1,...t.map(k=>th[k][0])),m=finder?.markt,cat=(finder?.cat||[]).filter(c=>c.d30!=null).sort((a,b)=>b.d30-a.d30),cm=Math.max(1,...cat.map(c=>Math.abs(c.d30))),CN={'AI-betalingen':'AI payments','Infrastructuur':'Infrastructure','Voorspelmarkten':'Prediction markets'};
+    return`<h2>${fng?`Market in ${mood(fng[0]).replace('neutral','balance')}`:'Market'}</h2><div class="two"><section style="margin-top:20px"><div class="big">${fng?fng[0]:'–'}<span class="sub"> out of 100</span></div><div class="meter" style="margin:12px 0"><i style="width:${fng?fng[0]:0}%"></i></div><p class="sub">Fear and greed about Bitcoin, from alternative.me.${fng?.[7]!=null?` A week ago: ${fng[7]}.`:''}</p>${m?`<dl style="margin-top:20px"><div><dt>Bitcoin, 30 days</dt><dd class="${cl(m.btc_30d)}">${pc(m.btc_30d)}</dd></div><div><dt>Small coins, 30 days</dt><dd class="${cl(m.kleine_munten_30d)}">${pc(m.kleine_munten_30d)}</dd></div><div><dt>Did better than Bitcoin</dt><dd>${Math.round(m.beter_dan_btc)}%</dd></div></dl>`:''}</section>
+<section style="margin-top:20px"><h3>Themes with the most attention</h3><div class="rows">${t.map(k=>`<div><span><span>${esc(k)}</span><span>${th[k][0]}</span></span><div class="meter"><i style="width:${th[k][0]/tm*100}%"></i></div></div>`).join('')||'<p class="sub">Loading…</p>'}</div><p class="note">Memes in Radar. Scores run from 0 to 100; the longest bar is the highest now.</p></section>
+${cat.length?`<section style="margin-top:0"><h3>Groups of coins in 30 days</h3><div class="bars">${cat.map(c=>{const w=Math.max(1,Math.abs(c.d30)/cm*50);return`<button tabindex="-1" style="cursor:default;grid-template-columns:136px minmax(0,1fr) 54px"><span>${esc(CN[c.n]||c.n)}</span><span class="t"><i class="${c.d30<0?'n':''}" style="width:${w}%;${c.d30<0?'right':'left'}:50%"></i></span><span class="${cl(c.d30)}">${pc(c.d30)}</span></button>`}).join('')}</div><p class="note">The middle coin of each group, from the finder round of ${day(finder.rondeAt)}.</p></section>`:''}</div><div class="acts" style="margin-top:28px"><button class="go" data-p="pack:market">Market charts</button><button data-p="radar#themes">All themes</button></div>`}
+};
+function draw(){if(route.k==='coin')return;const f=document.activeElement;if(f?.id==='fkI'||f?.id==='net')return;$('main').innerHTML=V[route.k]()}
+
+// Coin page
+let cur=null,ch=null,cN=0,picked=false;const young=()=>{const t=num(cur).at;if(!picked&&t){span=Date.now()-t<2*864e5?'24h':'7d';for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',b.dataset.t===span)}};
+function coin(k){
+  const[c0,a]=k.split(/:(.*)/s);cur=all.get(k)||{c:c0,a,s:'…',n:''};if(c0==='id')cur=[...all.values()].find(c=>!c.a&&c.id===a)||cur;const c=cur,n=++cN,ok=c.a&&okA(c.a);ch=null;picked=false;young();
+  $('main').innerHTML=`<button data-back>← Back</button><div id="cTop"></div>${ok?`<section><div class="head"><h3>Chart</h3></div>${chips('t',[['24h','24h'],['7d','7d'],['30d','30d'],['6m','6m']],span)}<p class="sub" id="read"></p><svg id="ch" role="img" aria-label="Price chart"></svg><div class="chips"><button data-fib aria-pressed="${fib}">Fib levels</button></div></section>`:''}<div id="cMid"></div>${ok&&k!==PK?`<section><h3>Security</h3><iframe id="sec" title="Security check" src="../?sec#${[c.c,c.a,c.s,c.n].map(x=>encodeURIComponent(x||'')).join(':')}"></iframe></section>`:''}`;
+  cTop();cMid();if(ok){chart();prices([c]).then(()=>{if(n!==cN)return;const v=live[k];if(c.s==='…'&&v){c.s=v.s1;c.n=v.n1;if(!all.has(k))all.set(k,c)}cTop();if(!ch){young();chart()}}).catch(()=>{})}
+}
+function cTop(){const c=cur,v=num(c),me=mine.find(x=>key(x)===key(c)),d=me?.p0>0&&v.p?(v.p/me.p0-1)*100:null,w=v.url||(c.a?`https://dexscreener.com/${c.c}/${c.a}`:c.f?.cg);
+  $('cTop').innerHTML=`<div class="hero">${face({...c,img:c.img||v.img})}<div><h2>${esc(c.s)}</h2><p class="sub">${esc(c.n)}${c.c?' · '+esc(nn(c.c)):''}</p></div></div><div class="big" style="margin-top:16px">${px(v.p)}</div><p>${ar(v.ch)} <span class="sub">in 24 hours</span>${d!=null?` · ${ar(d)} <span class="sub">since you added it</span>`:''}</p>${tags(c)}<dl style="margin-top:18px"><div><dt>Market cap</dt><dd>${usd(v.mc)}</dd></div>${v.fdv>v.mc*1.02?`<div><dt>With all coins</dt><dd>${usd(v.fdv)}</dd></div>`:''}<div><dt>24h volume</dt><dd>${usd(v.vol)}</dd></div><div><dt>In pool</dt><dd>${usd(v.liq)}</dd></div><div><dt>Age</dt><dd>${v.at?ago(v.at):'–'}</dd></div>${v.b!=null?`<div><dt>Buys / sells</dt><dd>${cnt(v.b)} / ${cnt(v.s)}</dd></div>`:''}</dl><div class="acts">${key(c)===PK?'<button class="go" data-p="pack:overview">All PACK screens</button>':c.a&&okA(c.a)?on(c)?'<button data-rm>Remove from my coins</button>':'<button class="go" data-add>Follow this coin</button>':''}${c.a?'<button data-copy>Copy address</button>':''}${img(w)?`<a class="btn" href="${esc(w)}" target="_blank" rel="noopener noreferrer">${c.a?'DexScreener':'CoinGecko'} ↗</a>`:''}</div><p class="sub" id="cE" role="status"></p>`}
+function cMid(){const c=cur,f=c.f,r=c.r,me=mine.find(x=>key(x)===key(c)),ab=f?.om||r?.desc,P=(t,x)=>x?`<p style="margin-top:12px"><b>${t}</b><br>${esc(x)}</p>`:'';
+  $('cMid').innerHTML=`${me?`<section><h3>My note</h3><input id="note" maxlength="200" aria-label="My note" placeholder="Why do you follow this coin?" value="${esc(me.note||'')}"><p class="sub" id="noteE" role="status"></p></section>`:''}${ab?`<section><h3>About</h3><p>${esc(ab)}</p><p class="note">Often written by the project itself.</p></section>`:''}${f?`<section><h3>What the finder thinks</h3>${f.moon?P('Why it could grow',f.waarom)+P('Biggest risk',f.risico):P(VD[f.oordeel]?.[1]||'On the shortlist, not picked',f.reden||'')}<div class="acts"><button data-p="finder">Open in the finder</button></div></section>`:''}`}
+
+const SP={'24h':['minute?aggregate=15&limit=96',9e5],'7d':['hour?aggregate=4&limit=42',144e5],'30d':['hour?aggregate=12&limit=60',432e5],'6m':['day?aggregate=1&limit=180',864e5]},cc={};
+async function chart(){
+  const c=cur,n=cN,s=span,v=num(c),pool=v.pool||c.r?.pool,say=t=>{if(n===cN&&s===span&&$('read'))$('read').textContent=t};if(!pool){say('Loading the price line…');return}
+  const k=pool+s;if(cc[k]&&Date.now()-cc[k].at<12e4){ch=cc[k];plot();return}ch=null;plot();say('Loading the price line…');
+  for(let i=0;i<3;i++){try{const d=await get(`${GT}${GN[c.c]||c.c}/pools/${encodeURIComponent(pool)}/ohlcv/${SP[s][0]}&currency=usd&token=${encodeURIComponent(c.a)}`),l=(d.data?.attributes?.ohlcv_list||[]).filter(x=>x[4]>0).sort((a,b)=>a[0]-b[0]);if(l.length<2){say('There is no price line for this coin yet.');return}cc[k]={l,at:Date.now(),s};if(n===cN&&s===span){ch=cc[k];plot()}return}catch{if(n!==cN||s!==span)return;say('The price line is busy. Trying again in a moment…');await new Promise(r=>setTimeout(r,15e3));if(n!==cN||s!==span)return}}
+  say('The price line could not be loaded. Tap a period to try again.')
+}
+function plot(at){
+  const e=$('ch');if(!e)return;if(!ch){e.innerHTML='';return}
+  const l=ch.l,W=e.clientWidth,H=e.clientHeight,R=80,X=W-R,vh=46,top=12,bot=H-vh-34,lo=Math.min(...l.map(x=>x[3])),hi=Math.max(...l.map(x=>x[2])),y=p=>top+(hi-p)/(hi-lo||1)*(bot-top),t0=l[0][0]*1e3,step=SP[ch.s][1],N=Math.max(1,Math.round((l.at(-1)[0]*1e3-t0)/step)+1),bw=X/N,x=t=>((t*1e3-t0)/step+.5)*bw,mv=Math.max(1,...l.map(x=>x[5]));
+  const iL=l.findIndex(x=>x[3]===lo),iH=l.findIndex(x=>x[2]===hi),rise=iL<=iH,fl=[0,.236,.382,.5,.618,.786,1].map(q=>({q,p:rise?hi-(hi-lo)*q:lo+(hi-lo)*q}));let last=-99;const now=l.at(-1)[4],yn=y(now),lab=(p,t,c)=>`<text x="${W}" y="${y(p)+4}" text-anchor="end"${c?` style="fill:${c}"`:''}>${t}</text>`;
+  const used=[yn],free=q=>used.every(u=>Math.abs(u-q)>=15)&&used.push(q),lev=fib?fl:[{p:hi},{p:(hi+lo)/2},{p:lo}];
+  e.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  e.innerHTML=lev.map(f=>`<line x1="0" x2="${X}" y1="${y(f.p)}" y2="${y(f.p)}" stroke="var(--line)"${fib&&f.q%1?' stroke-dasharray="4 4"':''}/>${free(y(f.p))?lab(f.p,px(f.p)):''}${fib?`<text x="2" y="${y(f.p)+(f.p===lo?13:-3)}">${f.q}</text>`:''}`).join('')+l.map((c,i)=>{const[t,o,h,w,z,v]=c,u=z>=o,b=Math.max(1,Math.min(12,bw-2)),q=u?'var(--buy)':'var(--sell)';return`<g opacity="${at!=null&&at!==i?.55:1}"><path d="M${x(t)} ${y(h)}V${y(w)}" stroke="${q}"/><rect x="${x(t)-b/2}" width="${b}" y="${Math.min(y(o),y(z))}" height="${Math.max(1.5,Math.abs(y(o)-y(z)))}" fill="${q}"/><rect x="${x(t)-b/2}" width="${b}" y="${H-22-v/mv*vh}" height="${v/mv*vh}" fill="${q}" opacity=".6"/></g>`}).join('')+`<line x1="0" x2="${X}" y1="${yn}" y2="${yn}" stroke="var(--lime)"/>${lab(now,px(now),'var(--lime)')}<text x="0" y="${H-4}">${tl(l[0][0])}</text><text x="${X}" y="${H-4}" text-anchor="end">${tl(l.at(-1)[0])}</text>`;
+  const z=l[at??l.length-1];$('read').innerHTML=at==null?fib?`Fib from ${px(lo)} to ${px(hi)}, ${rise?'after the rise: levels where it could stop falling':'after the fall: levels where a recovery could stall'}.`:`Lowest ${px(lo)}, highest ${px(hi)}. Bars below: volume.`:`<b style="color:var(--ink)">${px(z[4])}</b> on ${tl(z[0],1)} · low ${px(z[3])}, high ${px(z[2])} · ${usd(z[5])} traded`;
+  const pt=ev=>{const r=e.getBoundingClientRect(),q=(ev.clientX-r.left);let b=0;l.forEach((c,i)=>{if(Math.abs(x(c[0])-q)<Math.abs(x(l[b][0])-q))b=i});if(b!==at)plot(b)};e.onpointermove=e.onpointerdown=pt;e.onpointerleave=()=>plot()
+}
+const tl=(t,f)=>new Date(t*1e3).toLocaleString('en-GB',span==='24h'||f&&span!=='6m'?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short'});
+new ResizeObserver(()=>{if(ch)plot()}).observe($('main'));
+
+// The opponent: reasons not to follow a coin, heaviest first, only from figures that are on this page.
+function against(c){
+  const v=num(c),R=[],a=(w,t,s)=>R.push({w,t,s}),age=v.at?(Date.now()-v.at)/864e5:null,f=c.f;let wait=!!$('sec');
+  try{const d=$('sec').contentDocument;wait=!d.querySelector('.sv')||/Checking/.test(d.querySelector('#scO')?.textContent||'');for(const s of d.querySelectorAll('.sp')){const h=s.querySelector('h4')?.textContent,b=s.querySelector('div>span');if(h&&b&&/✕|⚠/.test(b.textContent))a(/✕/.test(b.textContent)?100:52,`${h}: ${b.textContent.replace(/[✕⚠]\s*/,'').toLowerCase()}`,'From the security check on this page.')}}catch{}
+  if(f?.oordeel==='afgekeurd')a(85,'The finder rejected it',f.reden||'');else if(f?.oordeel==='twijfel')a(56,'The finder has doubts',f.reden||'');if(f?.risico)a(57,'Biggest risk according to the finder',f.risico);
+  if(c.r?.hide)a(75,'Radar hides this coin',c.r.hide+'.');
+  if(v.liq!=null&&v.liq<5e4)a(v.liq<15e3?92:62,`Only ${usd(v.liq)} in the pool`,'You may not be able to sell a larger amount without pushing the price down.');else if(v.liq&&v.mc&&v.liq/v.mc<.03)a(55,`The pool is only ${(v.liq/v.mc*100).toFixed(1)}% of its market cap`,'If many people sell at once, there is little to pay them with.');
+  if(age!=null&&age<30)a(age<3?72:46,`This pool is only ${ago(v.at)} old`,'There is no history of how it behaves after the first hype.');
+  if(v.ch>50)a(66,`Already ${pc(v.ch)} in 24 hours`,'You would be buying after the jump, from people who were earlier.');if(v.ch<-20)a(61,`${pc(v.ch)} in 24 hours`,'It is falling now. Nobody knows where that ends.');
+  if(v.fdv>v.mc*1.5)a(58,`With all coins it is worth ${usd(v.fdv)}`,`That is ${(v.fdv/v.mc).toFixed(1)} times today's market cap. New coins can weigh on the price.`);
+  if(v.s>v.b*1.2)a(41,'More sells than buys today',`${v.s} sells against ${v.b} buys in 24 hours.`);if(v.vol>v.mc*1.5)a(44,'Mostly short-term trading','More was traded in a day than the whole coin is worth.');if(v.mc<1e5)a(50,`Worth only ${usd(v.mc)}`,'One large seller can halve a coin this small.');
+  for(const[t,s]of[['You can lose all of it','That holds for every small coin, also when all checks look good.'],['These checks cannot see everything','Plans of the team and agreements between large owners stay invisible.'],['Attention fades','A price that lives on attention often falls when the next coin comes along.']])a(1,t,s);
+  return{l:R.sort((x,y)=>y.w-x.w).slice(0,3),wait}
+}
+function ask(){const c=cur,{l,wait}=against(c);$('sheet').innerHTML=`<h2>Three reasons not to</h2><p class="sub" style="margin-top:6px">Before you follow ${esc(c.s)}. ${wait?'The security check is still running, so more can come up.':'Following is not the same as buying.'}</p><ol class="why">${l.map(x=>`<li>${ico('warn')}<span><b>${esc(x.t)}</b><span class="sub">${esc(x.s)}</span></span></li>`).join('')}</ol><div class="acts"><button class="go" data-yes>Follow anyway</button><button data-x>Leave it</button></div><p class="sub" id="shE" role="status"></p>`;open($('sheet'))}
+function follow(){mine=load();const c=cur,v=num(c);if(on(c))return true;if(mine.length>=PJMAX){$('shE').textContent=`You can follow ${PJMAX} coins at most. Remove one first.`;return false}
+  mine.push({s:String(c.s).slice(0,80),n:String(c.n||'').slice(0,200),c:c.c,a:c.a,img:img(c.img||v.img).slice(0,600),note:'',...(v.p>0?{p0:v.p,at:Date.now()}:{})});if(!store.set('proj',mine)){mine=load();$('shE').textContent='This device could not save it.';return false}merge();return true}
+
+const open=d=>{if(!d.open)d.showModal();document.body.classList.add('lock')};for(const d of[$('sheet'),$('panel')]){d.addEventListener('close',()=>{document.body.classList.remove('lock');if(d.id==='panel'){$('pF').src='about:blank';mine=load();merge();draw();prices(mine).then(()=>{fill();merge();draw()}).catch(()=>{})}});d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+$('pBack').onclick=()=>$('panel').close();
+function panel(p){const[a,t]=p.split(':'),u=a==='pack'?'../#tab-'+(t||'overview'):a.startsWith('radar')?'/altcoin-radar/'+(a.slice(5)||''):FIND;$('sheet').close();$('pT').textContent=a==='pack'?'PACK':a==='finder'?'Altcoin finder':'Altcoin Radar';$('pF').src=u;open($('panel'))}
+
+let fN=0,F=[];
+async function search(t){
+  t=t.trim();if(!t)return;if(t.startsWith('PACK+ ')){let l;try{l=JSON.parse(t.slice(6))}catch{}l=(Array.isArray(l)?l:[]).filter(c=>c&&/^[a-z0-9_-]{1,40}$/.test(c.c)&&okA(c.a)).slice(0,30);if(l.length){for(const c of l)if(!all.has(key(c)))all.set(key(c),{c:c.c,a:c.a,s:String(c.s),n:String(c.n||'')});$('q').value='';const sh=()=>{$('sheet').innerHTML=`<h2>Copied coins</h2><ul class="coins">${l.map(c=>row(all.get(key(c)))).join('')}</ul>`};sh();open($('sheet'));await prices(l).catch(()=>{});if($('sheet').querySelector('h2')?.textContent==='Copied coins')sh();return}}const n=++fN,a=ADR.exec(t)?.[0],q=a||t.slice(0,60),sh=x=>{$('sheet').innerHTML=x;open($('sheet'))};sh(`<h2>Searching…</h2>`);
+  try{const d=await get(DS+'latest/dex/search?q='+encodeURIComponent(q)),b=new Map();if(n!==fN)return;const lo=q.toLowerCase();
+    for(const p of d.pairs||[]){if(!(+p.priceUsd>0)||!okA(p.baseToken.address))continue;const c={c:p.chainId,a:p.baseToken.address,s:p.baseToken.symbol,n:p.baseToken.name},k=key(c),v=pair(p);if(a?c.a.toLowerCase()!==lo&&p.pairAddress.toLowerCase()!==lo:v.liq<1e3)continue;if(!b.has(k)||v.liq>b.get(k).v.liq)b.set(k,{c:{...c,img:v.img},v})}
+    F=[...b.values()].sort((x,y)=>y.v.liq-x.v.liq).slice(0,8);for(const x of F){const k=key(x.c);live[k]=x.v;if(!all.has(k))all.set(k,x.c)}
+    if(a&&F.length===1){$('sheet').close();$('q').value='';go('coin/'+key(F[0].c));return}
+    sh(F.length?`<h2>Which one?</h2><p class="sub" style="margin-top:6px">Many coins share a name. Check the network and the money in the pool.</p><ul class="coins">${F.map(x=>row(x.c,`<small>${usd(x.v.liq)} in pool</small>`)).join('')}</ul>`:`<h2>Not found</h2><p class="sub" style="margin:8px 0 16px">Try the contract address. Coins that are only on exchanges cannot be found here.</p><button data-x>Close</button>`)
+  }catch{if(n===fN)sh('<h2>The search did not work</h2><p class="sub" style="margin:8px 0 16px">Check your connection and try again.</p><button data-x>Close</button>')}
+}
+$('find').onsubmit=e=>{e.preventDefault();$('q').blur();search($('q').value)};
+$('paste').onclick=()=>{const no=()=>{$('q').focus();$('stamp').textContent='Pasting was not allowed. Hold the search field and choose Paste.'};navigator.clipboard?.readText?navigator.clipboard.readText().then(t=>{$('q').value=t.startsWith('PACK+')?'':t.slice(0,300);search(t)},no):no()};
+
+const TABS=[['today','Today'],['discover','Discover'],['coins','My coins'],['market','Market']];let base='today',was='',scY=0;const pos={};
+$('nav').innerHTML=TABS.map(([k,t])=>`<button data-tab="${k}">${ico(k)}${t}</button>`).join('');
+function go(h){if('#'+h===location.hash)show();else location.hash=h}
+function show(){pos[was]=scY;let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch{}cN++;cur=null;ch=null;if(h.startsWith('coin/'))route={k:'coin',c:h.slice(5)};else{route={k:V[h]?h:'today'};base=route.k}
+  for(const b of $('nav').children)b.dataset.tab===base?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(route.k==='coin')coin(route.c);else draw();was=location.hash;scY=route.k==='coin'?0:pos[was]||0;scrollTo(0,scY)}
+addEventListener('scroll',()=>{scY=scrollY},{passive:true});
+addEventListener('hashchange',show);
+document.addEventListener('submit',e=>{if(e.target.id!=='fk')return;e.preventDefault();const k=/#k=([\w-]{43})/.exec($('fkI').value)?.[1];if(!k){$('fkE').textContent='This is not your private link. It ends with #k= and a long code.';return}try{localStorage.setItem('finder-key',k)}catch{}$('fkE').textContent='Opening…';$('fkI').blur();findData().then(()=>{merge();draw()},()=>{$('fkE').textContent='The finder could not be loaded. Try again.'})});
+document.addEventListener('change',e=>{if(e.target.id==='net'){net=e.target.value;e.target.blur();draw();return}if(e.target.id!=='note'||!cur)return;const k=key(cur);mine=load();const c=mine.find(x=>key(x)===k);if(c){c.note=e.target.value.slice(0,200);$('noteE').textContent=store.set('proj',mine)?'Saved ✓':'This device could not save it.'}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab)go(d.tab);else if(d.c){$('sheet').close();go('coin/'+d.c)}else if(d.g)V[d.g]?go(d.g):d.g==='pack'?panel('pack:overview'):d.g==='finder'?(src='Finder',go('discover')):go('coin/'+d.g);
+  else if(d.p)panel(d.p);else if(d.s){src=d.s;draw()}else if(d.n){net=d.n;draw()}else if(d.o){sort=d.o;draw()}
+  else if(d.t){span=d.t;picked=true;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);chart()}else if('fib'in d){fib=!fib;b.setAttribute('aria-pressed',fib);plot()}
+  else if('back'in d)go(base);else if('add'in d)ask();else if('yes'in d){if(follow()){$('sheet').close();cTop();cMid();$('cE').textContent='Added to your coins ✓'}}else if('x'in d)$('sheet').close();
+  else if('rm'in d){if(!d.sure){d.sure=1;b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent='Remove from my coins'}},4000)}else{const k=key(cur);mine=load().filter(c=>key(c)!==k);store.set('proj',mine);merge();cTop();cMid();$('cE').textContent='Removed.'}}
+  else if('copy'in d)navigator.clipboard?.writeText(cur.a).then(()=>{$('cE').textContent='Address copied ✓'},()=>{$('cE').textContent=cur.a});
+  else if('lockf'in d){try{localStorage.removeItem('finder-key')}catch{}finder=null;merge();draw();$('sheet').close()}
+});
+document.addEventListener('load',e=>{if(e.target.id==='sec')try{e.target.contentDocument.body.style.setProperty('--bg','#0b0d0c');e.target.contentDocument.body.style.setProperty('--card','#0b0d0c')}catch{}},true);
+$('more').onclick=()=>{$('sheet').innerHTML=`<h2>More</h2><p class="sub" style="margin:8px 0 14px">The three classic apps still work and use the same list.</p><div class="acts"><button data-p="pack:overview">PACK</button><button data-p="radar">Radar</button><button data-p="finder">Finder</button></div><p class="sub" style="margin:18px 0 10px">Alerts and your backup are in PACK, under its settings button.</p>${finder?'<button data-lockf>Forget my finder link on this device</button>':''}<div class="acts"><button data-x>Close</button></div>`;open($('sheet'))};
+$('refresh').onclick=()=>{refresh(true);newer()};
+addEventListener('message',e=>{const f=$('sec'),h=e.data?.packH;if(f&&e.source===f.contentWindow&&e.origin===location.origin&&h>0&&h<6000)f.style.height=Math.ceil(h)+'px'});
+addEventListener('storage',e=>{if(e.key==='pack.proj'){mine=load();merge();draw()}if(e.key==='finder-key')findData().then(()=>{merge();draw()},()=>{})});
+let first=null;async function newer(){try{const t=await(await fetch(location.pathname,{cache:'no-store'})).text();if(first===null)first=t;else if(t!==first)$('newV').hidden=false}catch{}}
+$('newV').onclick=()=>location.reload();
+merge();show();refresh(true);newer();
+setInterval(()=>{if(!document.hidden&&Date.now()-liveAt>6e4&&!$('panel').open)refresh(Date.now()-(refresh.f||=Date.now())>6e5&&(refresh.f=Date.now()))},15e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-liveAt>6e4)refresh(true);newer()}});
+</script>
+</body>
+</html>
