@@ -1,4 +1,4 @@
-// Linked wallets among the largest holders of a coin. Used by PACK (Scan & radar) and by Altcoin Radar (Check).
+// Linked wallets among the largest holders of a coin. Used by PACK (Scan & radar) and by Altcoin Radar (Check and Security).
 // Everything is read live in the browser from free sources. It shows what was seen; it is no proof of one owner.
 const RPC='https://rpc.mainnet.chain.robinhood.com',pause=ms=>new Promise(r=>setTimeout(r,ms));
 const once=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
@@ -18,6 +18,7 @@ const grp=(W,links)=>{const par={},f=a=>par[a]===a?a:par[a]=f(par[a]);for(const 
   const m={};for(const w of W)(m[f(w.a)]||=[]).push(w);return Object.values(m).filter(g=>g.length>1).map(g=>[g.length,g.reduce((s,w)=>s+w.p,0)]).sort((a,b)=>b[1]-a[1])};
 async function rhPost(b,u=RPC,tries=3){for(let i=0;;i++){const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout(25000)}).catch(e=>{if(i>=tries)throw e});
   const j=r?.ok?await r.json():null;if(Array.isArray(j)&&!j.some(x=>x.error))return j;if(i>=tries)throw Error('no answer from the chain');await pause(1200*(i+1))}}
+// Answer: l = groups as [number of wallets, share], how = which source.
 // c: {c: network, a: address}. s: {net, det} from RugCheck on Solana, otherwise {W} from wallets(). t0: when trading began.
 export async function clusters(c,s,pools=[],t0=null){
   if(c.c==='solana'){const l=s.net;if(!l)return s.det===0?{l:[],how:'sol'}:null;const g=l.filter(x=>x[1]>=.1).sort((a,b)=>b[1]-a[1]);

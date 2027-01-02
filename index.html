@@ -175,6 +175,8 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 @media(min-width:700px){.mkP{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}.mkP.m4{grid-template-columns:repeat(4,1fr)}}@media(min-width:900px){.mkD{grid-template-columns:repeat(4,1fr)}}@media(min-width:1000px){.mkG>.mkH,.mkG>.mkZ{grid-column:span 6}}@media(max-width:700px){.card.mkB{--p:16px}}@media(max-width:400px){.mkM .v{font-size:27px;margin-top:-32px}.mkM .w{font-size:16px}}
 @media(max-width:920px){nav button{flex:1 1 auto!important;font-size:11.5px!important}}@media(max-width:400px){nav button{font-size:11px!important}}@media(max-width:340px){nav button{font-size:10px!important}}
 .only header,.only #pjT,.only #p-projects>h2,.only #scF,.only #pv2>h3{display:none}.only main>:not(#p-projects){display:none}.only main{padding:0}.only #pjC{border:0;padding:0;background:none;box-shadow:none}html:has(.only){scrollbar-gutter:auto;overflow:hidden}
+/* Security in Altcoin Radar: on the background of that page. */
+.sec{--bg:#0d0e12;--card:#0d0e12}.sec #pv2>p:not(#scE),.sec #scQ,.sec #scR,.sec #raB,.sec #scE:empty{display:none}
 /* A phone keeps the hover look of the last tapped tab. */
 @media(hover:none){nav button:not([aria-selected=true]):hover{color:var(--mute);border-color:transparent}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -662,7 +664,7 @@ const scBusy=d=>['risk','cl','copy','soc'].some(k=>d[k]?.busy);
 async function scFib(c,k){for(const f of['day','vol'])for(let i=0;i<4&&scC&&pjK(scC)===k;i++){try{await mkLoad({...c,k},f);scDraw();break}catch{scDraw();await pause(15e3)}}}
 async function scanRun(c){
   const k=pjK(c);if(!pjD.get(k)?.p||Date.now()-(pjD.get(k).at||0)>12e4){const d=await pjRead(c)||await pjGecko(c).catch(e=>{if(/404/.test(e.message))return null;throw e});if(!d)throw Error('no trading data found for this coin');pjPut(c,d)}
-  scDraw();if(scC&&pjK(scC)===k)scFib(c,k);
+  scDraw();if(scC&&pjK(scC)===k&&!SEC)scFib(c,k);
   await Promise.all([pjLoad(c,'copy',pjCopy,36e5),pjLoad(c,'soc',pjSoc,36e5),SCN(c)&&pjLoad(c,'risk',pjRisk,36e5).then(()=>pjD.get(k).risk?.v&&pjLoad(c,'cl',pjClus,36e5))]);
   // Levels of followed coins are kept, so Compare still shows them at the next visit.
   if(projl.some(x=>pjK(x)===k)){scR[k]={at:Date.now(),k:scanParts(c,pjD.get(k)).slice(0,4).map(x=>x.k)};for(const x in scR)if(!projl.some(c=>pjK(c)===x))delete scR[x];store.set('scan',scR)}
@@ -675,12 +677,12 @@ async function scan(c){
 function scDraw(){
   if(!scC)return;const d=pjD.get(pjK(scC)),c=scC,has=projl.some(x=>pjK(x)===pjK(c));
   const head=`<div class="sh">${pjFace({...c,img:d?.img||c.img})}<span><b>${esc(c.s)}</b><small>${esc(c.n)} · ${esc(c.c)}</small></span>${d?.p&&coKey('robinhood',T)!==pjK(c)?`<button type="button" id="scF"${has?' disabled':''}>${has?'Following':'+ Follow'}</button>`:''}<button type="button" id="scC" aria-label="Close ${esc(c.s)}" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
-  if(!d?.p){$('scO').innerHTML=head+'<p class="sub">Scanning…</p>';return}
+  if(!d?.p){$('scO').innerHTML=(SEC?'':head)+'<p class="sub">Scanning…</p>';return}
   const L=scanParts(c,d),M=L.slice(0,4),q=k=>M.flatMap(x=>x.rows.filter(r=>r[2]===k).map(r=>r[3])),b=q('bad'),w=q('warn'),un=M.filter(x=>x.k==='unk').map(x=>x.t.toLowerCase()),busy=scBusy(d)||M.some(x=>x.wait);
   const v=b.length?['bad','High risk']:w.length?['warn','Be careful']:busy?['','Scanning…']:un.length>1?['','Not enough information']:['ok','No dangers found'];
   const txt=busy&&!b.length&&!w.length?'The first parts are below.':[b.length?`Danger: ${b.join(', ')}.`:'',w.length?`Take care: ${w.join(', ')}.`:'',un.length&&!busy?`Unknown: ${un.join(', ')}.`:'',!b.length&&!w.length?'This is no guarantee.':''].filter(Boolean).join(' ');
   const f=['scF','scC'].find(i=>document.activeElement?.id===i);
-  $('scO').innerHTML=head+`<div class="sv ${v[0]}"><b>${v[1]}</b><p>${esc(txt)}</p></div>`+L.map(x=>{const[cl,ic]=WARNS[x.k]||['',''];return`<section class="sp"><div><h4>${x.t}</h4><span class="${cl}">${x.wait?'Checking…':`${ic} ${x.w}`}</span></div>${x.x}${x.rows.length?`<dl>${x.rows.map(([a,b,k])=>`<div><dt>${a}</dt><dd class="${k==='warn'?'am':k==='bad'?'down':''}">${k==='warn'?'⚠ ':k==='bad'?'✕ ':''}${b}</dd></div>`).join('')}</dl>`:''}</section>`}).join('')+(z=>`<section class="sp"><div><h4>Fib retracement levels</h4><span>${z.w||''}</span></div>${z.t?`<p class="sub" style="margin:4px 0 0">${z.t}</p>`:''}${z.x}</section>`)(mkFibX({...c,k:pjK(c)},$('scO').clientWidth||340));
+  $('scO').innerHTML=(SEC?'':head)+`<div class="sv ${v[0]}"><b>${v[1]}</b><p>${esc(txt)}</p></div>`+L.map(x=>{const[cl,ic]=WARNS[x.k]||['',''];return`<section class="sp"><div><h4>${x.t}</h4><span class="${cl}">${x.wait?'Checking…':`${ic} ${x.w}`}</span></div>${x.x}${x.rows.length?`<dl>${x.rows.map(([a,b,k])=>`<div><dt>${a}</dt><dd class="${k==='warn'?'am':k==='bad'?'down':''}">${k==='warn'?'⚠ ':k==='bad'?'✕ ':''}${b}</dd></div>`).join('')}</dl>`:''}</section>`}).join('')+(SEC?'':(z=>`<section class="sp"><div><h4>Fib retracement levels</h4><span>${z.w||''}</span></div>${z.t?`<p class="sub" style="margin:4px 0 0">${z.t}</p>`:''}${z.x}</section>`)(mkFibX({...c,k:pjK(c)},$('scO').clientWidth||340)));
   if(f)$(f)?.focus();
 }
 function cmDraw(){
@@ -1393,7 +1395,8 @@ function mkDraw(){
 }
 const jobs={Market:market2,DexScreener:market,'My wallet':myWallet,'Holder sales':sold,'Top profit':profit,'Big wallets':big,'Coin prices':coins,Projects:projects,'Daily buys and sells':press,'Linked wallets':linked,History:readings,'Token lock':lock,'Pool history':pool,'GeckoTerminal charts':chart,'GeckoTerminal trades':gecko,Blockscout:chain,X:xdata},busy={};let xt;
 
-const ONLY=new URLSearchParams(location.search).has('scan');
+// ?scan: only the scanner. ?sec#network:address:ticker:name: only the checks of that coin. Both are shown inside other pages.
+const SEC=new URLSearchParams(location.search).has('sec'),SECH=SEC?location.hash.slice(1):'',ONLY=SEC||new URLSearchParams(location.search).has('scan');
 async function run(names){if(ONLY)return;
   await Promise.all(names.map(async k=>{if(busy[k])return;busy[k]=1;try{await jobs[k]();delete err[k]}catch(e){err[k]=e.name==='TimeoutError'?'timed out':e.message}busy[k]=0;state()}));
 }
@@ -1840,9 +1843,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tr');if(b){go('
 new IntersectionObserver((l,o)=>{if(l.some(x=>x.isIntersecting)){o.disconnect();prsOn=true;run(['Daily buys and sells'])}},{rootMargin:'200px'}).observe($('prsP'));
 // index.html?scan shows only the scanner, inside another page on this site (the Altcoin finder). Nothing else is loaded then.
 if(ONLY){
-  document.body.classList.add('only');go('projects');pjV('scan');const up=m=>parent!==window&&parent.postMessage(m,location.origin);
+  document.body.classList.add('only');go('projects');pjV('scan');const up=m=>parent!==window&&parent.postMessage(m,SEC?'*':location.origin);
   new ResizeObserver(()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().height);if(h)up({packH:h})}).observe(document.querySelector('main'));
   addEventListener('message',e=>{const c=e.data?.packScan;if(e.origin!==location.origin||!c||typeof c.a!=='string'||!/^\w{1,30}$/.test(c.c)||!/^(0x[0-9a-f]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/i.test(c.a))return;scWipe();scan({s:String(c.s||'?'),n:String(c.n||''),c:c.c,a:c.a,img:''})});
+  if(SEC){
+    document.body.classList.add('sec');const f=SECH.split(':').map(x=>{try{return decodeURIComponent(x)}catch{return''}}),c={c:f[0],a:f[1]||'',s:(f[2]||'?').slice(0,20),n:(f[3]||'').slice(0,60)};
+    if(!/^\w{1,30}$/.test(c.c)||!/^(0x[0-9a-f]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/i.test(c.a))$('scE').textContent='This is not a coin address.';
+    else scan(c);
+  }
   up({packReady:1});
 }else{go(location.hash.slice(5));telegram();run(Object.keys(jobs))}
 let full=Date.now();

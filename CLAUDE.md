@@ -18,6 +18,7 @@ Start `python3 -m http.server 8001` in deze map en open http://localhost:8001. E
 
 ## Bestanden
 - `index.html`: de hele pagina. Het blok "Trending from Radar" (Projects, Scan & radar) leest `data.json` van de branch `data` van `altcoin-radar`; verandert de opbouw daar, pas dan `radar()` aan. Keuze: gemiddelde score over 6 en 24 uur, 6-uursscore minstens 40, minstens $75k in de pool en hooguit één waarschuwing.
+- `index.html?sec#netwerk:adres:ticker:naam` toont alleen de checks van één munt. Altcoin Radar laadt dit als "Security" op de pagina van een munt.
 - `clusters.mjs`: zoekt gekoppelde wallets. Wordt ook gebruikt door het scherm Check van Altcoin Radar.
 - `index.html?scan` toont alleen de scanner. De tab Scan van de Altcoin finder laadt deze weergave, dus elke wijziging aan de scanner komt daar ook terecht.
 - `collect.mjs`: haalt de dagcijfers op. GitHub draait dit elke 6 uur via `.github/workflows/history.yml`.
