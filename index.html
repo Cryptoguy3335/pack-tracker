@@ -350,6 +350,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
   <div class="grid">
     <div class="card c4"><div class="lab">Posts on X in the last 24h</div><div class="big" id="posts" style="font-size:52px"></div><span class="pill" id="postsD"></span><p class="sub" id="postsS" style="font-size:15px;margin-top:12px;white-space:pre-line"></p></div>
     <div class="card c8" id="best"></div>
+    <div class="card c12"><div id="pkP"></div></div>
     <div class="card c6"><div class="lab"><span>X followers</span><a href="https://x.com/NoWolfAlone" target="_blank" rel="noopener">@NoWolfAlone</a></div><div class="big" id="x"></div><span class="pill plain" id="xD"></span><div class="plot" id="hxP"></div></div>
     <div class="card c6"><div class="lab"><span>Telegram</span><a href="https://t.me/thebrotherhoodrobin" target="_blank" rel="noopener">@thebrotherhoodrobin</a></div><div class="big" id="tg"></div><span class="pill plain" id="tgD"></span><div class="plot" id="htP"></div><p class="sub" id="tgS"></p></div>
     <p class="sub c12" data-hist style="margin:0"></p>
@@ -752,6 +753,8 @@ function pjRiskT(c,d){
 // Change over 7 days, from the price line. A younger coin has no such figure.
 const pjW7=d=>{const L=d.line,l=L?.v;if(d.t0&&Date.now()-d.t0<6.5*864e5)return'Too new';if(!l)return d.pool&&!L?.err?'…':'–';const o=l[0];return!o?'–':Date.now()-o[0]<6.5*864e5?'Too new':chT((d.p/o[1]-1)*100)},
   pjHo=(c,d)=>!SCN(c)?'Unknown':d.risk?.v?d.risk.v.n!=null?nf(d.risk.v.n):'Unknown':d.risk?.err?'–':'…';
+// Project check: socials, growth and the maker. Shared with PACK One, Altcoin Radar and the finder.
+const check2=(e,c)=>{import('./project.mjs').then(m=>m.mount(e,c)).catch(()=>{})};
 // Figures only, so a note being typed stays put when prices refresh.
 function pjVals(){
   const D=projl.map(c=>pjD.get(pjK(c))),up=D.filter(d=>d?.ch>0).length,dn=D.filter(d=>d?.ch<0).length;
@@ -765,6 +768,7 @@ function pjVals(){
     // An open coin has the same order as in the Altcoin finder: line, figures, About, the rest. The three figures of a closed coin are part of that list.
     q('.p1').innerHTML=b||o?'':pjG([mcT,['24h volume',big$(d.vol)],['In pools',big$(d.liq)]]);
     if(!o)continue;
+    if(!b)check2(q('.pz'),{c:c.c,a:c.a,x:d.x,t0:d.t0});
     const cap=d.mc||d.fdv,age=d.t0?(Date.now()-d.t0)/864e5:null,n=(d.b||0)+(d.s||0),since=c.p0>0?(d.p/c.p0-1)*100:null,hr=[['1 hour',chT(d.h1)],['6 hours',chT(d.h6)]];
     q('.p2').innerHTML=pjSpark(d)+pjG([...hr,['24 hours',chT(d.ch)],['7 days',pjW7(d)],['Since added',since!=null&&Math.abs(since)<.05?'0%':chT(since)],...(b?[]:[['Price',px(d.p)],['Market cap',d.mc||!d.fdv?big$(d.mc||null):'Unknown'],['All coins (FDV)',big$(d.fdv)],
       ['Volume 24h',big$(d.vol)],['In DEX pools',big$(d.liq)],['Pools / cap',cap&&d.liq!=null?(d.liq/cap*100<1?'< 1':nf(d.liq/cap*100))+'%':'–'],['DEX buys/sells',n?`${nf(d.b||0)} / ${nf(d.s||0)}`:'None'],['Age',age==null?'–':age<1?'Today':age<365?many$(Math.floor(age),'day'):nf(age/365.25,1)+' years'],['Trading since',d.t0?new Date(d.t0).toLocaleDateString('en-GB',{...TZ,day:'numeric',month:'short',year:'numeric'}):'–'],['Holders',pjHo(c,d)]])])
@@ -776,7 +780,7 @@ function pjVals(){
 const CPI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></svg>';
 function pjDraw(){
   const v=c=>{const d=pjD.get(pjK(c));return(pjs==='mc'?isBasic(c)?null:d?.mc||d?.fdv:pjs==='vol'?isBasic(c)?null:d?.vol:d?.ch)??-Infinity},l=[...projl].sort((a,b)=>v(b)-v(a)||0);
-  $('pjL').innerHTML=l.map((c,i)=>{const k=pjK(c),o=k===pjO;return`<div class="pj" data-k="${esc(k)}"><button type="button" class="ph" aria-expanded="${o}" aria-controls="pj${i}">${pjFace(c)}<span><b>${esc(c.s)}</b><small>${esc(c.n)}${coNet(c)}</small></span><span class="pr"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${isBasic(c)?'':`<button type="button" class="cp" aria-label="Copy contract address of ${esc(c.s)}" title="Copy contract address"><span role="status">${esc(sh(c.a))}</span>${CPI}</button>`}<p class="nt"${c.note?'':' hidden'}>${esc(c.note||'')}</p><div class="p1"></div><div id="pj${i}"${o?'':' hidden'}><div class="p2"></div><label>My note<input class="ni" maxlength="200" autocomplete="off" placeholder="Why do you follow it?" value="${esc(c.note||'')}"></label><div class="lks">${isBasic(c)?'':'<button type="button" class="fs">Full scan</button>'}<button type="button" class="rm">Remove</button></div></div></div>`}).join('');pjVals();
+  $('pjL').innerHTML=l.map((c,i)=>{const k=pjK(c),o=k===pjO;return`<div class="pj" data-k="${esc(k)}"><button type="button" class="ph" aria-expanded="${o}" aria-controls="pj${i}">${pjFace(c)}<span><b>${esc(c.s)}</b><small>${esc(c.n)}${coNet(c)}</small></span><span class="pr"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${isBasic(c)?'':`<button type="button" class="cp" aria-label="Copy contract address of ${esc(c.s)}" title="Copy contract address"><span role="status">${esc(sh(c.a))}</span>${CPI}</button>`}<p class="nt"${c.note?'':' hidden'}>${esc(c.note||'')}</p><div class="p1"></div><div id="pj${i}"${o?'':' hidden'}><div class="p2"></div><div class="pz" style="margin:18px 0"></div><label>My note<input class="ni" maxlength="200" autocomplete="off" placeholder="Why do you follow it?" value="${esc(c.note||'')}"></label><div class="lks">${isBasic(c)?'':'<button type="button" class="fs">Full scan</button>'}<button type="button" class="rm">Remove</button></div></div></div>`}).join('');pjVals();
 }
 const FS={co:{n:0,l:[]},pj:{n:0,l:[]},sc:{n:0,l:[]}};
 // One search for both lists: u is co (coins owned) or pj (projects followed).
@@ -1573,7 +1577,7 @@ seg('trdP',[['big','Largest'],['new','Latest'],['more','More']],trdP,trdShow);tr
 seg('soldD',[[1,'24h'],[7,'7 days'],[30,'30 days']],soldD,v=>{soldD=+v;store.set('soldD',soldD);soldDraw()});
 function go(t,focus){
   let l;[t,l]=t.split(':');t=OLD[t]||t;
-  if(!TABS.includes(t))t='overview';document.body.dataset.tab=t;if(!/^Loading/.test($('stamp').textContent))state();
+  if(!TABS.includes(t))t='overview';document.body.dataset.tab=t;if(t==='community')check2($('pkP'),{c:'robinhood',a:T});if(!/^Loading/.test($('stamp').textContent))state();
   for(const k of TABS){const on=k===t,b=$('t-'+k);$('p-'+k).hidden=!on;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()}
   try{window.history.replaceState(null,'','#tab-'+t)}catch{}
   scrollTo(0,0);draw();if(t==='holders')show(l||list);if((t==='projects'||t==='market')&&Date.now()-pjAt>6e4)run(['Projects']);if(t==='market')run(['Market']);if(t==='overview'&&!$('bigB').firstChild)run(['Big wallets']);
